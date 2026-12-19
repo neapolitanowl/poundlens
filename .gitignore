@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# BEGIN POUNDLENS
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+node_modules/
+.astro/
+dist/
+.wrangler/
+data/raw/
+data/processed/
+*.duckdb
+*.duckdb.wal
+# END POUNDLENS
