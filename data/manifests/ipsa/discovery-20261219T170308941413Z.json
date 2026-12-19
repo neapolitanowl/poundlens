@@ -1,0 +1,833 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-19T17:03:18.581273+00:00",
+  "stage": "discovery_only_not_validated_for_publication",
+  "status": "all_profiled",
+  "summary": {
+    "sources_profiled": 4,
+    "sources_failed": 0
+  },
+  "sources": [
+    {
+      "source_id": "total_spend_2025-26",
+      "dataset": "total_spend",
+      "financial_year": "2025-26",
+      "publication_note": "annual published",
+      "publication_url": "https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications",
+      "source_url": "https://www.theipsa.org.uk/api/download?type=totalSpend&year=25_26",
+      "status": "profiled",
+      "sha256": "a32ba9bff106ae02fe2c5624c9ee86cda657b39b22f1151992c6582ab7cef2bf",
+      "acquisition": "official_http",
+      "final_url": "https://www.theipsa.org.uk/api/download?type=totalSpend&year=25_26",
+      "content_type": "application/csv; charset=utf-8; encoding=utf-8",
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-19T17:03:09.513642+00:00",
+      "size_bytes": 228386,
+      "raw_path": "data/raw/ipsa/2025-26/total_spend/a32ba9bff106ae02fe2c5624c9ee86cda657b39b22f1151992c6582ab7cef2bf.csv",
+      "profile": {
+        "encoding": "utf-8-sig",
+        "delimiter": ",",
+        "column_count": 21,
+        "columns": [
+          "﻿﻿MP's name",
+          "Constituency",
+          "Office budget",
+          "Reason for budget set",
+          "Office spend",
+          "Remaining office budget",
+          "Staffing budget",
+          "Reason for budget set",
+          "Staffing spend",
+          "Remaining staffing budget",
+          "Winding-up budget",
+          "Reason for budget set",
+          "Winding-up spend",
+          "Remaining winding-up budget",
+          "Accommodation budget",
+          "Reason for budget set",
+          "Accommodation spend",
+          "Remaining accommodation budget",
+          "Travel and subsistence (uncapped)",
+          "Other costs (uncapped)",
+          "pID"
+        ],
+        "duplicate_headers": [
+          "Reason for budget set"
+        ],
+        "blank_header_indices": [],
+        "records": 685,
+        "blank_rows": 0,
+        "matching_header_width": 685,
+        "nonmatching_width_records": 0,
+        "record_width_counts": {
+          "21": 685
+        },
+        "column_statistics": [
+          {
+            "index": 0,
+            "name": "﻿﻿MP's name",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 1,
+            "name": "Constituency",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 2,
+            "name": "Office budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 3,
+            "name": "Reason for budget set",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 4,
+            "name": "Office spend",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 5,
+            "name": "Remaining office budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 6,
+            "name": "Staffing budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 7,
+            "name": "Reason for budget set",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 8,
+            "name": "Staffing spend",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 9,
+            "name": "Remaining staffing budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 10,
+            "name": "Winding-up budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 11,
+            "name": "Reason for budget set",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 12,
+            "name": "Winding-up spend",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 13,
+            "name": "Remaining winding-up budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 14,
+            "name": "Accommodation budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 15,
+            "name": "Reason for budget set",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 16,
+            "name": "Accommodation spend",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 17,
+            "name": "Remaining accommodation budget",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 18,
+            "name": "Travel and subsistence (uncapped)",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 19,
+            "name": "Other costs (uncapped)",
+            "blank_or_whitespace": 6,
+            "nonblank": 679
+          },
+          {
+            "index": 20,
+            "name": "pID",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "financial_data_2025-26",
+      "dataset": "financial_data",
+      "financial_year": "2025-26",
+      "publication_note": "annual published",
+      "publication_url": "https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications",
+      "source_url": "https://www.theipsa.org.uk/api/download?type=otherInfo&year=25_26",
+      "status": "profiled",
+      "sha256": "5d0f6f84a284fb0648cd70e3f868e6fe7ebe6a19526fed54b863031d6c187f09",
+      "acquisition": "official_http",
+      "final_url": "https://www.theipsa.org.uk/api/download?type=otherInfo&year=25_26",
+      "content_type": "application/csv; charset=utf-8; encoding=utf-8",
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-19T17:03:10.249410+00:00",
+      "size_bytes": 375128,
+      "raw_path": "data/raw/ipsa/2025-26/financial_data/5d0f6f84a284fb0648cd70e3f868e6fe7ebe6a19526fed54b863031d6c187f09.csv",
+      "profile": {
+        "encoding": "utf-8-sig",
+        "delimiter": ",",
+        "column_count": 28,
+        "columns": [
+          "﻿MP's Name",
+          "Constituency",
+          "Basic salary",
+          "Additional salary",
+          "Reason for additional salary",
+          "Resettlement/Loss-of-office Payment",
+          "LALP amount",
+          "LALP period",
+          "Connected party name",
+          "Connected party job title",
+          "Connected party full/part time",
+          "Connected Party Employed for Whole Year",
+          "Connected party salary",
+          "Other staff job title",
+          "Other staff full/part time",
+          "Other staff employed for the whole year",
+          "Advance loan outstanding",
+          "Repayment of advance loan",
+          "Office deposit loan outstanding",
+          "Repayment of office deposit loan",
+          "Accommodation loan outstanding",
+          "Repayment of accommodation loan",
+          "Contingency amount applied for",
+          "Type of request",
+          "Contingency amount granted",
+          "Reward and recognition payments",
+          "Debts incurred by the MP which IPSA has written off",
+          "pID"
+        ],
+        "duplicate_headers": [],
+        "blank_header_indices": [],
+        "records": 685,
+        "blank_rows": 0,
+        "matching_header_width": 685,
+        "nonmatching_width_records": 0,
+        "record_width_counts": {
+          "28": 685
+        },
+        "column_statistics": [
+          {
+            "index": 0,
+            "name": "﻿MP's Name",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 1,
+            "name": "Constituency",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 2,
+            "name": "Basic salary",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 3,
+            "name": "Additional salary",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 4,
+            "name": "Reason for additional salary",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 5,
+            "name": "Resettlement/Loss-of-office Payment",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 6,
+            "name": "LALP amount",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 7,
+            "name": "LALP period",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 8,
+            "name": "Connected party name",
+            "blank_or_whitespace": 652,
+            "nonblank": 33
+          },
+          {
+            "index": 9,
+            "name": "Connected party job title",
+            "blank_or_whitespace": 652,
+            "nonblank": 33
+          },
+          {
+            "index": 10,
+            "name": "Connected party full/part time",
+            "blank_or_whitespace": 652,
+            "nonblank": 33
+          },
+          {
+            "index": 11,
+            "name": "Connected Party Employed for Whole Year",
+            "blank_or_whitespace": 652,
+            "nonblank": 33
+          },
+          {
+            "index": 12,
+            "name": "Connected party salary",
+            "blank_or_whitespace": 652,
+            "nonblank": 33
+          },
+          {
+            "index": 13,
+            "name": "Other staff job title",
+            "blank_or_whitespace": 33,
+            "nonblank": 652
+          },
+          {
+            "index": 14,
+            "name": "Other staff full/part time",
+            "blank_or_whitespace": 33,
+            "nonblank": 652
+          },
+          {
+            "index": 15,
+            "name": "Other staff employed for the whole year",
+            "blank_or_whitespace": 33,
+            "nonblank": 652
+          },
+          {
+            "index": 16,
+            "name": "Advance loan outstanding",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 17,
+            "name": "Repayment of advance loan",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 18,
+            "name": "Office deposit loan outstanding",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 19,
+            "name": "Repayment of office deposit loan",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 20,
+            "name": "Accommodation loan outstanding",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 21,
+            "name": "Repayment of accommodation loan",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 22,
+            "name": "Contingency amount applied for",
+            "blank_or_whitespace": 628,
+            "nonblank": 57
+          },
+          {
+            "index": 23,
+            "name": "Type of request",
+            "blank_or_whitespace": 634,
+            "nonblank": 51
+          },
+          {
+            "index": 24,
+            "name": "Contingency amount granted",
+            "blank_or_whitespace": 628,
+            "nonblank": 57
+          },
+          {
+            "index": 25,
+            "name": "Reward and recognition payments",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 26,
+            "name": "Debts incurred by the MP which IPSA has written off",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          },
+          {
+            "index": 27,
+            "name": "pID",
+            "blank_or_whitespace": 0,
+            "nonblank": 685
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "business_costs_2025-26",
+      "dataset": "business_costs",
+      "financial_year": "2025-26",
+      "publication_note": "recent year; may be revised",
+      "publication_url": "https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications",
+      "source_url": "https://www.theipsa.org.uk/api/download?type=individualBusinessCosts&year=25_26",
+      "status": "profiled",
+      "sha256": "4b3153bd9d4c96f69bcba81b6cd4ce61f08adeecdda6cad809cea9110e0902e2",
+      "acquisition": "official_http",
+      "final_url": "https://www.theipsa.org.uk/api/download?type=individualBusinessCosts&year=25_26",
+      "content_type": "application/csv; charset=utf-8; encoding=utf-8",
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-19T17:03:16.336759+00:00",
+      "size_bytes": 12403084,
+      "raw_path": "data/raw/ipsa/2025-26/business_costs/4b3153bd9d4c96f69bcba81b6cd4ce61f08adeecdda6cad809cea9110e0902e2.csv",
+      "profile": {
+        "encoding": "utf-8-sig",
+        "delimiter": ",",
+        "column_count": 24,
+        "columns": [
+          "Parliamentary ID",
+          "Year",
+          "Date",
+          "Claim Number",
+          "Name",
+          "Constituency",
+          "Category",
+          "Cost Type",
+          "Short Description",
+          "Details",
+          "Journey Type",
+          "From",
+          "To",
+          "Travel",
+          "Nights",
+          "Mileage",
+          "Amount Claimed",
+          "Amount Paid",
+          "Amount Not Paid",
+          "Amount Repaid",
+          "Status",
+          "Reason If Not Paid",
+          "Supply Month",
+          "Supply Period"
+        ],
+        "duplicate_headers": [],
+        "blank_header_indices": [],
+        "records": 59503,
+        "blank_rows": 0,
+        "matching_header_width": 59503,
+        "nonmatching_width_records": 0,
+        "record_width_counts": {
+          "24": 59503
+        },
+        "column_statistics": [
+          {
+            "index": 0,
+            "name": "Parliamentary ID",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 1,
+            "name": "Year",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 2,
+            "name": "Date",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 3,
+            "name": "Claim Number",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 4,
+            "name": "Name",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 5,
+            "name": "Constituency",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 6,
+            "name": "Category",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 7,
+            "name": "Cost Type",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 8,
+            "name": "Short Description",
+            "blank_or_whitespace": 39381,
+            "nonblank": 20122
+          },
+          {
+            "index": 9,
+            "name": "Details",
+            "blank_or_whitespace": 2308,
+            "nonblank": 57195
+          },
+          {
+            "index": 10,
+            "name": "Journey Type",
+            "blank_or_whitespace": 51630,
+            "nonblank": 7873
+          },
+          {
+            "index": 11,
+            "name": "From",
+            "blank_or_whitespace": 59503,
+            "nonblank": 0
+          },
+          {
+            "index": 12,
+            "name": "To",
+            "blank_or_whitespace": 59503,
+            "nonblank": 0
+          },
+          {
+            "index": 13,
+            "name": "Travel",
+            "blank_or_whitespace": 59503,
+            "nonblank": 0
+          },
+          {
+            "index": 14,
+            "name": "Nights",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 15,
+            "name": "Mileage",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 16,
+            "name": "Amount Claimed",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 17,
+            "name": "Amount Paid",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 18,
+            "name": "Amount Not Paid",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 19,
+            "name": "Amount Repaid",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 20,
+            "name": "Status",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          },
+          {
+            "index": 21,
+            "name": "Reason If Not Paid",
+            "blank_or_whitespace": 59494,
+            "nonblank": 9
+          },
+          {
+            "index": 22,
+            "name": "Supply Month",
+            "blank_or_whitespace": 59503,
+            "nonblank": 0
+          },
+          {
+            "index": 23,
+            "name": "Supply Period",
+            "blank_or_whitespace": 0,
+            "nonblank": 59503
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "business_costs_2026-27",
+      "dataset": "business_costs",
+      "financial_year": "2026-27",
+      "publication_note": "current incomplete year; may be revised",
+      "publication_url": "https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications",
+      "source_url": "https://www.theipsa.org.uk/api/download?type=individualBusinessCosts&year=26_27",
+      "status": "profiled",
+      "sha256": "adad2262c289c86303fd60582a7d8156e0e9176be600833d43d81d436a28f698",
+      "acquisition": "official_http",
+      "final_url": "https://www.theipsa.org.uk/api/download?type=individualBusinessCosts&year=26_27",
+      "content_type": "application/csv; charset=utf-8; encoding=utf-8",
+      "last_modified": null,
+      "retrieved_at_utc": "2026-12-19T17:03:18.533812+00:00",
+      "size_bytes": 2282610,
+      "raw_path": "data/raw/ipsa/2026-27/business_costs/adad2262c289c86303fd60582a7d8156e0e9176be600833d43d81d436a28f698.csv",
+      "profile": {
+        "encoding": "utf-8-sig",
+        "delimiter": ",",
+        "column_count": 24,
+        "columns": [
+          "Parliamentary ID",
+          "Year",
+          "Date",
+          "Claim Number",
+          "Name",
+          "Constituency",
+          "Category",
+          "Cost Type",
+          "Short Description",
+          "Details",
+          "Journey Type",
+          "From",
+          "To",
+          "Travel",
+          "Nights",
+          "Mileage",
+          "Amount Claimed",
+          "Amount Paid",
+          "Amount Not Paid",
+          "Amount Repaid",
+          "Status",
+          "Reason If Not Paid",
+          "Supply Month",
+          "Supply Period"
+        ],
+        "duplicate_headers": [],
+        "blank_header_indices": [],
+        "records": 11333,
+        "blank_rows": 0,
+        "matching_header_width": 11333,
+        "nonmatching_width_records": 0,
+        "record_width_counts": {
+          "24": 11333
+        },
+        "column_statistics": [
+          {
+            "index": 0,
+            "name": "Parliamentary ID",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 1,
+            "name": "Year",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 2,
+            "name": "Date",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 3,
+            "name": "Claim Number",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 4,
+            "name": "Name",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 5,
+            "name": "Constituency",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 6,
+            "name": "Category",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 7,
+            "name": "Cost Type",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 8,
+            "name": "Short Description",
+            "blank_or_whitespace": 7295,
+            "nonblank": 4038
+          },
+          {
+            "index": 9,
+            "name": "Details",
+            "blank_or_whitespace": 725,
+            "nonblank": 10608
+          },
+          {
+            "index": 10,
+            "name": "Journey Type",
+            "blank_or_whitespace": 11297,
+            "nonblank": 36
+          },
+          {
+            "index": 11,
+            "name": "From",
+            "blank_or_whitespace": 11333,
+            "nonblank": 0
+          },
+          {
+            "index": 12,
+            "name": "To",
+            "blank_or_whitespace": 11333,
+            "nonblank": 0
+          },
+          {
+            "index": 13,
+            "name": "Travel",
+            "blank_or_whitespace": 11333,
+            "nonblank": 0
+          },
+          {
+            "index": 14,
+            "name": "Nights",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 15,
+            "name": "Mileage",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 16,
+            "name": "Amount Claimed",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 17,
+            "name": "Amount Paid",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 18,
+            "name": "Amount Not Paid",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 19,
+            "name": "Amount Repaid",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 20,
+            "name": "Status",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          },
+          {
+            "index": 21,
+            "name": "Reason If Not Paid",
+            "blank_or_whitespace": 11331,
+            "nonblank": 2
+          },
+          {
+            "index": 22,
+            "name": "Supply Month",
+            "blank_or_whitespace": 11333,
+            "nonblank": 0
+          },
+          {
+            "index": 23,
+            "name": "Supply Period",
+            "blank_or_whitespace": 0,
+            "nonblank": 11333
+          }
+        ]
+      }
+    }
+  ]
+}
