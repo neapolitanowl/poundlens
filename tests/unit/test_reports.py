@@ -32,5 +32,5 @@ class ReportsTests(unittest.TestCase):
     def test_signed_reconciliation_and_no_double_count(self):
         rows=[['14',1,'x','2025-01-01','Office Costs','Rent','Paid',100,75,25,0,False],['14',2,'x','2025-01-01','Office Costs','Rent','Repaid',-5,-5,0,5,False]]
         codes=[['office','office_rent','partial','none','',''],['office','office_rent','repaid','none','','']]
-        members,national=aggregate(rows,codes,[0,1]);self.assertEqual(national['item']['office_rent'],[2,95,70,25,5]);self.assertEqual(members['14'],national)
+        members,national=aggregate(rows,codes,[0,1]);self.assertEqual(national['item']['office_rent'],[2,95,70,25,5]);self.assertEqual(members['14'],national);self.assertEqual(national['scope']['office|office_rent'],[2,95,70,25,5])
         with self.assertRaises(ValueError):aggregate(rows,codes,[0])

@@ -1,19 +1,26 @@
-# PoundLens v0.3.0
+# PoundLens v1.0.1
 
 **Follow the public pound.**
 
-Independent UK parliamentary spending explorer. This local review release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
+Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
 
-### What’s new in v0.3
+### v1.0.1 — profile usability and council tax
 
-- New PoundLens magnifying-glass identity and a day/night toggle which follows the system preference until manually changed. The preference is stored locally in the browser.
-- **Reports** separates constituency-office, wider office support, staff and volunteer, MP/staff travel, accommodation, family/carer, transition and unclear costs.
-- Expense types include office and residential rent, office and accommodation TV licences, rail, car mileage, vehicle hire, taxi, bus, Underground, air, ferry, hotels, parking and tolls, plus office and staffing-related cost types.
-- Compare published amounts against the preceding year or up to four MPs in the selected year. The current financial year is incomplete; no inflation adjustment is applied.
-- Claim evidence includes IPSA's recorded status, refusal reason (where published), personal-use context, cost-type classification and rule links. Claim data cannot establish criminal legality or the private portion of a mixed bill. The site does not produce a list of alleged illegal expenses.
-- Scheduled recent-data updates, optional review pull requests, and an opt-in GitHub Pages deployment workflow. The broken YAML pip command is now a block scalar.
+- The member report uses independent card columns, a full-width transport section, an aligned portrait header and a responsive comparison table.
+- Select the circular **i** beside a cost to read its meaning, classification limitations and official IPSA guidance. Hover for a tooltip; click or tap for the full explanation. Keyboard users can open it with Enter or Space and close it with Escape. The year-specific handbook is linked for 2025–26 and 2026–27; the historic scheme archive is linked for older years.
+- Council tax is separated into residential work accommodation, office/constituency-labelled costs and other/unspecified purpose. The published classifications do not identify private main-home bills or party-political premises. Business rates are shown separately. An expense being residential is not proof of private misuse, nor is a paid status a legal finding.
+- This is a presentation-only update to the v1.0 snapshot. Existing report schema, underlying records, historical coverage, amounts, GitHub workflows and automation are unchanged. No regeneration or further download is required.
+
+### v1.0 release
+
+- **Expense-first MP profiles:** housing rent, office rent, work accommodation, TV licences, council tax, utilities, hotels, staffing and personal-use evidence. The transport table separately shows amounts for MP, staff, family/carer, office, accommodation, explicitly private labels and other purposes. Each cost opens the original matching claim records.
+- **Private costs are not guessed.** The source does not reliably establish a politician's private main-home expenses, property ownership, or the private part of a mixed-use bill. Work accommodation may support parliamentary work in two locations. Zero matching claim lines is different from unavailable or proven zero private expenditure.
+- Light and dark themes apply to the whole interface. Parliament thumbnails are loaded from the official API for confirmed identities with verified copyright credits (642 member IDs; 640 records in the 2025–26 snapshot). A neutral silhouette is shown when the picture or its attribution is unavailable. These are the currently available Parliament photographs, not necessarily the portrait from the selected year.
+- A separate **Sources & investigations** section cites the official CSV, the applicable scheme, Parliament's register and Compliance Officer publications. Nine individually reviewed official case records are included, with dates/outcomes and source links, including no-breach decisions. The list is **not exhaustive**. A review, investigation notice or news article is not a finding of criminal wrongdoing. Relevant verified articles include the December 2026 Reuters TV licence fact-check; a clearly labelled external news search is not editorially verified.
+- v1 uses schema 2 claim reports, including a fully reconciled purpose × expense-type aggregate. It retains all 17 previously captured years and the same source records. The complete release installs directly over v0.2, v0.3 or v0.3.1.
+- GitHub Actions tests the pipeline and exact public-file allowlist, stages weekly data candidates and publishes reviewed main-branch releases to free GitHub Pages.
 
 ## Run locally
 
@@ -22,10 +29,10 @@ You need Python 3.12+ (the included static site can also be served with any HTTP
 From the repository root:
 
 ```bash
-bash scripts/serve.sh
+bash scripts/serve.sh 8010
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. Stop the server with Ctrl-C. If port 8000 is busy use `bash scripts/serve.sh 8080` and open port 8080.
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.0.1**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.0.0 and schema 2.
 
 The website reads the versioned JSON files under `apps/web/data/`, `apps/web/archive/`, and `apps/web/reports/`. They are included in the repository, so no live source download or enrichment is needed before opening the site. Opening index.html directly via file:// is unsupported because browsers restrict local fetches.
 
@@ -33,8 +40,8 @@ The website reads the versioned JSON files under `apps/web/data/`, `apps/web/arc
 
 - Search by name, constituency or member ID; filter by financial year, service period and party affiliation.
 - Sort annual reported spending, office/staffing/accommodation/travel costs, salary and published claim payments separately.
-- Compare up to four records in the selected period and measure.
-- Open a member profile to inspect budgets, financial disclosures, political and constituency history, claim categories and individual published lines.
+- Compare up to four records in the selected period, including detailed expense categories.
+- Open a member profile for a prominent expense breakdown, budgets, financial disclosures, political and constituency history, claim categories and individual published lines.
 - Filter claim lines by category and status, export filtered tables as CSV, and share profile URLs within the same running site.
 - Review original official source URLs, checksums, retrieval dates and reporting scope.
 
@@ -109,7 +116,7 @@ Use another `--history` for each supplementary manifest. The reference ZIPs in `
 - All historical source rows are accounted for, but the site focuses on money, MP/constituency labels, claim identifiers, dates, categories, cost types and statuses. It does not republish claim narratives, journey endpoints, or connected-party/staff personal details. The original official CSVs remain linked for full records.
 - The 2019–20 file contains two annual and financial rows for one member ID. Both are retained, and the combined annual figure is intentionally unavailable to avoid an unsupported summation. The year summary includes only member records with an available value, so it excludes that ambiguous total. One 2011–12 financial row has an invalid ID and is retained separately.
 - 948 historical monetary cells have fractions of a penny; display amounts use integer pence rounded half-up, and the exact original token is retained in the source record notes. Other unparseable tokens are unavailable, with their original wording retained. All claim money is exact, signed integer pence.
-- Parliament supplied histories for all valid historical member IDs. 128 historical member-year records still require identity-label review (including the missing-ID record). Their party and service are unavailable rather than guessed. Year-by-year links follow the published source ID and therefore need caution where identity is unresolved. These are review candidates, not findings of misuse or publication approval.
+- Parliament supplied histories for all valid historical member IDs. 128 historical member-year records still require identity-label review (including the missing-ID record). Their party and service are unavailable rather than guessed. Year-by-year links follow the published source ID and therefore need caution where identity is unresolved. These are identity-review records, not findings of misuse.
 
 ## Tests
 
@@ -122,6 +129,7 @@ PYTHONPATH=backend/src .venv/bin/python -m poundlens.release.verify apps/web/dat
 PYTHONPATH=backend/src .venv/bin/python -m poundlens.archive.verify apps/web/archive
 PYTHONPATH=backend/src .venv/bin/python -m poundlens.reports.build verify
 node --test tests/web/*.test.mjs
+python3 scripts/check-public.py
 ```
 
 Node is optional for viewing the site, but is needed for the JavaScript model tests. Tests cover source checksums, parsing, preservation of signed money and repeated lines, arithmetic, member history, identity checks, party changes, data export verification, filtering, sorting and CSV encoding.
@@ -132,7 +140,7 @@ This repository is public and uses `main` as its default branch. Commit code, do
 
 ### Merge the working version
 
-If you are on `feature/historical-data-and-usability`, commit and push the v0.3 changes there. Open a pull request with base `main` and compare `feature/historical-data-and-usability`. Wait for CI and review the changes, then merge. If you use a different feature branch, substitute its name.
+If you are on `feature/historical-data-and-usability`, commit and push the v1.0.1 changes there. Open a pull request with base `main` and compare `feature/historical-data-and-usability`. Wait for CI and review the changes, then merge. If you use a different feature branch, substitute its name.
 
 ### Publish using GitHub Pages (free for a public project)
 
@@ -167,7 +175,7 @@ Review the site locally, commit the paired data changes, push, and merge a PR. N
 
 ## Methodology and data rights
 
-This is an independent review preview. It does not allege wrongdoing from an amount, rank or timing. Published claim payments and annual spending totals have different coverage; never add the two together. Older annual spending uses IPSA’s reported overall total, while newer annual spending sums the available expenditure components. Missing or ambiguous components are visible. Salary, unpaid amounts and repayments are separate measures. Negative amounts remain signed. Commons days use inclusive recorded calendar dates, capped at the snapshot date. They do not establish budget entitlement or equal coverage. An MP may change party, and former members may have post-service transactions.
+This is an independent public information project. It does not allege wrongdoing from an amount, rank or timing. Published claim payments and annual spending totals have different coverage; never add the two together. Older annual spending uses IPSA’s reported overall total, while newer annual spending sums the available expenditure components. Missing or ambiguous components are visible. Salary, unpaid amounts and repayments are separate measures. Negative amounts remain signed. Commons days use inclusive recorded calendar dates, capped at the snapshot date. They do not establish budget entitlement or equal coverage. An MP may change party, and former members may have post-service transactions.
 
 The data is attributed to the [IPSA annual publications](https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications) and [UK Parliament Members API](https://members-api.parliament.uk/). See [IPSA's guide](https://www.theipsa.org.uk/a-guide-to-mps-business-costs) for publication and coverage limitations.
 
@@ -175,7 +183,9 @@ Contains public sector information licensed under the [Open Government Licence v
 
 Contains Parliamentary information licensed under the [Open Parliament Licence v3.0](https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/).
 
-Licence exclusions and data protection obligations still apply. Review before public deployment. Repository software licensing is separate from official source data; see the repository's LICENSE file.
+Licence exclusions and data protection obligations still apply. Review source and identity limitations before enabling public deployment. Portraits are separately governed by [Parliament’s photographic-imagery terms](https://www.parliament.uk/site-information/copyright-parliament/use-of-parliamentary-photographic-images/) and the [official attribution list](https://www.parliament.uk/site-information/copyright-parliament/use-of-parliamentary-photographic-images/official-portraits-copyright-information/). No image files are repackaged: the browser requests the official Thumbnail endpoint only for a credited, verified identity. The external server can receive the visitor’s IP address; the page sends no referrer. Other people use generic silhouettes. No user accounts or analytics are added. Review image terms and hosting restrictions before commercialising.
+
+Repository software licensing is separate from official source data; see the repository's LICENSE file.
 
 ## Repository
 

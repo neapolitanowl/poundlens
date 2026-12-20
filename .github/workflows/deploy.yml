@@ -29,6 +29,7 @@ jobs:
           PYTHONPATH=backend/src python -m poundlens.release.verify apps/web/data
           PYTHONPATH=backend/src python -m poundlens.archive.verify apps/web/archive
           PYTHONPATH=backend/src python -m poundlens.reports.build verify
+          python scripts/check-public.py
           node --test tests/web/*.test.mjs
       - name: Set up Pages
         uses: actions/configure-pages@v5

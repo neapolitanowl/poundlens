@@ -29,7 +29,14 @@ def raw_file(src,roots):
         for p in (root/name,root/y/'business_costs'/f'{sha}.csv',root/'ipsa'/y/'business_costs'/f'{sha}.csv'):
             if p.is_file() and file_sha256(p)==sha:return p
     raise ValueError(f'Exact source CSV not found for {y}, SHA-256 {sha}. Use the original captured files; do not attach reports to a revised file.')
-def new_group():return {d:{} for d in DIMENSIONS}
+def expense_scope(purpose):
+    if purpose in {'constituency_office','office'}:return 'office'
+    if purpose in {'staff','staff_travel'}:return 'staff'
+    if purpose in {'local_travel','mp_travel'}:return 'mp'
+    if purpose in {'accommodation','family','private_explicit'}:return purpose
+    return 'other'
+
+def new_group():return {d:{} for d in (*DIMENSIONS,'scope')}
 def add(target,key,values):
     g=target.setdefault(key,[0,0,0,0,0]);
     for i,v in enumerate(values):g[i]+=v
@@ -41,6 +48,7 @@ def aggregate(lines,codes,row_codes):
         require(type(code_no) is int and 0<=code_no<len(codes),'Unknown report code');code=codes[code_no];m=members.setdefault(r[0],new_group());v=[1,*r[7:11]]
         for dim,k in zip(DIMENSIONS,code[:4],strict=True):
             require(k in LABELS[dim],f'Unknown {dim} code');add(m[dim],k,v);add(national[dim],k,v)
+        key=expense_scope(code[0])+'|'+code[1];add(m['scope'],key,v);add(national['scope'],key,v)
     return members,national
 
 def build_one(src,old,data,archive,roots,output):
@@ -59,7 +67,7 @@ def build_one(src,old,data,archive,roots,output):
             row_codes.append(index[code])
     require(len(row_codes)==len(lines)==src['source_records'],f'{year}: wrong row count')
     members,national=aggregate(lines,codes,row_codes)
-    report=dict(schema=1,year=year,sourceSha=src['sha256'],sourceRows=len(lines),codes=codes,rowCodes=row_codes,members=members,national=national)
+    report=dict(schema=2,year=year,sourceSha=src['sha256'],sourceRows=len(lines),codes=codes,rowCodes=row_codes,members=members,national=national)
     dump(output/f'{year}.json',report)
     print(f'{year}: {len(lines):,} claims; {len(codes)} classification combinations; {len(members)} members',flush=True)
 
@@ -68,7 +76,7 @@ def verify(data,archive,reports,scope='all'):
     if scope=='all':require({p.name for p in reports.glob('*.json')}=={s['financial_year']+'.json' for s,_ in sources},'Report year set differs from snapshots')
     for src,old in sources:
         y=src['financial_year'];r=read(reports/f'{y}.json');lines=claim_rows(y,data,archive,old)
-        require(r['schema']==1 and r['year']==y and r['sourceSha']==src['sha256'] and r['sourceRows']==src['source_records']==len(lines),f'{y}: report provenance mismatch')
+        require(r['schema']==2 and r['year']==y and r['sourceSha']==src['sha256'] and r['sourceRows']==src['source_records']==len(lines),f'{y}: report provenance mismatch')
         require(all(len(c)==6 for c in r['codes']),f'{y}: wrong code schema')
         members,national=aggregate(lines,r['codes'],r['rowCodes']);
         for row,code_no in zip(lines,r['rowCodes'],strict=True):
@@ -76,7 +84,7 @@ def verify(data,archive,reports,scope='all'):
             require(code[0]==group(row[4],row[5],code[5],code[4]),f'{y} row {row[1]}: inconsistent purpose')
         require(members==r['members'] and national==r['national'],f'{y}: report aggregates do not reconcile')
         expected=[len(lines),*(sum(c[j] for c in lines) for j in range(7,11))]
-        for dim in DIMENSIONS:require([sum(v[j] for v in national[dim].values()) for j in range(5)]==expected,f'{y}: {dim} total mismatch')
+        for dim in (*DIMENSIONS,'scope'):require([sum(v[j] for v in national[dim].values()) for j in range(5)]==expected,f'{y}: {dim} total mismatch')
         total+=len(lines)
     print(f'Reports verified: {len(sources)} financial years, {total:,} published claim lines')
 

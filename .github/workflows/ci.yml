@@ -26,11 +26,15 @@ jobs:
           PYTHONPATH=backend/src python -m poundlens.release.verify apps/web/data
           PYTHONPATH=backend/src python -m poundlens.archive.verify apps/web/archive
           PYTHONPATH=backend/src python -m poundlens.reports.build verify
+          python scripts/check-public.py
       - name: Frontend checks
         run: |
           node --check apps/web/app.mjs
           node --check apps/web/model.mjs
           node --check apps/web/report-model.mjs
+          node --check apps/web/expense-overview.mjs
+          node --check apps/web/evidence.mjs
+          node --check apps/web/portrait-credits.mjs
           node --check apps/web/theme.js
           node --test tests/web/*.test.mjs
       - name: Package site preview

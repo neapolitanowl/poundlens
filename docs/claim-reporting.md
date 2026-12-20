@@ -1,4 +1,4 @@
-# Claim-purpose reporting (v0.3)
+# Claim-purpose reporting (v1.0)
 
 ## Four independent report dimensions
 
@@ -13,9 +13,13 @@ Every published claim line is assigned exactly one value in each dimension. Each
 
 The captured 17-year data contains 178 lines with deduction wording and 78 further lines with personal/private or non-parliamentary wording. No line was identified by the exact private-purpose structured labels used by this version. These are counts of source indications, not estimated totals for private spending. Some wording describes costs paid personally or business-only shares, and does not establish whether public money covered private use. The amount of a private portion is not reliably available. The site therefore does not claim that zero private expenditure occurred.
 
+## Additional purpose × expense type view
+
+Schema 2 adds the `scope` aggregate derived from the validated source codes. Its groups partition all claim lines by detailed cost type and grouped purpose (office/constituency, staff, MP travel, accommodation, family/carer, explicitly private label, other/unspecified). Line counts and all four signed money fields independently reconcile to source totals. Scope values do not infer the location or ownership of a property, claim beneficiary beyond the source classification, or the private portion of a bill. The included v1 snapshots were re-aggregated from the same previously verified claim classifications, not re-downloaded.
+
 ## Eligibility and legal findings
 
-IPSA explains that paid claims went through its approval process, unpaid claims were refused, and repayment can have several causes. The CSV's controlled refusal reasons (where supplied) are presented separately. A refusal for insufficient evidence, a late claim, or an amount outside the funding scheme is not itself a criminal finding. No judgement of criminal legality, misconduct or absence of misconduct is inferred from an individual claim. Formal investigations and reviews are separate records that need claim-level verification before being joined to a claim.
+IPSA explains that paid claims went through its approval process, unpaid claims were refused, and repayment can have several causes. The CSV's controlled refusal reasons (where supplied) are presented separately. A refusal for insufficient evidence, a late claim, or an amount outside the funding scheme is not itself a criminal finding. No judgement of criminal legality, misconduct or absence of misconduct is inferred from an individual claim. Formal investigations and reviews are presented in a separate, curated dated evidence section for verified identities; they are not joined to individual claims or used to infer other legal breaches. This is not a comprehensive case register.
 
 For TV licences, IPSA's 2015–16 scheme records the removal of accommodation TV-licence eligibility from **8 May 2015**. The 7 December 2026 guidance confirms office TV licences may be eligible for parliamentary work; residential or personal use is excluded under current rules. A published date can be a processing date or refer to an earlier expense. A line after the rule change therefore does not on its own establish ineligibility or wrongdoing. Do not apply a 2026 rule retrospectively. For other cost types, the applicable edition of the scheme and factual circumstances determine eligibility.
 
