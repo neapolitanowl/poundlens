@@ -1,0 +1,26 @@
+name: Refresh data candidate
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Refresh full pipeline
+        run: bash scripts/refresh-site.sh --output data/processed/candidate-site
+      - name: Validate candidate
+        run: PYTHONPATH=backend/src python -m poundlens.release.verify data/processed/candidate-site
+      - name: Download candidate for manual review
+        uses: actions/upload-artifact@v7
+        with:
+          name: poundlens-data-candidate
+          path: data/processed/candidate-site/
+          retention-days: 7

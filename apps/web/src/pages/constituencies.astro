@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+const consts = await loadJson<Record<string, any>>("/data/constituencies.json");
+---
+<BaseLayout title="Constituencies">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Constituency analysis</h1>
+    <table class="data-table w-full">
+      <thead><tr><th>Constituency</th><th>Members</th></tr></thead>
+      <tbody>
+        {Object.entries(consts).map(([name, data]: any) => (
+          <tr key={name}><td>{name}</td><td>{Object.keys(data)[0]?.length ?? 0}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>

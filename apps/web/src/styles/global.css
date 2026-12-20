@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #142b40;
+  --color-teal: #287f79;
+  --color-offwhite: #f3f5f7;
+  --color-slate: #64748b;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Source Sans 3", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-offwhite text-navy font-sans antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display font-semibold tracking-tight;
+}
+
+.data-table th {
+  @apply bg-navy text-offwhite text-xs uppercase tracking-wide font-medium;
+}
+
+.data-table td,
+.data-table th {
+  @apply border border-slate/20 p-2 text-sm;
+}
+
+.data-table tr:nth-child(even) {
+  @apply bg-white/60;
+}
+
+[data-party] {
+  /* party colours used only to identify parties, never approval/disapproval */
+}
+
+.party-chip {
+  @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium;
+}

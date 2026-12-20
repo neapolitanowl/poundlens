@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Compare MPs">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Compare MPs</h1>
+    <p class="text-slate mb-6">Select two MPs to compare expenditure across categories.</p>
+    <form id="compare-form" class="space-y-4">
+      <input type="text" name="a" placeholder="MP A name or ID" class="w-full rounded border border-slate/20 px-4 py-2" />
+      <input type="text" name="b" placeholder="MP B name or ID" class="w-full rounded border border-slate/20 px-4 py-2" />
+      <button type="button" class="w-fit rounded bg-teal text-white px-4 py-2">Compare</button>
+    </form>
+    <div id="result" class="mt-8"></div>
+  </div>
+  <script is:inline>{`
+    const form = document.getElementById('compare-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const [a, b] = [form.a.value, form.b.value];
+      if (!a || !b) return;
+      const result = document.getElementById('result');
+      result.textContent = 'Loading...';
+      const profiles = await Promise.all([fetch('/data/mp/' + a + '.json'), fetch('/data/mp/' + b + '.json')].map((r) => r.json().catch(() => null)));
+      if (!profiles[0] || !profiles[1]) { result.textContent = 'MP not found'; return; }
+      const [pa, pb] = profiles;
+      const years = Object.keys({ ...pa.years, ...pb.years });
+      result.innerHTML = years.map((y) => {
+        const sa = pa.years[y]?.spend ?? {};
+        const sb = pb.years[y]?.spend ?? {};
+        const totalA = Object.values(sa).filter((v: any) => typeof v === 'number').reduce((s: number, v: number) => s + v, 0);
+        const totalB = Object.values(sb).filter((v: any) => typeof v === 'number').reduce((s: number, v: number) => s + v, 0);
+        return `<div class="card mb-4"><h3>${y}</h3><p><strong>${pa.name}:</strong> £${(totalA/100).toLocaleString()}</p><p><strong>${pb.name}:</strong> £${(totalB/100).toLocaleString()}</p></div>`;
+      }).join("");
+    });
+  `}</script>
+</BaseLayout>

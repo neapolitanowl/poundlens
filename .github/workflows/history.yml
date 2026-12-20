@@ -1,0 +1,22 @@
+name: Historical data candidate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Download and verify historical catalogue
+        run: bash scripts/build-history.sh data/processed/history-candidate
+      - name: Package review candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: poundlens-history-candidate
+          path: data/processed/history-candidate/
+          retention-days: 7

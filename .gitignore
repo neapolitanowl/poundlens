@@ -246,3 +246,34 @@ data/processed/
 *.duckdb
 *.duckdb.wal
 # END POUNDLENS
+
+# PoundLens v0.1.0 required ignore rules
+# PoundLens local and generated files
+
+# BEGIN POUNDLENS
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+node_modules/
+.astro/
+dist/
+.wrangler/
+data/raw/
+data/processed/
+*.duckdb
+*.duckdb.wal
+# END POUNDLENS
+
+# Generated audit and discovery manifests are local.
+data/manifests/ipsa/

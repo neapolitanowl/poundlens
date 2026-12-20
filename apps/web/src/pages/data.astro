@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Data downloads">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Data downloads</h1>
+    <p class="text-slate mb-6">Download the versioned Parquet datasets used by the website.</p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li><a href="/data/downloads/claim_lines.parquet">claim_lines.parquet</a></li>
+      <li><a href="/data/downloads/annual_spend.parquet">annual_spend.parquet</a></li>
+      <li><a href="/data/downloads/annual_finance.parquet">annual_finance.parquet</a></li>
+    </ul>
+  </div>
+</BaseLayout>

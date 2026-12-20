@@ -17,3 +17,9 @@
 Do not publish financial figures until source identities, schemas, coverage,
 calculations, provenance, and reconciliation checks have been documented and
 validated. Display provisional reporting periods clearly.
+
+## v0.1 snapshot export
+
+The review frontend uses the sum of available published annual spend categories (office, staffing, accommodation, winding-up, travel and subsistence, other costs). Missing components are listed independently. Annual and individual claim measures remain separate. The static data includes each claim's file year, record position, date, category, cost type, claim number, status and signed monetary fields. Source narratives and journey endpoints are omitted. Source hashes and official links support further verification. No financial-year party allocation is inferred from current party membership.
+
+Before promoting a refreshed candidate to the reviewed site, check coverage, identity and reconciliation reports and the source publication notes. The manual workflow creates a candidate only. This version is a local review preview; it does not enable external publishing.
