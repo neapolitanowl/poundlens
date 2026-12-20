@@ -1,0 +1,87 @@
+name: Refresh data candidate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: poundlens-data-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Refresh and verify recent-year data and reporting
+        run: bash scripts/refresh-report-candidate.sh data/processed/review-candidate
+      - name: Check whether official source files changed
+        id: check
+        run: |
+          python - <<'PY'
+          import json, os
+          def hashes(path):
+              with open(path) as file:
+                  return {s['source_id']:s['sha256'] for s in json.load(file)['sources']}
+          changed = hashes('apps/web/data/index.json') != hashes('data/processed/review-candidate/data/index.json')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'changed={str(changed).lower()}\n')
+          print('Changed official source files:', changed)
+          PY
+      - name: Store validated review candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: poundlens-data-candidate
+          path: data/processed/review-candidate/
+          retention-days: 7
+  propose:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true' && vars.POUNDLENS_AUTO_PR == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: poundlens-data-candidate
+          path: data/processed/review-candidate
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Reverify candidate and prepare review branch
+        run: |
+          PYTHONPATH=backend/src python -m poundlens.release.verify data/processed/review-candidate/data
+          PYTHONPATH=backend/src python -m poundlens.reports.build verify --data data/processed/review-candidate/data --reports data/processed/review-candidate/reports --scope modern
+          cp -R data/processed/review-candidate/data/. apps/web/data/
+          cp -R data/processed/review-candidate/reports/. apps/web/reports/
+          PYTHONPATH=backend/src python -m poundlens.reports.build verify
+      - name: Open a review pull request (never merge automatically)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          pending=$(gh pr list --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/ipsa-"))] | length')
+          if [ "$pending" -gt 0 ]; then
+            echo 'A data-review PR is already open; the new verified candidate is available as an artifact.'
+            exit 0
+          fi
+          branch="automation/ipsa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git add apps/web/data apps/web/reports
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: refresh verified IPSA snapshot and claim reports'
+          git push -u origin "$branch"
+          gh pr create --base "$BASE_BRANCH" --head "$branch" --title 'Review refreshed IPSA data' --body 'Automated candidate: official source checksums changed. Data and report reconciliation passed. Review source coverage, identity labels and payment context before merging. No automatic merge or publication has occurred.'

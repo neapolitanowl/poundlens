@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+const summary = await loadJson<any>("/data/summary.json");
+---
+<BaseLayout title="History">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Historical spending</h1>
+    {Object.keys(summary.years).map((y: string) => (
+      <div class="card mb-4"><h2 class="font-bold">{y}</h2><p class="text-sm text-slate">{summary.years[y]?.national?.mp_count} MPs with spend</p></div>
+    ))}
+  </div>
+</BaseLayout>

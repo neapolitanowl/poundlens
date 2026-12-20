@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+const parties = await loadJson<Record<string, any>>("/data/parties.json");
+---
+<BaseLayout title="Parties">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Political party analysis</h1>
+    <p class="text-slate mb-6">Party affiliation used only to identify parties.</p>
+    <table class="data-table w-full">
+      <thead><tr><th>Party</th><th>Abbreviation</th><th>Members</th></tr></thead>
+      <tbody>
+        {Object.entries(parties).map(([name, data]: any) =>
+          <tr key={name}><td>{name}</td><td>{Object.keys(data)[0] ?? ""}</td><td>{Object.keys(data)[0]?.length ?? 0}</td></tr>
+        )}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>

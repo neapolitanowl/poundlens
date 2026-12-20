@@ -1,0 +1,53 @@
+---
+import "../styles/global.css";
+const { title } = Astro.props;
+const nav = [
+  { label: "Expenditure", href: "/expenditure" },
+  { label: "MPs", href: "/mps" },
+  { label: "Compare", href: "/compare" },
+  { label: "Claims", href: "/claims" },
+  { label: "Parties", href: "/parties" },
+  { label: "Constituencies", href: "/constituencies" },
+  { label: "Data", href: "/data" },
+];
+const footerLinks = [
+  { label: "Methodology", href: "/methodology" },
+  { label: "Sources", href: "/sources" },
+  { label: "Changelog", href: "/changelog" },
+  { label: "About", href: "/about" },
+  { label: "Interests", href: "/interests" },
+  { label: "History", href: "/history" },
+];
+---
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="poundlens — public money, public records, public accountability." />
+    <title>{title} — poundlens</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="bg-navy text-offwhite border-b border-slate/20">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <a href="/" class="text-lg font-display font-semibold tracking-tight hover:text-teal">poundlens</a>
+        <nav class="hidden md:flex items-center gap-5 text-sm font-medium">
+          {nav.map((item) => (
+            <a href={item.href} class="hover:text-teal underline-offset-4 hover:underline">{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+      <slot />
+    </main>
+    <footer class="bg-navy text-offwhite/80 text-xs border-t border-slate/20">
+      <div class="max-w-7xl mx-auto px-4 py-6 flex flex-wrap gap-x-6 gap-y-2">
+        {footerLinks.map((item) => (
+          <a href={item.href} class="hover:text-teal underline-offset-4 hover:underline">{item.label}</a>
+        ))}
+        <span class="ml-auto">Public money. Public records. Public accountability.</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,32 +1,19 @@
 # Architecture
 
-## Initial approach
-
-A static-first public website with a Python data-processing pipeline.
-
-1. Ingest official source datasets without changing the raw records.
-2. Validate, normalise, and reconcile them.
-3. Produce versioned, partitioned public JSON and downloadable data.
-4. Build the Astro/TypeScript frontend and publish via Cloudflare Pages.
-5. Use a dynamic API or hosted database only when a demonstrated need justifies it.
+PoundLens v0.3 uses a static site and an offline, reproducible Python pipeline.
 
 ```text
-Official sources -> Python ingestion -> validated records -> static datasets
-                                                          -> website build
-                                                          -> Cloudflare Pages
+Official IPSA CSVs -> discovery -> contract audit -> DuckDB
+                                                       |
+Parliament Members History API -> verified snapshots -> enriched DuckDB
+                                                       |
+                                      static JSON export and validation
+                                                       |
+                                        HTML, CSS and JavaScript site
 ```
 
-## Repository layout
+The reviewed dataset ships with the website. Browser requests are for local JSON; the website does not make external API requests or require accounts. Member profile histories and annual claim lines are loaded on demand. The data pipeline stores money in signed integer pence and immutable raw snapshots. Raw CSVs and DuckDB remain local; derived claim reports are static JSON bound to source hashes. The site exposes source record positions and checksums.
 
-- `apps/web/`: frontend application.
-- `backend/src/poundlens/`: Python package.
-- `data/manifests/`: version and provenance metadata.
-- `data/reference/`: reviewed reference mappings and schemas.
-- `data/raw/`: local source files (not committed).
-- `data/processed/`: generated data (not committed).
-- `tests/`: automated tests.
-- `docs/decisions/`: architecture decision records.
-- `scripts/`: project utilities.
-- `.github/workflows/`: CI/CD.
+GitHub Actions executes tests and validates the reviewed JSON on push or pull request. The scheduled recent-year refresh creates a verified candidate and optionally a pull request. A manual historical workflow rebuilds the archive. A reviewed merge on main can deploy to Pages when enabled.
 
-No live backend, domain purchase, paid API or deployment is configured yet.
+The static site can run on a local Python HTTP server or an eligible static host. No production server, database hosting or paid service is required. For future public hosting, verify the chosen provider's terms, complete a release review, and deploy the static directory.

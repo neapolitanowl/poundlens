@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+import { pounds } from "../services/data";
+
+const summary = await loadJson<Record<string, any>>("/data/summary.json");
+const years = Object.keys(summary.years);
+const year = yearParam ?? years[years.length - 1] ?? "2025-26";
+const national = summary.years[year]?.national ?? {};
+const total = pounds(national.total_spend_pence ?? 0);
+const median = pounds(national.median_total_spend_pence ?? 0);
+const medianOffice = pounds(national.median_office_spend_pence ?? 0);
+const claimsByStatus = summary.years[year]?.claims?.by_status ?? [];
+const claimsByCategory = summary.years[year]?.claims?.by_category ?? [];
+const mpCount = national.mp_count ?? 0;
+const spendRows = (await loadJson<Array<Record<string, any>>>("/data/mps.json")) ?? [];
+const categories = [...new Set(spendRows.map((r: any) => r.category ?? "Unknown"))];
+const categoryTotal = categories.reduce((acc, cat) => {
+  const rows = spendRows.filter((r: any) => r.category === cat);
+  acc[cat] = rows.reduce((sum: number, r: any) => sum + (r.office_spend_pence ?? 0) + (r.staffing_spend_pence ?? 0) + (r.accommodation_spend_pence ?? 0) + (r.winding_up_spend_pence ?? 0) + (r.travel_subsistence_uncapped_pence ?? 0) + (r.other_costs_uncapped_pence ?? 0), 0);
+  return acc;
+}, {} as Record<string, number>);
+---
+<BaseLayout title={`Expenditure overview — ${year}`}>
+
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <nav aria-label="Year selector" class="mb-6">
+      <select onchange={async (e) => { window.location.href = `/expenditure?year=${e.target.value}`; }}" class="rounded border border-slate/20 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-bg-navy">
+        {years.map((y) => (
+          <option key={y} value={y} selected={y === year}>
+            {y}
+          </option>
+        ))}
+      </select>
+    </nav>
+
+    <section>
+      <h1 class="text-3xl font-display font-bold mb-4">National expenditure overview</h1>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+        <div class="card">
+          <p class="text-slate text-xs uppercase tracking-wider">Total spend</p>
+          <p class="text-3xl font-bold">{total}</p>
+        </div>
+        <div class="card">
+          <p class="text-slate text-xs uppercase tracking-wider">Median total spend</p>
+          <p class="text-3xl font-bold">{median}</p>
+        </div>
+        <div class="card">
+          <p class="text-slate text-xs uppercase tracking-wider">Median office spend</p>
+          <p class="text-3xl font-bold">{medianOffice}</p>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-display font-semibold mb-6">Spend by category</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {categories.map((cat) => (
+          <div key={cat} class="card">
+            <p class="text-sm font-medium">{cat}</p>
+            <p class="text-xl font-bold">{pounds(categoryTotal[cat] ?? 0)}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="text-2xl font-display font-semibold mt-8 mb-6">Claim status breakdown</h2>
+      <table class="data-table w-full rounded overflow-hidden">
+        <thead>
+          <tr>
+            <th>Status</th>
+            <th>Lines</th>
+            <th>Claimed</th>
+            <th>Paid</th>
+            <th>Not paid</th>
+            <th>Repaid</th>
+          </tr>
+        </thead>
+        <tbody>
+          {claimsByStatus.map((row: any) => (
+            <tr key={row.status}>
+              <td>{row.status}</td>
+              <td>{row.lines}</td>
+              <td>{pounds(row.claimed_pence)}</td>
+              <td>{pounds(row.paid_pence)}</td>
+              <td>{pounds(row.not_paid_pence)}</td>
+              <td>{pounds(row.repaid_pence)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseLayout>

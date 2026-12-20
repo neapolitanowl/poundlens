@@ -1,23 +1,42 @@
 name: CI
-
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  backend-tests:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Run unit tests
-        run: make test
+      - name: Install DuckDB
+        run: |
+          python -m pip install --only-binary=:all: -r requirements/warehouse.txt
+      - name: Test pipeline
+        run: |
+          PYTHONPATH=backend/src python -m unittest discover -s tests/unit -b
+          PYTHONPATH=backend/src python -m unittest discover -s tests/integration -b
+      - name: Verify both static snapshots and report totals
+        run: |
+          PYTHONPATH=backend/src python -m poundlens.release.verify apps/web/data
+          PYTHONPATH=backend/src python -m poundlens.archive.verify apps/web/archive
+          PYTHONPATH=backend/src python -m poundlens.reports.build verify
+      - name: Frontend checks
+        run: |
+          node --check apps/web/app.mjs
+          node --check apps/web/model.mjs
+          node --check apps/web/report-model.mjs
+          node --check apps/web/theme.js
+          node --test tests/web/*.test.mjs
+      - name: Package site preview
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: poundlens-static-preview
+          path: apps/web/
+          retention-days: 7

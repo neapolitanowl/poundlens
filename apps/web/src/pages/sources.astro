@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+const sources = await loadJson<Record<string, any>>("/data/sources.json");
+---
+<BaseLayout title="Sources">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Official sources</h1>
+    <table class="data-table w-full">
+      <thead><tr><th>Source</th><th>Financial year</th><th>Records</th><th>URL</th></tr></thead>
+      <tbody>
+        {Object.values(sources).map((s: any) => (
+          <tr key={s.source_id}><td>{s.source_id}</td><td>{s.financial_year}</td><td>{s.source_records}</td><td>{s.source_url}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+import { pounds } from "../services/data";
+
+const summary = await loadJson<Record<string, any>>("/data/summary.json");
+const year = Object.keys(summary.years).sort().pop() ?? "2025-26";
+const national = summary.years[year]?.national ?? {};
+const mps = await loadJson<Array<{ member_id: string; name: string; constituency: string; party: string | null }>>("/data/mps.json");
+const median = pounds(national.median_total_spend_pence);
+const total = pounds(national.total_spend_pence);
+---
+<BaseLayout title="Homepage">
+  <div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+    <section class="bg-navy text-offwhite rounded-xl p-6 md:p-8">
+      <h1 class="text-3xl md:text-4xl font-display font-bold mb-4">poundlens</h1>
+      <p class="text-lg opacity-90 mb-6">
+        Public money. Public records. Public accountability. Explore UK parliamentary expenditure,
+        verified against official IPSA and UK Parliament sources.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="/mps" class="button">Explore MPs</a>
+        <a href="/expenditure" class="button">Expenditure overview</a>
+        <a href="/compare" class="button">Compare MPs</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-display font-semibold mb-4">Your money. Their spending.</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="card">
+          <p class="text-slate text-sm">Total parliamentary expenditure</p>
+          <p class="text-2xl font-bold">{total}</p>
+          <p class="text-xs text-slate">Selected financial year: {year}</p>
+        </div>
+        <div class="card">
+          <p class="text-slate text-sm">Median expenditure per MP</p>
+          <p class="text-2xl font-bold">{median}</p>
+          <p class="text-xs text-slate">Selected financial year: {year}</p>
+        </div>
+        <div class="card">
+          <p class="text-slate text-sm">MPs with published spend</p>
+          <p class="text-2xl font-bold">{national.mp_count}</p>
+          <p class="text-xs text-slate">Financial year {year}</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="text-2xl font-display font-semibold mb-4">Explore MPs</h2>
+      <p class="text-slate mb-4">Find your representative and view their spending, claims and declared interests.</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {mps.slice(0, 6).map((mp) => (
+          <li class="card">
+            <h3 class="font-bold">{mp.name}</h3>
+            <p class="text-xs text-slate">{mp.constituency}</p>
+            <p class="text-xs text-slate">{mp.party ?? "—"}</p>
+            <a href={`/mps/${mp.member_id}/${slugify(mp.name)}`} class="button block mt-3">View profile</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

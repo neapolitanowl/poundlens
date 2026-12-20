@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadJson } from "../services/data";
+const mps = await loadJson<any[]>("/data/mps.json");
+---
+<BaseLayout title="MPs">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-display font-bold mb-6">Search MPs</h1>
+    <input id="q" placeholder="Search by name or constituency" class="w-full rounded border border-slate/20 px-4 py-2 mb-6 focus:outline-none focus:ring-2 focus:ring-teal" />
+    <ul id="list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {mps.map((mp: any) => (
+        <li class="card">
+          <h2 class="font-bold">{mp.name}</h2>
+          <p class="text-sm text-slate">{mp.constituency}</p>
+          <p class="text-sm text-slate">{mp.party ?? "—"}</p>
+          <a href={`/mps/${mp.member_id}/${mp.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} class="button block mt-2">View profile</a>
+        </li>
+      ))}
+    </ul>
+    <script is:inline>{`
+      const q = document.getElementById('q');
+      const list = document.getElementById('list');
+      const mps = ${JSON.stringify(mps)};
+      q.addEventListener('input', () => {
+        const t = q.value.toLowerCase();
+        list.innerHTML = mps.filter((m) => (m.name + ' ' + m.constituency).toLowerCase().includes(t)).map((m) =>
+          `<li class="card"><h2 class="font-bold">${m.name}</h2><p class="text-sm text-slate">${m.constituency}</p><a href="/mps/${m.member_id}/${m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${m.name}</a></li>`
+        ).join("");
+      });
+    `}</script>
+  </div>
+</BaseLayout>
