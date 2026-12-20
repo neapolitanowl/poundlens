@@ -1,6 +1,7 @@
-import {groups,metricLabel,reportValue} from './report-model.mjs';
+import {groups,metricLabel,reportValue,scopeLabels,groupLabel} from './report-model.mjs?v=1.0.0';
 export const labels={annualTotal:'Annual reported spend',paid:'Published claim payments',salary:'Basic salary',office:'Annual office spend',staffing:'Annual staffing spend',accommodation:'Annual accommodation spend',travel:'Annual travel & subsistence'};
 for(const [dim,entries] of Object.entries(groups))for(const k of Object.keys(entries))labels[`report:${dim}:${k}`]=metricLabel(dim,k);
+for(const scope of Object.keys(scopeLabels))for(const item of Object.keys(groups.item)){const key=scope+'|'+item;labels['report:scope:'+key]=groupLabel('scope',key)+' · paid'}
 export const money=v=>v===null||v===undefined?'Unavailable':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(v/100);
 export const number=v=>v===null||v===undefined?'Unavailable':new Intl.NumberFormat('en-GB').format(v);
 export function value(m,metric){if(metric.startsWith('report:')){const [,d,k]=metric.split(':');return reportValue(m.report,d,k)}if(metric==='salary')return m.finance?.basic_salary??null;if(['office','staffing','accommodation'].includes(metric))return m.annual?.[metric+'_spend']??null;if(metric==='travel')return m.annual?.travel_subsistence_uncapped??null;return m[metric]??null}
