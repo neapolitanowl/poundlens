@@ -1,4 +1,4 @@
-# Public release checklist (v1.0.0)
+# Public release checklist (v1.0.1)
 
 ## Source and scope
 - The exact IPSA files used by the site are identified by year, URL, capture date, row count and SHA-256. The 2010–11 to 2026–27 archive includes current-year partial data.

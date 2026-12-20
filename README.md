@@ -1,10 +1,17 @@
-# PoundLens v1.0.0
+# PoundLens v1.0.1
 
 **Follow the public pound.**
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
+
+### v1.0.1 — profile usability and council tax
+
+- The member report uses independent card columns, a full-width transport section, an aligned portrait header and a responsive comparison table.
+- Select the circular **i** beside a cost to read its meaning, classification limitations and official IPSA guidance. Hover for a tooltip; click or tap for the full explanation. Keyboard users can open it with Enter or Space and close it with Escape. The year-specific handbook is linked for 2025–26 and 2026–27; the historic scheme archive is linked for older years.
+- Council tax is separated into residential work accommodation, office/constituency-labelled costs and other/unspecified purpose. The published classifications do not identify private main-home bills or party-political premises. Business rates are shown separately. An expense being residential is not proof of private misuse, nor is a paid status a legal finding.
+- This is a presentation-only update to the v1.0 snapshot. Existing report schema, underlying records, historical coverage, amounts, GitHub workflows and automation are unchanged. No regeneration or further download is required.
 
 ### v1.0 release
 
@@ -25,7 +32,7 @@ From the repository root:
 bash scripts/serve.sh 8010
 ```
 
-Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.0**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.0.0 and schema 2.
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.0.1**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.0.0 and schema 2.
 
 The website reads the versioned JSON files under `apps/web/data/`, `apps/web/archive/`, and `apps/web/reports/`. They are included in the repository, so no live source download or enrichment is needed before opening the site. Opening index.html directly via file:// is unsupported because browsers restrict local fetches.
 
@@ -133,7 +140,7 @@ This repository is public and uses `main` as its default branch. Commit code, do
 
 ### Merge the working version
 
-If you are on `feature/historical-data-and-usability`, commit and push the v1.0 changes there. Open a pull request with base `main` and compare `feature/historical-data-and-usability`. Wait for CI and review the changes, then merge. If you use a different feature branch, substitute its name.
+If you are on `feature/historical-data-and-usability`, commit and push the v1.0.1 changes there. Open a pull request with base `main` and compare `feature/historical-data-and-usability`. Wait for CI and review the changes, then merge. If you use a different feature branch, substitute its name.
 
 ### Publish using GitHub Pages (free for a public project)
 

@@ -5,13 +5,13 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'apps/web'
 def read(name):
     return json.loads((root/name).read_text(encoding='utf-8'))
-allowed={'.gitkeep','index.html','style.css','favicon.png','theme.js','app.mjs','model.mjs','report-model.mjs','expense-overview.mjs','evidence.mjs','portrait-credits.mjs','release.json'}
+allowed={'.gitkeep','index.html','style.css','favicon.png','theme.js','app.mjs','model.mjs','report-model.mjs','expense-overview.mjs','expense-help.mjs','evidence.mjs','portrait-credits.mjs','release.json'}
 for folder in ['data','archive']:
     allowed.add(folder+'/manifest.json')
     allowed.update(folder+'/'+f for f in read(folder+'/manifest.json')['files'])
 sources=read('data/index.json')['years']+read('archive/catalog.json')['years']
 allowed.update('reports/'+y+'.json' for y in sources)
-assert read('release.json')['version']=='1.0.0'
+assert read('release.json')['version']=='1.0.1'
 actual=set()
 size=0
 for p in root.rglob('*'):
