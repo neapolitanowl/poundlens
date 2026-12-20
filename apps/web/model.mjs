@@ -1,7 +1,9 @@
+import {groups,metricLabel,reportValue} from './report-model.mjs';
 export const labels={annualTotal:'Annual reported spend',paid:'Published claim payments',salary:'Basic salary',office:'Annual office spend',staffing:'Annual staffing spend',accommodation:'Annual accommodation spend',travel:'Annual travel & subsistence'};
+for(const [dim,entries] of Object.entries(groups))for(const k of Object.keys(entries))labels[`report:${dim}:${k}`]=metricLabel(dim,k);
 export const money=v=>v===null||v===undefined?'Unavailable':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(v/100);
 export const number=v=>v===null||v===undefined?'Unavailable':new Intl.NumberFormat('en-GB').format(v);
-export function value(m,metric){if(metric==='salary')return m.finance?.basic_salary??null;if(['office','staffing','accommodation'].includes(metric))return m.annual?.[metric+'_spend']??null;if(metric==='travel')return m.annual?.travel_subsistence_uncapped??null;return m[metric]??null}
+export function value(m,metric){if(metric.startsWith('report:')){const [,d,k]=metric.split(':');return reportValue(m.report,d,k)}if(metric==='salary')return m.finance?.basic_salary??null;if(['office','staffing','accommodation'].includes(metric))return m.annual?.[metric+'_spend']??null;if(metric==='travel')return m.annual?.travel_subsistence_uncapped??null;return m[metric]??null}
 export function service(m){if(m.serviceDays===null)return 'Unknown service';if(m.serviceDays===0)return 'No Commons service';if(m.serviceDays===m.periodDays)return 'Full elapsed period';return 'Partial period'}
 export function filtered(members,{year,query='',party='',serviceFilter='',metric='annualTotal',sort='value',direction=-1}){
  const normalise=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('en-GB').replace(/['’]/g,'');
