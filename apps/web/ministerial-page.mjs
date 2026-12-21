@@ -65,7 +65,7 @@ function renderBreakdown(rows){
 function render({anchor=false}={}){
  const f=getFilters(),rows=filterRecords({id:member,event,...f}).filter(r=>!linked||relatedRecords(r).length>0),t=totals(rows);
  const excluded=rows.filter(r=>r.kind==='travel'&&['arithmetic-review','format-review','pending'].includes(r.state));
- $('minister-title').textContent=member?name()+': ministerial expenses & gifts':'Ministerial expenses & gifts';
+ $('minister-title').textContent=member?name()+': ministerial expenses':'Ministerial expenses';
  $('minister-intro').textContent=member?'Check this person’s government travel, hospitality received, policy and reporting. MP expenses are a separate source.':'Follow public travel costs, gifts of event access or meals, and documented connections. Search by person, party, provider or department.';
  $('minister-person-links').innerHTML=member?link(people[member]?.house==='Lords'?'https://members.parliament.uk/member/'+member+'/career':memberUrl(member,people[member]?.name||fallbackName),people[member]?.house==='Lords'?'Official Parliament profile ↗':'MP expenses & history →')+' · '+link(govSearch(name()),'Search further official disclosures ↗')+' · '+link(ministerialUrl(),'All ministers'):'';
  $('minister-event').hidden=!event;

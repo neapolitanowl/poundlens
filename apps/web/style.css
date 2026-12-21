@@ -522,7 +522,7 @@ main.shell>section[hidden],.postcode-results[hidden]{display:none}
 .donor-type-grid strong,.donor-party-grid>article>strong{font-size:1.15rem;overflow-wrap:anywhere}
 .donor-party-grid dl{margin:0}.donor-party-grid dl>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}.donor-party-grid dd{margin:0}
 .analytics-tag-status{display:block;background:var(--soft);border-radius:9px;padding:14px 16px;margin:12px 0;color:var(--ink)}
-@media(max-width:1320px){
+@media(max-width:1399px){
  .top-inner{grid-template-columns:minmax(0,1fr) auto}
  .top-inner .header-actions{grid-column:2;grid-row:1}
  .top-inner nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:6px 20px}
@@ -570,3 +570,18 @@ main.shell>section[hidden],.postcode-results[hidden]{display:none}
 
 .postcode-area[hidden]{display:none!important}
 .postcode-area{min-height:44px}
+
+/* Compact single-row desktop navigation */
+@media (min-width: 1400px) {
+    .top .top-in    .top .top-max-width: 1500px;
+    }
+
+    .top-inner nav {
+        flex-wrap: nowrap;
+        gap: clamp(10px, 1vw, 16px);
+    }
+
+    .top-inner nav a {
+        white-space: nowrap;
+    }
+}
