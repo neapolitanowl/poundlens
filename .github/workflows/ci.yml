@@ -41,6 +41,7 @@ jobs:
           node --check apps/web/government.mjs
           node --check apps/web/editorial.mjs
           node --check apps/web/support.mjs
+          node --check apps/web/donor-model.mjs
           node --check apps/web/records.mjs
           node --check apps/web/member-records.mjs
           node --check apps/web/inflation.mjs

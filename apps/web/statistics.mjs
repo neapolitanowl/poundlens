@@ -1,3 +1,4 @@
+import {types,donorTotals} from './donor-model.mjs?v=1.5.0';
 import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=1.5.0';
 import {byParty} from './public-spending.mjs?v=1.5.0';
 import {money,number} from './model.mjs?v=1.5.0';
@@ -43,3 +44,5 @@ async function init(){
  $('stats-measure').onchange=chart;y.onchange=representation;chart();await representation();
 }
 init().catch(()=>{$('coverage-stats').textContent='IPSA source summary unavailable. Ministerial statistics are still available.'});
+
+get('transparency/donors.json').then(d=>{$('donor-stats').innerHTML=Object.entries(donorTotals(d.rows)).map(([k,t])=>stat(types[k],money(t.pence),number(t.count)+' source entries')).join('')}).catch(()=>{$('donor-stats').textContent='Funding snapshot unavailable.'});

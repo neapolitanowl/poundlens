@@ -377,3 +377,6 @@ html.profile-open body{position:fixed;top:var(--profile-offset,0px);left:0;right
 
 .hero-quick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}.hero-quick a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}.hero-quick .secondary{padding:10px 14px}
 @media(max-width:540px){.hero-quick a{flex:1 1 100%;width:100%}}
+
+/* Funding filters and timeline */
+#donor-context{margin:16px 0;scroll-margin-top:24px}#donor-context p{line-height:1.65}#record-summary .stats{margin:14px 0} @media(min-width:751px){.gov-fields:has(#records-party-label:not([hidden])){grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr)}}
