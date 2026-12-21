@@ -1,8 +1,8 @@
 // Reviewed public transparency records, captured 2026-12-21 from official previews.
 // Values are integer pence; nil, pending, malformed and missing are distinct.
 // IDs link to independently verified UK Parliament member profiles, not names alone.
-import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=1.5.0';
-import {ministerialTravel,source} from './ministerial.mjs?v=1.5.0';
+import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.0.0';
+import {ministerialTravel,source} from './ministerial.mjs?v=2.0.0';
 export const reviewedOn='2026-12-21';
 export const people=expandedPeople;
 const dcms='Department for Culture, Media and Sport (DCMS)';
@@ -62,12 +62,12 @@ export const contexts=Object.freeze([
  {id:'world-cup-news',kind:'reporting',title:'World Cup flights: reported group cost',date:'2026-12-19',people:['4082'],event:'world-cup-atlanta',publisher:'The Sun, reporting on BBC freedom-of-information reporting',url:'https://www.thesun.co.uk/news/41451302/lisa-nandy-world-cup-flights-cost-taxpayers/',relatedUrl:'https://www.bbc.co.uk/news/articles/ck9872g0z686o',summary:'Reporting puts the flights for Nandy and two accompanying officials at around £25,000. This is a reported group cost, not her individual ticket, and may overlap her official travel entry. The underlying FOI response has not been independently obtained by PoundLens.',response:'The department said attendance at major sporting events supports British teams and engagement with international stakeholders. The reporting also says the Government maintained that no rules were breached. This is the reported response, not an independent legal finding.',related:'The July travel entry and FIFA hospitality declaration identify the same World Cup semi-final on 15 July. The disclosures do not establish whether cheaper travel options were considered or what measurable benefits resulted.'}
 ]);
 export function memberUrl(id,name='',year='2026-27'){
- const p=new URLSearchParams({v:'1.5.0',mp:String(id),year});
+ const p=new URLSearchParams({v:'2.0.0',mp:String(id),year});
  if(name)p.set('q',name);
  return 'mps.html?'+p.toString();
 }
 export function ministerialUrl(id,name=''){
- const p=new URLSearchParams({v:'1.5.0'});
+ const p=new URLSearchParams({v:'2.0.0'});
  if(id)p.set('mp',String(id));if(name)p.set('name',name);
  return 'ministerial.html?'+p.toString();
 }

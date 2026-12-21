@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const web=new URL('../../apps/web/',import.meta.url);
 const read=f=>readFileSync(new URL(f,web),'utf8');
 const version=JSON.parse(read('release.json')).version;
-const pages=['index.html','mps.html','government.html','records.html','about.html','ministerial.html','statistics.html'];
+const pages=['index.html','mps.html','government.html','records.html','about.html','ministerial.html','statistics.html','connections.html'];
 
 test('all page links and home/brand navigation target the current version',()=>{
  for (const page of pages) {
@@ -31,10 +31,10 @@ test('both GET search forms carry release version separately from query',()=>{
  }
 });
 test('legacy bookmarks preserve MP, year, search and anchor without a redirect loop',()=>{
- const code=read('home.mjs').replace(/^import [^\n]+;\n/,'');
+ const code=read('home.mjs').replace(/^import [^\n]+;\n/gm,'');
  function redirect(path) {
   const urls=[];
-  vm.runInNewContext(code,{URL,location:{href:'https://example.invalid/poundlens/'+path,replace:u=>urls.push(new URL(u))}});
+  vm.runInNewContext(code,{URL,document:{getElementById:()=>null},location:{href:'https://example.invalid/poundlens/'+path,replace:u=>urls.push(new URL(u))}});
   return urls;
  }
  let [u]=redirect('?mp=123&year=2025-26&q=rent#reports');

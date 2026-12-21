@@ -3,14 +3,30 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "30 7 * * *"
+    - cron: "30 8 * * *"
+    - cron: "30 16 * * *"
+    - cron: "30 17 * * *"
 permissions:
   contents: read
 concurrency:
   group: poundlens-pages
   cancel-in-progress: false
 jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    outputs:
+      slot: ${{ steps.slot.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: slot
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: python3 scripts/schedule-london.py
   build:
-    if: github.ref_name == github.event.repository.default_branch && vars.POUNDLENS_PUBLISH == 'true'
+    needs: schedule
+    if: github.ref_name == github.event.repository.default_branch && vars.POUNDLENS_PUBLISH == 'true' && needs.schedule.outputs.slot != 'skip'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -31,6 +47,38 @@ jobs:
           PYTHONPATH=backend/src python -m poundlens.reports.build verify
           python scripts/check-public.py
           node --test tests/web/*.test.mjs
+          node scripts/build-connections.mjs --check
+      - name: Update consented aggregate statistics if configured
+        env:
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$GA4_PROPERTY_ID" ] || [ -z "$GA4_SERVICE_ACCOUNT_JSON" ]; then
+            echo 'GA4 reporting not configured; leaving the reviewed stats snapshot unchanged.'
+          else
+            umask 077
+            export GOOGLE_APPLICATION_CREDENTIALS="$(mktemp)"
+            trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+            printf '%s' "$GA4_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
+            unset GA4_SERVICE_ACCOUNT_JSON
+            python -m pip install 'google-analytics-data>=0.18,<1'
+            python scripts/analytics-snapshot.py || echo 'GA4 report unavailable; previous snapshot retained.'
+            python scripts/check-public.py
+          fi
+      - name: Generate indexable profiles and sitemap
+        run: node scripts/build-seo.mjs
+      - name: Produce daily social drafts
+        if: needs.schedule.outputs.slot == 'morning' || github.event_name == 'workflow_dispatch'
+        run: |
+          python -m pip install 'Pillow>=11,<13'
+          python scripts/daily-social.py
+      - name: Save social drafts for editorial review
+        if: needs.schedule.outputs.slot == 'morning' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v7
+        with:
+          name: poundlens-social-draft
+          path: data/processed/social-draft/
+          retention-days: 7
       - name: Set up Pages
         uses: actions/configure-pages@v5
       - name: Package the static site only

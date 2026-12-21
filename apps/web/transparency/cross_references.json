@@ -1,0 +1,344 @@
+{
+  "schema": 1,
+  "trails": [
+    {
+      "id": "world-cup-atlanta",
+      "type": "documented-event",
+      "confidence": "reviewed event label and date window",
+      "title": "World Cup semi-final",
+      "date": "2026-07-15",
+      "people": [
+        {
+          "id": "4082",
+          "name": "Lisa Nandy"
+        }
+      ],
+      "records": [
+        {
+          "id": "dcmsQ2-1",
+          "personId": "4082",
+          "name": "Lisa Nandy",
+          "date": "2026-07-15",
+          "kind": "travel",
+          "title": "World Cup semi-final",
+          "provider": null,
+          "total": null,
+          "approxPounds": 9919,
+          "state": "format-review",
+          "source": "https://www.gov.uk/csv-preview/6b214cfd151adcdc01d0c806/DCMS_ministerial_overseas_travel__1_July_to_30_September_2026.csv",
+          "sourceRow": 1
+        },
+        {
+          "id": "dcmsJuly-3",
+          "personId": "4082",
+          "name": "Lisa Nandy",
+          "date": "2026-07-15",
+          "kind": "hospitality",
+          "title": "England v Argentina World Cup ticket",
+          "provider": "FIFA",
+          "total": 95000,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6a8f42823b22fb169dc18e77/2026-08-26_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 3
+        }
+      ],
+      "contexts": [
+        {
+          "id": "world-cup-news",
+          "title": "World Cup flights: reported group cost",
+          "url": "https://www.thesun.co.uk/news/41451302/lisa-nandy-world-cup-flights-cost-taxpayers/"
+        }
+      ],
+      "caveat": "Same documented event. Reported public travel costs and estimated hospitality values are different measures; do not add them or infer misconduct."
+    },
+    {
+      "id": "british-grand-prix",
+      "type": "documented-event",
+      "confidence": "reviewed event label and date window",
+      "title": "British Grand Prix ticket and hospitality",
+      "date": "2026-07-05",
+      "people": [
+        {
+          "id": "4082",
+          "name": "Lisa Nandy"
+        },
+        {
+          "id": "4607",
+          "name": "Stephanie Peacock"
+        }
+      ],
+      "records": [
+        {
+          "id": "dcmsJuly-1",
+          "personId": "4082",
+          "name": "Lisa Nandy",
+          "date": "2026-07-05",
+          "kind": "hospitality",
+          "title": "British Grand Prix ticket and hospitality",
+          "provider": "Motorsport UK",
+          "total": 120000,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6a8f42823b22fb169dc18e77/2026-08-26_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 1
+        },
+        {
+          "id": "dcmsJuly-8",
+          "personId": "4607",
+          "name": "Stephanie Peacock",
+          "date": "2026-07-05",
+          "kind": "hospitality",
+          "title": "British Grand Prix ticket and hospitality",
+          "provider": "Motorsport UK",
+          "total": 240000,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6a8f42823b22fb169dc18e77/2026-08-26_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 8
+        }
+      ],
+      "contexts": [],
+      "caveat": "Same documented event. Reported public travel costs and estimated hospitality values are different measures; do not add them or infer misconduct."
+    },
+    {
+      "id": "european-athletics",
+      "type": "documented-event",
+      "confidence": "reviewed event label and date window",
+      "title": "European Athletics ticket and hospitality",
+      "date": "2026-08-10",
+      "people": [
+        {
+          "id": "4082",
+          "name": "Lisa Nandy"
+        },
+        {
+          "id": "4607",
+          "name": "Stephanie Peacock"
+        }
+      ],
+      "records": [
+        {
+          "id": "dcmsAug-1",
+          "personId": "4082",
+          "name": "Lisa Nandy",
+          "date": "2026-08-11",
+          "kind": "hospitality",
+          "title": "European Athletics ticket and hospitality",
+          "provider": "Birmingham 2026",
+          "total": 11000,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6ab3aeb08cb3c0580e50105b/2026-09-23_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 1
+        },
+        {
+          "id": "dcmsAug-6",
+          "personId": "4607",
+          "name": "Stephanie Peacock",
+          "date": "2026-08-10",
+          "kind": "hospitality",
+          "title": "European Athletics morning session",
+          "provider": "Birmingham 2026",
+          "total": 6000,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6ab3aeb08cb3c0580e50105b/2026-09-23_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 6
+        }
+      ],
+      "contexts": [],
+      "caveat": "Same documented event. Reported public travel costs and estimated hospitality values are different measures; do not add them or infer misconduct."
+    },
+    {
+      "id": "nato-ankara",
+      "type": "documented-event",
+      "confidence": "reviewed event label and date window",
+      "title": "NATO Summit",
+      "date": "2026-07-07",
+      "people": [
+        {
+          "id": "4243",
+          "name": "Dan Jarvis"
+        },
+        {
+          "id": "4514",
+          "name": "Keir Starmer"
+        }
+      ],
+      "records": [
+        {
+          "id": "defenceQ2-1",
+          "personId": "4243",
+          "name": "Dan Jarvis",
+          "date": "2026-07-07",
+          "kind": "travel",
+          "title": "NATO Summit",
+          "provider": null,
+          "total": 1932762,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6b16b1e4682df405dfebdde1/MOD_s_ministerial_overseas_travel__July_to_September_2026.csv",
+          "sourceRow": 1
+        },
+        {
+          "id": "no10-1",
+          "personId": "4514",
+          "name": "Sir Keir Starmer",
+          "date": "2026-07-07",
+          "kind": "travel",
+          "title": "NATO Summit",
+          "provider": null,
+          "total": 6168924,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6b2156a2963d6bb841d0c824/No10_-_Ministers__Overseas_Travel_-_July_to_September_2026.csv",
+          "sourceRow": 1
+        }
+      ],
+      "contexts": [],
+      "caveat": "Same documented event. Reported public travel costs and estimated hospitality values are different measures; do not add them or infer misconduct."
+    },
+    {
+      "id": "ny-climate-week",
+      "type": "documented-event",
+      "confidence": "reviewed event label and date window",
+      "title": "New York Climate Week",
+      "date": "2026-09-20",
+      "people": [
+        {
+          "id": "5260",
+          "name": "Katie White"
+        },
+        {
+          "id": "5099",
+          "name": "Miatta Fahnbulleh"
+        }
+      ],
+      "records": [
+        {
+          "id": "energyQ2-3",
+          "personId": "5260",
+          "name": "Katie White",
+          "date": "2026-09-20",
+          "kind": "travel",
+          "title": "New York Climate Week",
+          "provider": null,
+          "total": 1080193,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6b1a731f03ce23c9c0f8b322/DESNZ_-_July_to_September_2026_-_Ministers_Overseas_Travel.csv",
+          "sourceRow": 3
+        },
+        {
+          "id": "energyQ2-6",
+          "personId": "5099",
+          "name": "Miatta Fahnbulleh",
+          "date": "2026-09-20",
+          "kind": "travel",
+          "title": "New York Climate Week",
+          "provider": null,
+          "total": 1539929,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6b1a731f03ce23c9c0f8b322/DESNZ_-_July_to_September_2026_-_Ministers_Overseas_Travel.csv",
+          "sourceRow": 6
+        }
+      ],
+      "contexts": [],
+      "caveat": "Same documented event. Reported public travel costs and estimated hospitality values are different measures; do not add them or infer misconduct."
+    },
+    {
+      "id": "uk-music-party",
+      "type": "documented-event",
+      "confidence": "reviewed event label and date window",
+      "title": "Summer party",
+      "date": "2026-07-13",
+      "people": [
+        {
+          "id": "4082",
+          "name": "Lisa Nandy"
+        },
+        {
+          "id": "3966",
+          "name": "Ian Murray"
+        }
+      ],
+      "records": [
+        {
+          "id": "dcmsJuly-2",
+          "personId": "4082",
+          "name": "Lisa Nandy",
+          "date": "2026-07-13",
+          "kind": "hospitality",
+          "title": "Summer party",
+          "provider": "UK Music",
+          "total": 5600,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6a8f42823b22fb169dc18e77/2026-08-26_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 2
+        },
+        {
+          "id": "dcmsJuly-6",
+          "personId": "3966",
+          "name": "Ian Murray",
+          "date": "2026-07-13",
+          "kind": "hospitality",
+          "title": "Summer party",
+          "provider": "UK Music",
+          "total": 5600,
+          "approxPounds": null,
+          "state": "published",
+          "source": "https://www.gov.uk/csv-preview/6a8f42823b22fb169dc18e77/2026-08-26_-_Hospitality_Split_by_Department_for_Culture__Media_and_Sport.csv",
+          "sourceRow": 6
+        }
+      ],
+      "contexts": [],
+      "caveat": "Same documented event. Reported public travel costs and estimated hospitality values are different measures; do not add them or infer misconduct."
+    }
+  ],
+  "timeline": {
+    "party": "Reform UK",
+    "members": [
+      {
+        "id": "5091",
+        "name": "Nigel Farage"
+      },
+      {
+        "id": "5161",
+        "name": "Richard Tice"
+      }
+    ],
+    "references": [
+      "C0844196",
+      "C0844195"
+    ],
+    "meeting": "2025-09-25",
+    "disclosed": "2026-12-18",
+    "minutes": "https://www.bankofengland.co.uk/freedom-of-information/2026/governors-meeting-with-reform-mps",
+    "reporting": "https://apnews.com/article/b0fc280daea945583a5389b4da75f4e6",
+    "donations": [
+      {
+        "reference": "C0844196",
+        "donor": "Christopher Harborne",
+        "party": "Reform UK",
+        "unit": "Central Party",
+        "amount": 3600000000,
+        "received": "2026-07-02",
+        "accepted": "2026-07-03"
+      },
+      {
+        "reference": "C0844195",
+        "donor": "Ben Delo",
+        "party": "Reform UK",
+        "unit": "Central Party",
+        "amount": 3600000000,
+        "received": "2026-07-02",
+        "accepted": "2026-07-03"
+      }
+    ],
+    "type": "documented-chronology",
+    "confidence": "separately documented records; no causal inference"
+  }
+}

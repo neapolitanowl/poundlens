@@ -6,4 +6,5 @@ if [ -e "$out" ]; then echo "Choose a fresh candidate directory: $out" >&2; exit
 bash scripts/refresh-site.sh --output "$out/data"
 PYTHONPATH=backend/src .venv/bin/python -m poundlens.reports.build build --data "$out/data" --reports "$out/reports" --raw-root data/raw --scope modern
 PYTHONPATH=backend/src .venv/bin/python -m poundlens.release.verify "$out/data"
+python3 scripts/build-journeys.py --snapshot "$out/data" --raw-root data/raw --output "$out/journeys"
 echo "Review candidate: $out (data/ + reports/). The live snapshot is unchanged."

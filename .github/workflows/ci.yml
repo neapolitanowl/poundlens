@@ -51,7 +51,10 @@ jobs:
           node --check apps/web/evidence.mjs
           node --check apps/web/portrait-credits.mjs
           node --check apps/web/theme.js
+          for file in apps/web/*.mjs apps/web/*.js scripts/*.mjs; do node --check "$file"; done
           node --test tests/web/*.test.mjs
+          node scripts/build-connections.mjs --check
+          node scripts/build-seo.mjs apps/web "$RUNNER_TEMP/poundlens-seo"
       - name: Package site preview
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v7
@@ -59,3 +62,22 @@ jobs:
           name: poundlens-static-preview
           path: apps/web/
           retention-days: 7
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install browser test tools
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python -m playwright install --with-deps chromium
+      - name: Test mobile-sized pages, consent, drill-down and profile scrolling
+        run: |
+          python -m http.server 8010 --bind 127.0.0.1 --directory apps/web >/tmp/poundlens-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8010/ >/dev/null && break; sleep 1; done
+          python scripts/smoke-v2.py

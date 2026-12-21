@@ -24,6 +24,7 @@ export function profileScrollLock(win,doc){
 export function scrollProfileTo(container,target){
  if(!container||!target||!container.contains(target))return false;
  const offset=target.getBoundingClientRect().top-container.getBoundingClientRect().top+container.scrollTop;
- container.scrollTo({top:Math.max(0,offset-12),behavior:'auto'});
+ const sticky=container.querySelector?.('.profile-shortcuts')?.getBoundingClientRect().height||0;
+ container.scrollTo({top:Math.max(0,offset-12-sticky),behavior:'auto'});
  return true;
 }
