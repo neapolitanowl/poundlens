@@ -1,13 +1,13 @@
-import {memberRecordsMarkup,wireMemberRecords} from './member-records.mjs?v=1.2.1';
-import {realAmount} from './inflation.mjs?v=1.2.1';
-import {byParty} from './public-spending.mjs?v=1.2.1';
-import {reviewedCases,reviewedStatements,newsLinks} from './editorial.mjs?v=1.2.1';
-import {expenseHelp,official} from './expense-help.mjs?v=1.2.1';
-import {portraitCredits} from './portrait-credits.mjs?v=1.2.1';
-import {evidence,officialCaseUrl,articles} from './evidence.mjs?v=1.2.1';
-import {expenseSections,reportLine,expenseValue,expenseSubtitle,splitItems,splitScopes} from './expense-overview.mjs?v=1.2.1';
-import {labels,money,number,value,service,filtered,csv} from './model.mjs?v=1.2.1';
-import {groups,groupTitles,groupKey,groupMeasure,groupAmountIndex,reportValue,reportCode,matchesReport,links,decisionExplanation,contextExplanation,tvExplanation,scopeLabels,groupLabel,policyLinks,rulesForItem} from './report-model.mjs?v=1.2.1';
+import {memberRecordsMarkup,wireMemberRecords} from './member-records.mjs?v=1.2.2';
+import {realAmount} from './inflation.mjs?v=1.2.2';
+import {byParty} from './public-spending.mjs?v=1.2.2';
+import {reviewedCases,reviewedStatements,newsLinks} from './editorial.mjs?v=1.2.2';
+import {expenseHelp,official} from './expense-help.mjs?v=1.2.2';
+import {portraitCredits} from './portrait-credits.mjs?v=1.2.2';
+import {evidence,officialCaseUrl,articles} from './evidence.mjs?v=1.2.2';
+import {expenseSections,reportLine,expenseValue,expenseSubtitle,splitItems,splitScopes} from './expense-overview.mjs?v=1.2.2';
+import {labels,money,number,value,service,filtered,csv} from './model.mjs?v=1.2.2';
+import {groups,groupTitles,groupKey,groupMeasure,groupAmountIndex,reportValue,reportCode,matchesReport,links,decisionExplanation,contextExplanation,tvExplanation,scopeLabels,groupLabel,policyLinks,rulesForItem} from './report-model.mjs?v=1.2.2';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeLink=u=>{try{const url=new URL(u);return ['www.theipsa.org.uk','members-api.parliament.uk','members.parliament.uk','www.parliament.uk'].includes(url.hostname)&&url.protocol==='https:'?esc(url.href):'#'}catch{return '#'}};
@@ -18,7 +18,7 @@ const option=(value,title)=>`<option value="${esc(value)}">${esc(title)}</option
 const stat=(name,v,subtitle)=>`<div class="stat"><span>${esc(name)}</span><strong class="value">${esc(v)}</strong><span>${esc(subtitle)}</span></div>`;
 const tag=t=>`<span class="status-tag">${esc(t)}</span>`;
 function failure(error){$('error').textContent='Unable to load the snapshot. Start the local server from apps/web and check the data directory. '+error.message;$('error').hidden=false}
-async function fetchJSON(file,root='data'){const res=await fetch(root+'/'+file+'?release=1.1.0',{cache:'no-cache'});if(!res.ok)throw Error(file+' HTTP '+res.status);return res.json()}
+async function fetchJSON(file,root='data'){const res=await fetch(root+'/'+file+'?release=1.2.2',{cache:'no-cache'});if(!res.ok)throw Error(file+' HTTP '+res.status);return res.json()}
 function download(name,rows){const url=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function metricOptions(){
  const hasAnnual=state.data.members.some(m=>m.year===state.year&&m.annual!==null);
@@ -126,9 +126,9 @@ function newsPanel(news){
 function editorialPanel(m){
  const cases=reviewedCases(m.id),statements=reviewedStatements(m.id);
  const officialURL=u=>{try{const url=new URL(u);return url.protocol==='https:'&&['www.parliament.uk','committees.parliament.uk','publications.parliament.uk','hansard.parliament.uk','www.theipsa.org.uk','www.parliamentarycompliance.org.uk','www.gov.uk'].includes(url.hostname)?esc(url.href):'#'}catch{return '#'}};
- const rendered=cases.map(c=>'<article class="evidence-case"><h4>'+esc(c.title)+'</h4><p class="muted">'+esc(c.date)+' · '+esc(c.status)+'</p><p>'+esc(c.summary)+'</p><p><a href="'+officialURL(c.source)+'">Official source ↗</a></p><h5>People named in the same official record</h5><ul>'+c.people.map(p=>'<li>'+(p.id===m.id?esc(p.name):'<a href="mps.html?year='+encodeURIComponent(p.year)+'&amp;mp='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a>')+' — '+esc(p.role)+'</li>').join('')+'</ul></article>').join('');
+ const rendered=cases.map(c=>'<article class="evidence-case"><h4>'+esc(c.title)+'</h4><p class="muted">'+esc(c.date)+' · '+esc(c.status)+'</p><p>'+esc(c.summary)+'</p><p><a href="'+officialURL(c.source)+'">Official source ↗</a></p><h5>People named in the same official record</h5><ul>'+c.people.map(p=>'<li>'+(p.id===m.id?esc(p.name):'<a href="mps.html?v=1.2.2&amp;year='+encodeURIComponent(p.year)+'&amp;mp='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a>')+' — '+esc(p.role)+'</li>').join('')+'</ul></article>').join('');
  const quotes=statements.map(q=>'<article class="evidence-case"><h4>'+esc(q.title)+'</h4><blockquote>'+esc(q.quote)+'</blockquote><p><a href="'+officialURL(q.statementSource)+'">Original statement · '+esc(q.statementDate)+'</a></p><p>'+esc(q.record)+'</p><p><a href="'+officialURL(q.recordSource)+'">Documented outcome · '+esc(q.recordDate)+'</a></p><p><strong>Context and response:</strong> '+esc(q.context)+'</p></article>').join('');
- return rendered+quotes+(!rendered&&!quotes?'<p class="muted">No independently reviewed statement comparison or shared official case is included for this member. This is not a finding about their conduct.</p>':'')+'<p class="muted">Same-case links identify roles, not guilt by association. <a href="about.html#evidence">Evidence policy</a> · <a href="about.html#corrections">Submit a correction</a>.</p>';
+ return rendered+quotes+(!rendered&&!quotes?'<p class="muted">No independently reviewed statement comparison or shared official case is included for this member. This is not a finding about their conduct.</p>':'')+'<p class="muted">Same-case links identify roles, not guilt by association. <a href="about.html?v=1.2.2#evidence">Evidence policy</a> · <a href="about.html?v=1.2.2#corrections">Submit a correction</a>.</p>';
 }
 function compareReport(selected){
  const row=([d,k,label])=>`<tr><th scope="row">${infoLabel(d,k,label)}</th>${selected.map((m,i)=>{if(d==='meta')return '<td class="numeric"><strong>Not identified</strong><span class="member-seat">Not separately published</span></td>';const data=reportLine(m,d,k);const base=reportLine(selected[0],d,k);const delta=i&&d!=='context'&&data&&base?data[2]-base[2]:null;return `<td class="numeric"><strong>${esc(expenseValue(m,d,k))}</strong><span class="member-seat">${esc(expenseSubtitle(m,d,k))}</span>${delta!==null?`<span class="compare-difference">${delta>0?'+':''}${money(delta)} vs first</span>`:''}</td>`}).join('')}</tr>`;

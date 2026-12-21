@@ -188,7 +188,7 @@ input::placeholder{color:var(--sub);opacity:.9}
 .home-hero{grid-template-columns:1fr;padding-bottom:24px}.home-source{margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}.home-source h2,.home-source p{margin:0}.home-source p{flex:1 1 330px}.home-source a{font-weight:650}@media(max-width:750px){.home-hero{padding:24px 0 20px}.home-source{display:block}.home-source p{margin:8px 0}}
 
 /* v1.2.1 — compact public records and opt-in donation checkout */
-.lens-mark{background:#103b31 url('favicon.png?v=1.2.1') center/cover no-repeat}
+.lens-mark{background:#103b31 url('favicon.png?v=1.2.2') center/cover no-repeat}
 .lens-mark::before,.lens-mark::after,.lens-mark span{display:none}
 .header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .support-trigger{white-space:nowrap;font-size:.85rem}

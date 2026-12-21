@@ -1,10 +1,15 @@
-# PoundLens v1.2.1
+# PoundLens v1.2.2
 
 **Public money. Public information.**
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
+
+### v1.2.2 — cached navigation hotfix
+
+- Versioned internal page links, search forms, legacy bookmark redirects and frontend asset URLs. This prevents new navigation from reusing an older cached homepage. Existing cached unversioned URLs may still require a fresh URL or browser cache expiry.
+- No underlying data or donation changes.
 
 ### v1.2.1 — checkout and responsive layout hotfix
 
@@ -73,7 +78,7 @@ From the repository root:
 bash scripts/serve.sh 8010
 ```
 
-Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.2.1**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.2.1 and report schema 2.
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.2.2**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.2.2 and report schema 2.
 
 The website reads the versioned JSON files under `apps/web/data/`, `apps/web/archive/`, and `apps/web/reports/`. They are included in the repository, so no live source download or enrichment is needed before opening the site. Opening index.html directly via file:// is unsupported because browsers restrict local fetches.
 
@@ -181,7 +186,7 @@ This repository is public and uses `main` as its default branch. Commit code, do
 
 ### Merge the working version
 
-Create a new feature branch from an up-to-date `main`, commit and push the v1.2.1 changes, and open a pull request with base `main`. Wait for CI, review the changes, and merge. Do not stage raw files or local credentials. If the exact static output check flags old Astro files or `node_modules`, move them outside `apps/web/` (keep any tracked legacy code in `apps/legacy-astro/`); never loosen the allowlist to publish development dependencies.
+Create a new feature branch from an up-to-date `main`, commit and push the v1.2.2 changes, and open a pull request with base `main`. Wait for CI, review the changes, and merge. Do not stage raw files or local credentials. If the exact static output check flags old Astro files or `node_modules`, move them outside `apps/web/` (keep any tracked legacy code in `apps/legacy-astro/`); never loosen the allowlist to publish development dependencies.
 
 ### Publish using GitHub Pages (free for a public project)
 
