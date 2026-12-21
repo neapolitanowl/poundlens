@@ -418,3 +418,5 @@ Review these allowlisted files before installing. Do not publish raw addresses,
 postcodes, journey descriptions, or hotel names. Run `python3 scripts/check-public.py`
 and the CI workflow before merging. Refreshes remove stale sidecars rather than
 showing routes from a different source file.
+
+The homepage top-five strip is hidden until GA4 provides usable aggregates. The optional combined report ranks fixed topics and verified Parliament member IDs only, requiring at least ten distinct measured users per entry. No searches or postcode values are exported.

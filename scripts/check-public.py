@@ -31,6 +31,17 @@ if stats['status']=='available':
     datetime.date.fromisoformat(stats['date'])
     assert all(type(stats[k]) is int and stats[k]>=0 for k in ('pageViews','activeUsers'))
     topic_codes={'mp-expenses','government','ministers','travel','hospitality','connected','tv-licences','rent','council-tax','donors','contracts','councils','statistics'}
+    if 'lookups' in stats:
+        import re
+        assert len(stats['lookups'])<=5
+        known={}
+        for path in [root/'data/index.json',*sorted((root/'archive').glob('*/index.json'),reverse=True)]:
+            for m in sorted(json.loads(path.read_text())['members'],key=lambda r:r['year'],reverse=True):
+                if m.get('identity') in ('matched','reviewed_alias') and str(m['id']).isdigit(): known.setdefault(str(m['id']),(m['name'],m['year']))
+        for x in stats['lookups']:
+            assert type(x['count']) is int and x['count']>=10
+            if x['kind']=='topic': assert x['key'] in topic_codes and set(x)=={'kind','key','count'}
+            else: assert x['kind']=='mp' and set(x)=={'kind','key','count','year','name'} and known.get(x['key'])==(x['name'],x['year'])
     assert len(stats['topics'])<=5 and all(x['key'] in topic_codes and type(x['count']) is int and x['count']>=10 for x in stats['topics'])
 actual=set()
 size=0

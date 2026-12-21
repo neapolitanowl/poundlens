@@ -20,6 +20,11 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(schedule.london_slot('30 7 * * *',datetime.date(2026,12,21)),'skip')
         self.assertEqual(schedule.london_slot('30 7 * * *',datetime.date(2026,7,21)),'morning')
         self.assertEqual(schedule.london_slot('30 16 * * *',datetime.date(2026,7,21)),'evening')
+    def test_popular_members_and_topics(self):
+        members={'4082':{'name':'Example verified member','year':'2025-26'}}
+        values=stats.public_lookups([('mp','4082',30,10),('topic','rent',21,11),('mp','999',90,90),('mp','4082',50,1),('topic','raw search',100,100)],members)
+        self.assertEqual([v['key'] for v in values],['4082','rent'])
+        self.assertEqual(values[0]['name'],'Example verified member')
     def test_stats(self):
         d=stats.public_snapshot(datetime.date(2026,12,20),100,45,[('rent',21),('donors',12),('secret postcode',1000),('travel',9)])
         self.assertEqual(d['topics'],[{'key':'rent','count':21},{'key':'donors','count':12}])

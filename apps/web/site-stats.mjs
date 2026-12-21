@@ -3,11 +3,12 @@ const labels={'mp-expenses':'MP expenses',government:'Government spending',minis
 export async function loadSiteStats(){
  const r=await fetch('transparency/site-stats.json?v=2.1.0',{cache:'no-cache'});if(!r.ok)throw Error('No data');const d=await r.json();if(d.schema!==1||d.status!=='available'||!/^\d{4}-\d{2}-\d{2}$/.test(d.date)||![d.pageViews,d.activeUsers].every(n=>Number.isSafeInteger(n)&&n>=0))return;
  const list=document.getElementById('popular-list')||document.getElementById('audience-popular');
- for(const x of (Array.isArray(d.topics)?d.topics:[]).slice(0,5)){
-  if(!Object.hasOwn(urls,x.key)||!Number.isSafeInteger(x.count)||x.count<10)continue;
-  const a=document.createElement('a');a.className='secondary small';const url=new URL(urls[x.key],location.href);url.searchParams.set('v','2.1.0');a.href=url.href;a.textContent=labels[x.key]+' · '+x.count.toLocaleString('en-GB')+' selections';list?.append(a);
+ for(const x of (Array.isArray(d.lookups)?d.lookups:Array.isArray(d.topics)?d.topics:[]).slice(0,5)){
+  const mp=x.kind==='mp'&&/^\d{1,7}$/.test(x.key)&&/^20\d{2}-\d{2}$/.test(x.year)&&typeof x.name==='string'&&x.name.length<=160;
+  if((!mp&&!Object.hasOwn(urls,x.key))||!Number.isSafeInteger(x.count)||x.count<10)continue;
+  const a=document.createElement('a');a.className='secondary small';const url=new URL(mp?'mps.html?'+new URLSearchParams({mp:x.key,year:x.year}):urls[x.key],location.href);url.searchParams.set('v','2.1.0');a.href=url.href;a.textContent=(mp?x.name:labels[x.key])+' · '+x.count.toLocaleString('en-GB')+' selections';list?.append(a);
  }
  if(list?.children.length&&document.getElementById('popular-topics')){document.getElementById('popular-topics').hidden=false;document.getElementById('popular-date').textContent='Reporting date: '+d.date;}
- const totals=document.getElementById('audience-totals');if(totals){totals.replaceChildren();for(const [label,value] of [['Page views',d.pageViews],['Active users (GA4)',d.activeUsers]]){const c=document.createElement('div');c.className='stat';const span=document.createElement('span');span.textContent=label;const n=document.createElement('strong');n.className='value';n.textContent=value.toLocaleString('en-GB');c.append(span,n);totals.append(c)}document.getElementById('audience-period').textContent='Analytics for '+d.date+' (property reporting time zone). Consenting visitors only; active users are GA estimates, not unique verified people.';if(!list?.children.length)list.textContent='No topic reached the publication threshold of 10 selections.'}
+ const totals=document.getElementById('audience-totals');if(totals){totals.replaceChildren();for(const [label,value] of [['Page views',d.pageViews],['Active users (GA4)',d.activeUsers]]){const c=document.createElement('div');c.className='stat';const span=document.createElement('span');span.textContent=label;const n=document.createElement('strong');n.className='value';n.textContent=value.toLocaleString('en-GB');c.append(span,n);totals.append(c)}document.getElementById('audience-period').textContent='Analytics for '+d.date+' (property reporting time zone). Consenting visitors only; active users are GA estimates, not unique verified people.';if(!list?.children.length)list.textContent='No topic or MP reached the publication threshold.'}
 }
 if(typeof document!=='undefined')loadSiteStats().catch(()=>{});
