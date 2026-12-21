@@ -44,3 +44,15 @@ No claim that a named individual acted illegally is generated from a spending va
 - Check that the World Cup travel cell is preserved as `£9,919,24`, displayed approximately, and excluded from exact sums until the source is corrected or independently confirmed; verify Los Angeles total £12,665.53 and three July hospitality values £1,200, £56 and £950. Keep group flight reporting separate.
 - Verify each event link (date and event/provider), source URL, government response where reported and policy context. No automatic finding of misconduct. Verify that the ministerial page can be opened from the search directory and MP report, and that a third-party hospitality figure is not added to travel or IPSA totals.
 - On an actual mobile browser, open a long MP expense profile from a scrolled list, scroll to the bottom, use the Individual claims shortcut, then close it. The underlying page must not move while open, and closing must preserve the original position. Check both themes and horizontal tables.
+
+
+## v1.5.0 release review
+
+- 15 complete reviewed online table previews / 138 displayed source rows. Check each row, match identity and source links, retain unresolved names; do not infer party for unmatched records. Online previews, not all underlying government disclosures.
+- Validate nil/N/A/pending, malformed DCMS World Cup amount, and five displayed arithmetic mismatches. Do not combine estimated hospitality, public trip costs, IPSA payments, contracts, donations or press estimates.
+- Verify same-event and same-provider links independently. Provider-name lookup into contracts is a search lead, not a verified financial connection.
+- Check deep links for the expense category and party, pagination, dark/light themes and small-screen navigation. Coverage statistics must use current source metadata.
+- Do not enable visitor tracking without reviewing privacy and content security; only publish actual aggregated site-specific measurements. No analytics connected in this release.
+
+### Named political donors (v1.5)
+The dated Electoral Commission register snapshot at `apps/web/transparency/donors.json` contains all 600 visible Q3 2026 results from the documented accepted-date search (captured 21 December 2026). It excludes residential addresses and postcodes. The four funding types are kept distinct: cash (£81,469,496.35), non-cash support (£396,639.92), public funds (£5,475,848), and exempt trust (£1,000). These are register-row amounts, not a reconciliation of the separate Electoral Commission quarterly press summary or personal MP income. Twenty-three entries have a displayed accepted date of 30 June; preserved and flagged. Names and primary record references can be searched and exported. The source is a reviewed snapshot, not a live feed or a complete historical donation archive. Refresh only after a new official capture, uniqueness and totals validation, and review the source scope and date anomalies. Do not add the register and quarterly totals together. Donor-industry/policy timelines distinguish chronology from evidence of influence or rule-breaking.

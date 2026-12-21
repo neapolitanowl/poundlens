@@ -1,11 +1,12 @@
+import {value,labels} from './model.mjs?v=1.5.0';
 export function byParty(members,metric){
- if(!['annualTotal','paid'].includes(metric))throw Error('Unsupported party measure');
+ if(!Object.hasOwn(labels,metric))throw Error('Unsupported party measure');
  const grouped=new Map();
  for(const m of members){
   const party=m.party||'Party not confirmed';
   if(!grouped.has(party))grouped.set(party,{party,records:0,available:0,total:0});
   const g=grouped.get(party);g.records++;
-  if(Number.isSafeInteger(m[metric])){g.available++;g.total+=m[metric];if(!Number.isSafeInteger(g.total))throw Error('Unsafe total')}
+  const amount=value(m,metric);if(Number.isSafeInteger(amount)){g.available++;g.total+=amount;if(!Number.isSafeInteger(g.total))throw Error('Unsafe total')}
  }
  return [...grouped.values()].map(g=>({...g,total:g.available?g.total:null,average:g.available?Math.round(g.total/g.available):null})).sort((a,b)=>a.party.localeCompare(b.party,'en-GB'));
 }

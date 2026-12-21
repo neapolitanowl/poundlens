@@ -5,14 +5,14 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[1]/'apps/web'
 def read(name):
     return json.loads((root/name).read_text(encoding='utf-8'))
-allowed={'.gitkeep','directory.mjs','ministerial.mjs','ministerial-records.mjs','ministerial-page.mjs','ministerial.html','profile-scroll.mjs','index.html','style.css','favicon.png','theme.js','app.mjs','model.mjs','report-model.mjs','expense-overview.mjs','expense-help.mjs','evidence.mjs','portrait-credits.mjs','release.json','mps.html','government.html','about.html','home.mjs','government.mjs','government-data.json','public-spending.mjs','site-config.mjs','support.mjs','editorial.mjs','_headers'}
-allowed.update({'records.html','records.mjs','member-records.mjs','inflation.mjs','transparency/contracts.json','transparency/councils.json','transparency/departments.json','transparency/donations.json','transparency/interests.json','transparency/inflation.json','transparency/corrections.json'})
+allowed={'.gitkeep','directory.mjs','ministerial.mjs','ministerial-records.mjs','ministerial-additions.mjs','statistics.html','statistics.mjs','ministerial-page.mjs','ministerial.html','profile-scroll.mjs','index.html','style.css','favicon.png','theme.js','app.mjs','model.mjs','report-model.mjs','expense-overview.mjs','expense-help.mjs','evidence.mjs','portrait-credits.mjs','release.json','mps.html','government.html','about.html','home.mjs','government.mjs','government-data.json','public-spending.mjs','site-config.mjs','support.mjs','editorial.mjs','_headers'}
+allowed.update({'records.html','records.mjs','donor-model.mjs','transparency/donors.json','member-records.mjs','inflation.mjs','transparency/contracts.json','transparency/councils.json','transparency/departments.json','transparency/donations.json','transparency/interests.json','transparency/inflation.json','transparency/corrections.json'})
 for folder in ['data','archive']:
     allowed.add(folder+'/manifest.json')
     allowed.update(folder+'/'+f for f in read(folder+'/manifest.json')['files'])
 sources=read('data/index.json')['years']+read('archive/catalog.json')['years']
 allowed.update('reports/'+y+'.json' for y in sources)
-assert read('release.json')['version']=='1.4.0'
+assert read('release.json')['version']=='1.5.0'
 actual=set()
 size=0
 for p in root.rglob('*'):

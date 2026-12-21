@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const web=new URL('../../apps/web/',import.meta.url);
 const read=f=>readFileSync(new URL(f,web),'utf8');
 const version=JSON.parse(read('release.json')).version;
-const pages=['index.html','mps.html','government.html','records.html','about.html','ministerial.html'];
+const pages=['index.html','mps.html','government.html','records.html','about.html','ministerial.html','statistics.html'];
 
 test('all page links and home/brand navigation target the current version',()=>{
  for (const page of pages) {
