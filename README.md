@@ -1,10 +1,17 @@
-# PoundLens v1.2.2
+# PoundLens v1.3.0
 
 **Public money. Public information.**
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
+
+### v1.3.0 — all-year people directory, ministerial travel and automation repair
+
+- Directory searches the historical trend index and modern member rows across financial years. It uses the recorded open constituency terms from both official Parliament history snapshots, independently of expense coverage, and also checks current Commons membership through the Parliament API by name or constituency. A current MP can appear even without a matching expense record. Missing records are unavailable, never £0. Live lookup is optional; historical results remain accessible if Parliament is unavailable. Broad searches may need refining.
+- The government spending page has a separate ministerial travel section. Starter dataset: all five rows in Cabinet Office / No. 10's overseas travel return for July–September 2026, published 15 December, transcribed from its official CSV preview. Pending amounts and nil returns are preserved. This is not all ministerial expenditure and is not added to MP or national totals.
+- The old IPSA Ingest workflow is now a manual candidate build using fresh official inputs, not npm or machine-specific files. The weekly Refresh data candidate schedule remains the automatic refresh (with review before publication). Data Quality installs the pinned DuckDB requirements, runs integration tests and checks the upstream candidate result.
+- Existing published expense snapshots and their checksums remain unchanged.
 
 ### v1.2.2 — cached navigation hotfix
 
@@ -78,7 +85,7 @@ From the repository root:
 bash scripts/serve.sh 8010
 ```
 
-Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.2.2**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.2.2 and report schema 2.
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.3.0**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.3.0 and report schema 2.
 
 The website reads the versioned JSON files under `apps/web/data/`, `apps/web/archive/`, and `apps/web/reports/`. They are included in the repository, so no live source download or enrichment is needed before opening the site. Opening index.html directly via file:// is unsupported because browsers restrict local fetches.
 
@@ -186,7 +193,7 @@ This repository is public and uses `main` as its default branch. Commit code, do
 
 ### Merge the working version
 
-Create a new feature branch from an up-to-date `main`, commit and push the v1.2.2 changes, and open a pull request with base `main`. Wait for CI, review the changes, and merge. Do not stage raw files or local credentials. If the exact static output check flags old Astro files or `node_modules`, move them outside `apps/web/` (keep any tracked legacy code in `apps/legacy-astro/`); never loosen the allowlist to publish development dependencies.
+Create a new feature branch from an up-to-date `main`, commit and push the v1.3.0 changes, and open a pull request with base `main`. Wait for CI, review the changes, and merge. Do not stage raw files or local credentials. If the exact static output check flags old Astro files or `node_modules`, move them outside `apps/web/` (keep any tracked legacy code in `apps/legacy-astro/`); never loosen the allowlist to publish development dependencies.
 
 ### Publish using GitHub Pages (free for a public project)
 

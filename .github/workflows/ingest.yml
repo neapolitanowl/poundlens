@@ -1,34 +1,29 @@
 name: IPSA Ingest
-
 on:
-  schedule:
-    - cron: "0 2 * * *"   # daily, UTC
   workflow_dispatch:
-
 permissions:
   contents: read
-
+concurrency:
+  group: poundlens-data-refresh
+  cancel-in-progress: false
 jobs:
   build-and-enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install Python deps
-        run: pip install -e ".[dev]"
-      - name: Install Node deps
-        run: npm install
-      - name: Build IPSA DuckDB (QA build)
-        run: bash scripts/build-ipsa.sh data/manifests/ipsa/discovery-20261219T170308941413Z.json
-      - name: Enrich with Parliament histories (if manifest exists)
-        if: github.event_name == 'workflow_dispatch'
+      - name: Build reviewed candidate from current official sources
+        run: bash scripts/refresh-report-candidate.sh data/processed/ingest-candidate
+      - name: Run warehouse and pipeline QA
         run: |
-          mkdir -p ~/Downloads/poundlens-parliament-20261219
-          unzip -o -q ~/Downloads/poundlens-parliament-20261219.zip -d ~/Downloads/poundlens-parliament-20261219/ || true
-          bash scripts/enrich-parliament.sh data/processed/ipsa/build-*/poundlens.duckdb \
-            ~/Downloads/poundlens-parliament-20261219/manifest.json || true
-      - name: Run test suite
-        run: make test
+          PYTHONPATH=backend/src .venv/bin/python -m unittest discover -s tests/unit -b
+          PYTHONPATH=backend/src .venv/bin/python -m unittest discover -s tests/integration -b
+      - name: Package validated review candidate
+        uses: actions/upload-artifact@v7
+        with:
+          name: poundlens-ingest-candidate
+          path: data/processed/ingest-candidate/
+          retention-days: 7

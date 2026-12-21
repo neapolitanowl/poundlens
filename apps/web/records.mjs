@@ -1,7 +1,7 @@
-import './support.mjs?v=1.2.2';
-import {evidence,officialCaseUrl} from './evidence.mjs?v=1.2.2';
-import {sharedCases,statements} from './editorial.mjs?v=1.2.2';
-import {csv} from './model.mjs?v=1.2.2';
+import './support.mjs?v=1.3.0';
+import {evidence,officialCaseUrl} from './evidence.mjs?v=1.3.0';
+import {sharedCases,statements} from './editorial.mjs?v=1.3.0';
+import {csv} from './model.mjs?v=1.3.0';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const pounds=n=>n==null?'Not available':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n);
@@ -11,7 +11,7 @@ const fmt=y=>y.replace('-','–');
 const opt=(v,l)=>new Option(l,v);
 let kind='departments',data,page=0,filtered=[],columns=[],rowsForCSV=[];
 const cache=new Map();
-async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=1.2.2');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
+async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=1.3.0');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
 const sources={
  departments:'Departmental totals use HM Treasury’s Total Managed Expenditure accounting framework. They include accounting changes, not just cash paid out. Other expenditure is separate; do not add these figures to the government functions or MPs’ expenses.',
  councils:'English local authorities only. Net revenue service spending after certain income offsets, not capital expenditure or all council spending. Compare authorities of the same type. Some authorities did not return data; missing is not zero. A negative figure may reflect net income.',
@@ -34,7 +34,7 @@ function sourceText(){
  if(kind==='councils')return 'Source: '+ext(data.years[$('records-year').value].source,'MHCLG revenue outturn workbook')+' · '+data.years[$('records-year').value].rows.length+' individual records included. Published figures rounded to nearest pound.';
  if(kind==='contracts')return 'Coverage: '+Object.entries(data.periods).map(([s,p])=>esc(s)+' '+esc(p.from.slice(0,10))+' to '+esc(p.to.slice(0,10))+' (UTC API window; '+ext(p.query,'source query')+')').join(' · ')+'. '+ext('https://www.gov.uk/contracts-finder','Search the full official database')+' · '+ext('https://www.find-tender.service.gov.uk/','Find a Tender');
  if(kind==='donations')return 'Source: '+ext(data.source,'Electoral Commission quarterly release')+' · '+esc(data.quarter)+'. '+ext('https://search.electoralcommission.org.uk/English/Search/Donations','Search individual donors and donations')+'<p class="warning">'+esc(data.note)+'</p>';
- return 'Sources: '+ext('https://www.parliamentarycompliance.org.uk/our-investigations','IPSA Compliance Officer')+' · '+ext('https://committees.parliament.uk/committee/290/committee-on-standards/','Committee on Standards')+' · <a href="about.html?v=1.2.2#corrections">Corrections and responses</a>';
+ return 'Sources: '+ext('https://www.parliamentarycompliance.org.uk/our-investigations','IPSA Compliance Officer')+' · '+ext('https://committees.parliament.uk/committee/290/committee-on-standards/','Committee on Standards')+' · <a href="about.html?v=1.3.0#corrections">Corrections and responses</a>';
 }
 function render(){
  const q=$('records-search').value.trim().toLowerCase(),y=$('records-year').value,m=$('records-measure').value,match=s=>q.split(/\s+/).every(t=>s.toLowerCase().includes(t));let items=[];
@@ -57,7 +57,7 @@ function render(){
   const names={1409:'Gregory Campbell',4783:'Kate Osborne',4747:'Tahir Ali',4131:'Jim Shannon',4485:'Johnny Mercer',4388:'Phil Boswell',4059:'Simon Danczuk',1171:'Liam Byrne',3926:'Paul Maynard'};
   const entries=[...Object.entries(evidence).flatMap(([id,cases])=>cases.map(c=>({type:'finding',date:c.date,title:names[id]+' — '+c.status,summary:c.summary,source:officialCaseUrl(c.path)}))),...sharedCases.map(c=>({type:'finding',date:c.date,title:c.title,summary:c.summary,source:c.source,people:c.people})),...statements.map(s=>({type:'statement',date:s.recordDate,title:s.title,summary:s.record+' '+s.context,source:s.recordSource,quote:s.quote,statementSource:s.statementSource})),...data.changes.map(c=>({type:'correction',date:data.date,title:'PESA '+c.year+' — '+c.series,summary:'Corrected '+pounds(c.before*1e8)+' to '+pounds(c.after*1e8)+' after checking the official spreadsheet. Previously flagged breakdown restored.',source:data.source}))];
   filtered=entries.filter(r=>(!m||r.type===m)&&match(r.title+' '+r.summary+' '+(r.people||[]).map(p=>p.name).join(' '))).sort((a,b)=>b.date.localeCompare(a.date));
-  $('records-count').textContent=filtered.length+' reviewed records';$('records-table').innerHTML='<div class="record-list archive-records">'+filtered.map(r=>'<article><span class="muted">'+esc(r.date)+' · '+esc(r.type==='finding'?'Official publication':r.type==='statement'?'Statement comparison':'Correction')+'</span><h3>'+esc(r.title)+'</h3>'+(r.quote?'<blockquote>'+esc(r.quote)+'</blockquote><p>'+ext(r.statementSource,'Original statement')+'</p>':'')+'<p>'+esc(r.summary)+'</p><p>'+ext(r.source,'Read official source')+'</p>'+(r.people?'<ul>'+r.people.map(p=>'<li><a href="mps.html?v=1.2.2&amp;year='+encodeURIComponent(p.year)+'&amp;mp='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a> — '+esc(p.role)+'</li>').join('')+'</ul>':'')+'</article>').join('')+'</div>'+(filtered.length?'':'<p class="empty">No matching reviewed records.</p>');$('records-pagination').hidden=true;$('records-download').hidden=true;return;
+  $('records-count').textContent=filtered.length+' reviewed records';$('records-table').innerHTML='<div class="record-list archive-records">'+filtered.map(r=>'<article><span class="muted">'+esc(r.date)+' · '+esc(r.type==='finding'?'Official publication':r.type==='statement'?'Statement comparison':'Correction')+'</span><h3>'+esc(r.title)+'</h3>'+(r.quote?'<blockquote>'+esc(r.quote)+'</blockquote><p>'+ext(r.statementSource,'Original statement')+'</p>':'')+'<p>'+esc(r.summary)+'</p><p>'+ext(r.source,'Read official source')+'</p>'+(r.people?'<ul>'+r.people.map(p=>'<li><a href="mps.html?v=1.3.0&amp;year='+encodeURIComponent(p.year)+'&amp;mp='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a> — '+esc(p.role)+'</li>').join('')+'</ul>':'')+'</article>').join('')+'</div>'+(filtered.length?'':'<p class="empty">No matching reviewed records.</p>');$('records-pagination').hidden=true;$('records-download').hidden=true;return;
  }
  items.sort((a,b)=>kind==='donations'&&m==='accepted'?a.csv[0].localeCompare(b.csv[0]):typeof a.v==='string'?b.v.localeCompare(a.v):(b.v??-Infinity)-(a.v??-Infinity));
  filtered=items;rowsForCSV=items.map(r=>r.csv);const pages=Math.max(1,Math.ceil(items.length/25));page=Math.max(0,Math.min(page,pages-1));
@@ -66,7 +66,7 @@ function render(){
 async function select(k){
  if(!Object.hasOwn(titles,k))k='departments';kind=k;data=null;page=0;$('records-heading').textContent=titles[k];$('records-table').textContent='Loading source snapshot…';
  document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===k);b.setAttribute('aria-pressed',String(b.dataset.kind===k))});
- try{const d=await json(k==='evidence'?'corrections':k);if(kind!==k)return;data=d;tabOptions();render();history.replaceState({},'',new URL('?v=1.2.2&view='+k,location.href))}catch(e){$('records-table').textContent='Data could not be loaded. Please reload and try again.'}
+ try{const d=await json(k==='evidence'?'corrections':k);if(kind!==k)return;data=d;tabOptions();render();history.replaceState({},'',new URL('?v=1.3.0&view='+k,location.href))}catch(e){$('records-table').textContent='Data could not be loaded. Please reload and try again.'}
 }
 document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>select(b.dataset.kind));
 ['records-search','records-year','records-measure'].forEach(id=>$(id).addEventListener(id==='records-search'?'input':'change',()=>{if(data){page=0;render()}}));
