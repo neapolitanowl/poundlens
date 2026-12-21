@@ -32,12 +32,27 @@ export function peerContext(m,members){
 export function visibleExpense(row,report){
  const [d,k]=row,v=report?.[d]?.[k];return !!v&&(d==='context'?v[0]>0:v.slice(1,5).some(x=>Number.isFinite(x)&&x!==0));
 }
-export const isPostcode=s=>/^(?:GIR ?0AA|[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2})$/i.test(s.trim());
+export const normalisePostcode=s=>String(s??'').trim().toUpperCase().replace(/\s+/g,'');
+export const isPostcode=s=>/^(?:GIR0AA|[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2})$/.test(normalisePostcode(s));
+// Digits distinguish a postcode prefix from an ordinary name or place. A letter-only
+// postal area can be requested explicitly, but never sends ordinary typing to Postcodes.io.
+export const isPostcodePrefix=(s,allowArea=false)=>{
+ const q=normalisePostcode(s);
+ return (allowArea&&/^[A-Z]{1,2}$/.test(q))||/^(?:[A-Z]{1,2}\d[A-Z\d]?(?:\d[A-Z]{0,2})?|GIR(?:0[A-Z]{0,2})?)$/.test(q);
+};
+export async function postcodeConstituencies(value,{fetcher=globalThis.fetch,signal,allowArea=false}={}){
+ const q=normalisePostcode(value),exact=isPostcode(q);
+ if(!exact&&!isPostcodePrefix(q,allowArea))throw Error('Enter a UK postcode, or its first part (e.g. N19 or SW1A).');
+ const url=exact?'https://api.postcodes.io/postcodes/'+encodeURIComponent(q):'https://api.postcodes.io/postcodes?'+new URLSearchParams({q,limit:'100'});
+ const r=await fetcher(url,{signal,referrerPolicy:'no-referrer',credentials:'omit'});
+ if(r.status===404)throw Error('Postcode not found. Check it or try a place name.');
+ if(!r.ok)throw Error('Postcode lookup is temporarily unavailable. Try again or search by constituency.');
+ const d=await r.json(),rows=exact?[d.result]:(Array.isArray(d.result)?d.result:[]);
+ const seats=[...new Set(rows.map(x=>x?.parliamentary_constituency_2024).filter(x=>typeof x==='string'&&x.trim()))].sort((a,b)=>a.localeCompare(b,'en-GB'));
+ if(!seats.length)throw Error(exact?'No current constituency was returned. Try the official Parliament finder.':'No matching constituency was returned. Enter more of the postcode or a place name.');
+ return {seats,exact,limited:!exact&&rows.length>=100};
+}
 export async function constituencyForPostcode(value,fetcher=fetch){
  if(!isPostcode(value))throw Error('Enter a full UK postcode.');
- const r=await fetcher('https://api.postcodes.io/postcodes/'+encodeURIComponent(value.trim().toUpperCase().replace(/\s+/g,'')),{referrerPolicy:'no-referrer',credentials:'omit'});
- if(!r.ok)throw Error('Postcode not found. Try an MP name or constituency.');
- const d=await r.json(),seat=d.result?.parliamentary_constituency_2024;
- if(typeof seat!=='string'||!seat.trim())throw Error('No current constituency was returned. Try the official Parliament finder.');
- return seat;
+ return (await postcodeConstituencies(value,{fetcher})).seats[0];
 }
