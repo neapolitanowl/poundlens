@@ -1,14 +1,20 @@
 name: Data Quality
-
 on:
   workflow_run:
-    workflows: ["IPSA Ingest"]
+    workflows: ["IPSA Ingest", "Refresh data candidate"]
     types: [completed]
+    branches: [main]
   workflow_dispatch:
-
+  pull_request:
+    paths:
+      - '.github/workflows/data-quality.yml'
+      - '.github/workflows/ingest.yml'
+      - 'requirements/warehouse.txt'
+      - 'backend/**'
+      - 'tests/integration/**'
+      - 'tests/unit/**'
 permissions:
   contents: read
-
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -18,13 +24,15 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Install deps
-        run: pip install -e ".[dev]"
+      - name: Install pinned warehouse dependency
+        run: |
+          python -m pip install --only-binary=:all: -r requirements/warehouse.txt
       - name: Re-run structural contract audit (offline, fixtures)
         run: PYTHONPATH=backend/src python -m unittest discover -s tests/unit -b
       - name: Verify DuckDB warehouse checks with local fixtures
         run: PYTHONPATH=backend/src python -m unittest discover -s tests/integration -b
-      - name: Publish QA summary
-        if: always()
-        run: |
-          echo "Data-quality checks executed. If any of the above steps failed, do not deploy."
+      - name: Verify upstream candidate completed successfully
+        if: github.event_name == 'workflow_run'
+        env:
+          UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: test "$UPSTREAM_CONCLUSION" = success

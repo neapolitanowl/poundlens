@@ -1,4 +1,4 @@
-# Public release checklist (v1.2.2)
+# Public release checklist (v1.3.0)
 
 ## Source and scope
 - The exact IPSA files used by the site are identified by year, URL, capture date, row count and SHA-256. The 2010–11 to 2026–27 archive includes current-year partial data.
@@ -9,7 +9,7 @@
 - Report corrections via GitHub Issues. For privacy or security reports, use GitHub private vulnerability reporting if enabled; do not post a person's private information publicly.
 
 ## Acceptance checks
-1. Stop the old Python server, run the complete release from port 8010 and check the v1.2.2 header and /release.json.
+1. Stop the old Python server, run the complete release from port 8010 and check the v1.3.0 header and /release.json.
 2. Open Graeme Downie in 2025–26: verify rent, accommodation council tax, TV-licence rows, scope filters and amount drill-down.
 3. Open 2014–15, select accommodation TV licence as spending measure, open a member and confirm the historical rule link.
 4. Compare two MPs. Switch light/dark and reload; confirm the theme persists. Check mobile.
@@ -27,6 +27,12 @@ No claim that a named individual acted illegally is generated from a spending va
 - Confirm the donation popup is only opened by an explicit click and the direct external fallback works. Configure the provider's suggested amounts and thank-you before publication. Don't present a payment as successful without the provider's confirmation.
 - Review new snapshot dates and scope, including the Electoral Commission source discrepancy. On every update, keep curated evidence separate from live searches.
 
-## Navigation cache check (v1.2.2)
+## Navigation cache check (v1.3.0)
 
-- Open every page, use the brand or Home link, and verify that it targets `index.html?v=1.2.2`. Test both forms and legacy MP bookmarks. The unversioned public URL remains valid; it may retain older cached content temporarily.
+- Open every page, use the brand or Home link, and verify that it targets `index.html?v=1.3.0`. Test both forms and legacy MP bookmarks. The unversioned public URL remains valid; it may retain older cached content temporarily.
+
+## All-year directory and ministerial travel (v1.3.0)
+
+- Search Andy Burnham while 2025–26 or 2026–27 is selected; historical years are offered and unavailable amounts are never shown as zero. Test a current MP without an expense record, a constituency search, and a disabled live API. Confirm party totals and CSV scope have not changed.
+- Compare the five ministerial travel rows to the linked 15 December 2026 Cabinet Office preview. Pending costs are displayed as pending; this return is not national or personal expenditure.
+- Manual IPSA Ingest uses a fresh review candidate. Automatic refresh remains the weekly Refresh data candidate workflow; no reviewed snapshot is replaced without an explicit merge.

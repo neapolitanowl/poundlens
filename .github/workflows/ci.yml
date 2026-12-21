@@ -30,6 +30,8 @@ jobs:
       - name: Frontend checks
         run: |
           node --check apps/web/app.mjs
+          node --check apps/web/directory.mjs
+          node --check apps/web/ministerial.mjs
           node --check apps/web/home.mjs
           node --check apps/web/government.mjs
           node --check apps/web/editorial.mjs
