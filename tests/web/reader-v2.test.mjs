@@ -50,7 +50,7 @@ test('SEO generation includes actual content, year links and canonical IDs; unve
   mkdirSync(join(site,'data'),{recursive:true});mkdirSync(join(site,'archive'));
   const m={id:'123',name:'A & B',year:'2025-26',identity:'matched',annualTotal:10000,finance:{basic_salary:90000},paid:5000};
   const d={members:[m,{...m,id:'456',identity:'missing_member'}]};
-  writeFileSync(join(site,'release.json'),'{"version":"2.0.0"}');writeFileSync(join(site,'archive/catalog.json'),'{"years":[]}');
+  writeFileSync(join(site,'release.json'),'{"version":"2.1.0"}');writeFileSync(join(site,'archive/catalog.json'),'{"years":[]}');
   writeFileSync(join(site,'data/index.json'),JSON.stringify(d));writeFileSync(join(site,'index.html'),'<meta charset="utf-8">');
   assert.equal(collectMembers([d]).size,1);assert.equal(slug(m.name,m.id),'a-b-123');
   const paths=build({site,output:out});

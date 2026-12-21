@@ -1,0 +1,42 @@
+name: Prepare journey details for review
+on:
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Financial year (blank for all available years)'
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Recover only exact published snapshots
+        env:
+          YEAR: ${{ inputs.year }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "$YEAR" ]; then
+            [[ "$YEAR" =~ ^20[0-9]{2}-[0-9]{2}$ ]] || exit 1
+            args+=(--year "$YEAR")
+          fi
+          python scripts/build-journeys.py --snapshot apps/web/data --archive apps/web/archive --raw-root "$RUNNER_TEMP/poundlens-raw" --output "$RUNNER_TEMP/journeys" --fetch --prepare-public "${args[@]}"
+          mkdir -p "$RUNNER_TEMP/journeys"
+          mkdir -p apps/web/journeys
+          shopt -s nullglob
+          for f in "$RUNNER_TEMP/journeys/"*.json; do cp "$f" apps/web/journeys/; done
+          python scripts/check-public.py
+      - name: Save safe, allowlisted journey details
+        uses: actions/upload-artifact@v7
+        with:
+          name: journey-details-for-review
+          path: apps/web/journeys/*.json
+          if-no-files-found: warn
+          retention-days: 7

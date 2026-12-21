@@ -1,15 +1,15 @@
-import './site-stats.mjs?v=2.0.0';
-import {types,donorTotals} from './donor-model.mjs?v=2.0.0';
-import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.0.0';
-import {byParty} from './public-spending.mjs?v=2.0.0';
-import {money,number} from './model.mjs?v=2.0.0';
+import './site-stats.mjs?v=2.1.0';
+import {types,donorTotals} from './donor-model.mjs?v=2.1.0';
+import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.1.0';
+import {byParty} from './public-spending.mjs?v=2.1.0';
+import {money,number} from './model.mjs?v=2.1.0';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const href=(page,p={},hash='')=>page+'.html?'+new URLSearchParams({v:'2.0.0',...p})+hash;
+const href=(page,p={},hash='')=>page+'.html?'+new URLSearchParams({v:'2.1.0',...p})+hash;
 const a=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
 const stat=(label,val,note)=>'<div class="stat"><span>'+esc(label)+'</span><strong class="value">'+esc(val)+'</strong><span>'+esc(note)+'</span></div>';
 const sum=(xs,k)=>xs.reduce((n,x)=>n+(Number.isSafeInteger(x[k])?x[k]:0),0);
-const get=async path=>{const r=await fetch(path+'?release=2.0.0',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
+const get=async path=>{const r=await fetch(path+'?release=2.1.0',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
 function ministerStats(){
  const t=totals(records);
  $('minister-stats-coverage').innerHTML=stat('Source tables',number(Object.keys(sources).length),'April–September 2026')+stat('Source rows',number(records.length),'Includes nil and N/A')+stat('Reported travel entry sum',money(t.travel),t.travelCount+' reported trip totals')+stat('Hospitality value',money(t.hospitality),t.hospitalityCount+' valued declarations, not cash paid');

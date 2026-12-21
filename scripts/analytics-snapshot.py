@@ -13,6 +13,30 @@ def public_snapshot(day, views, users, rows):
     filtered = sorted(({'key':k,'count':n} for k,n in rows if k in TOPICS and isinstance(n,int) and n>=10),key=lambda x:(-x['count'],x['key']))[:5]
     return {'schema':1,'status':'available','date':day.isoformat(),'pageViews':views,'activeUsers':users,'topics':filtered}
 
+def public_member_index(site):
+    """Only verified public IDs and names from the published snapshots."""
+    files=[site/'data/index.json',*sorted((site/'archive').glob('*/index.json'),reverse=True)]
+    members={}
+    for path in files:
+        if not path.exists(): continue
+        for row in sorted(json.loads(path.read_text())['members'],key=lambda r:r['year'],reverse=True):
+            key=str(row['id'])
+            if key.isdecimal() and len(key)<=7 and row.get('identity') in ('matched','reviewed_alias'):
+                members.setdefault(key,{'name':row['name'],'year':row['year']})
+    return members
+
+def public_lookups(rows, members):
+    # Publish only public topic codes/verified Parliament IDs. Require at least
+    # ten distinct GA users per item, not merely ten clicks from one visitor.
+    result=[]
+    for kind,key,count,users in rows:
+        if type(count) is not int or type(users) is not int or count<10 or users<10: continue
+        if kind=='topic' and key in TOPICS:
+            result.append({'kind':'topic','key':key,'count':count})
+        elif kind=='mp' and key in members:
+            result.append({'kind':'mp','key':key,'count':count,**members[key]})
+    return sorted(result,key=lambda x:(-x['count'],x['kind'],x['key']))[:5]
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',default='apps/web/transparency/site-stats.json')
@@ -33,8 +57,14 @@ def main():
         return FilterExpression(filter=Filter(field_name=field,string_filter=Filter.StringFilter(value=value,match_type=Filter.StringFilter.MatchType.EXACT)))
     response=client.run_report(RunReportRequest(**common,dimensions=[Dimension(name='customEvent:lookup_key')],metrics=[Metric(name='eventCount')],dimension_filter=FilterExpression(and_group=FilterExpressionList(expressions=[exact('eventName','poundlens_lookup'),exact('customEvent:lookup_type','topic')])),limit=1000))
     rows=[] if getattr(response.metadata,'subject_to_thresholding',False) else [(r.dimension_values[0].value,int(r.metric_values[0].value)) for r in response.rows]
+    snapshot=public_snapshot(day,*totals,rows)
+    # An optional additional GA report drives the homepage; no raw searches,
+    # postcodes, visitor identifiers, or demographic inference is exported.
+    both=client.run_report(RunReportRequest(**common,dimensions=[Dimension(name='customEvent:lookup_type'),Dimension(name='customEvent:lookup_key')],metrics=[Metric(name='eventCount'),Metric(name='totalUsers')],dimension_filter=exact('eventName','poundlens_lookup'),limit=5000))
+    mixed=[] if getattr(both.metadata,'subject_to_thresholding',False) else [(r.dimension_values[0].value,r.dimension_values[1].value,int(r.metric_values[0].value),int(r.metric_values[1].value)) for r in both.rows]
+    snapshot['lookups']=public_lookups(mixed,public_member_index(Path('apps/web')))
     out=Path(args.output);out.parent.mkdir(parents=True,exist_ok=True)
-    tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(public_snapshot(day,*totals,rows),indent=2)+'\n');tmp.replace(out)
+    tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(snapshot,indent=2)+'\n');tmp.replace(out)
     print('Wrote consenting-visitor aggregate for',day)
 
 if __name__=='__main__': main()
