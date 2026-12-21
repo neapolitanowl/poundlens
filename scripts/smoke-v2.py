@@ -29,7 +29,8 @@ with sync_playwright() as p:
     page.locator('.gov-drill summary').first.click()
     page.locator('.gov-detail-row').first.wait_for()
     page.select_option('#gov-unit','person')
-    assert 'UK residents' in page.locator('#gov-denominator').inner_text()
+    page.wait_for_function("document.getElementById('gov-denominator').textContent.includes('UK residents')")
+    assert '69,483,900' in page.locator('#gov-denominator').inner_text()
     page.goto(BASE+'ministerial.html?event=world-cup-atlanta')
     page.locator('#minister-results .minister-record').first.wait_for()
     assert page.locator('#minister-results .minister-record').count()==2

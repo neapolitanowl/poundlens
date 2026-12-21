@@ -3,10 +3,11 @@ export const household = Object.freeze({weeklyPence:67660,year:'2024-25',annualP
  source:'https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/bulletins/familyspendingintheuk/april2024tomarch2025'});
 export const populationSource='https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop';
 export const householdSource='https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025';
-const people=[61823800,62260500,62759500,63285100,64138200,64618700,65087000,65605800,65964300,66286700,66627500,66739900,66978000,67680000,68588000,69256300,69483900];
+// ONS UKPOP, released 26 November 2026. Explicit keys prevent shifted years.
+const people=Object.freeze({2003:59636700,2004:59950400,2005:60413300,2006:60827000,2007:61319100,2008:61823800,2009:62260500,2010:62759500,2011:63285100,2012:63710500,2013:64138200,2014:64618700,2015:65087000,2016:65605800,2017:65964300,2018:66286700,2019:66627500,2020:66739900,2021:66978000,2022:67680000,2023:68588000,2024:69256300,2025:69483900});
 export function denominator(year,mode){
  const y=Number(year.slice(0,4));
- return mode==='person'?people[y-2008]??null:mode==='household'&&y===2025?29000000:null;
+ return mode==='person'?people[y]??null:mode==='household'&&y===2025?29000000:null;
 }
 export function spendingUnit(million,year,mode){
  if(million===null||!Number.isFinite(million))return 'Not available';

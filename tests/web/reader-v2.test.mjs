@@ -9,7 +9,7 @@ import {shareMarkup} from '../../apps/web/share.mjs';
 import {buildConnections} from '../../scripts/build-connections.mjs';
 import {build,collectMembers,slug} from '../../scripts/build-seo.mjs';
 test('household benchmark and denominator calculations use source units',()=>{
- assert.equal(household.annualPence,3518320);assert.equal(denominator('2025-26','household'),29000000);
+ assert.equal(household.annualPence,3518320);assert.equal(denominator('2012-13','person'),63710500);assert.equal(denominator('2025-26','person'),69483900);assert.equal(denominator('2003-04','person'),59636700);assert.equal(denominator('2025-26','household'),29000000);
  assert.equal(spendingUnit(29000,'2025-26','household'),'£1,000');
  assert.equal(spendingUnit(0,'2025-26','total'),'£0m');
  assert.equal(spendingUnit(100,'2024-25','household'),'Not available');
