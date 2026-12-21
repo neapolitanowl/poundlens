@@ -1,5 +1,5 @@
 // Build crawlable, useful HTML summaries from verified snapshots, not redirects or guessed identities.
-import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {people,records,sources,totals} from '../apps/web/ministerial-records.mjs';
 const base='https://neapolitanowl.github.io/poundlens/';
@@ -43,7 +43,7 @@ export function build({site,output}){
   const description='Published MP business costs, salary and claim payments for '+m.name+' ('+m.year+'). Official IPSA records, explained in plain English.';
   const link=escape(mpLink(id,m.year));
   const facts=[['Annual business costs',m.annualTotal],['Basic salary recorded separately',m.finance?.basic_salary],['Published claim payments (different coverage)',m.paid]].map(([label,n])=>'<div class="stat"><span>'+escape(label)+'</span><strong class="value">'+gbp(n)+'</strong></div>').join('');
-  const source='https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications';
+  const source='https://www.theipsa.org.uk/mp-staffing-business-costs';
   let body='<section class="pane trail-card"><h2>'+escape(m.year)+' financial year</h2><p>'+escape(m.seat||'')+' · '+escape(m.party||'Affiliation unavailable')+' (in that year)</p><div class="stats">'+facts+'</div><p>Business costs include staff and office expenditure, not personal income. Missing figures are not zero; data may be revised. Some annual categories can be unavailable.</p><a class="action-button" href="'+link+'">Open detailed expense report →</a><p><a href="'+source+'">IPSA annual publications ↗</a> · <a href="https://members.parliament.uk/member/'+id+'/career">UK Parliament member history ↗</a></p></section><section class="pane trail-card"><h2>Financial years</h2><div class="topic-links">'+years.sort((a,b)=>b.year.localeCompare(a.year)).map(x=>'<a class="secondary small" href="'+escape(mpLink(id,x.year))+'">'+escape(x.year)+'</a>').join('')+'</div></section>';
   if(people[id])body+='<p><a href="../../minister/'+slug(people[id].name,id)+'/">Ministerial records for '+escape(people[id].name)+' →</a></p>';
   writeProfile('mp',id,latest.name,description,body);

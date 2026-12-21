@@ -56,3 +56,12 @@ No claim that a named individual acted illegally is generated from a spending va
 
 ### Named political donors (v1.5)
 The dated Electoral Commission register snapshot at `apps/web/transparency/donors.json` contains all 600 visible Q3 2026 results from the documented accepted-date search (captured 21 December 2026). It excludes residential addresses and postcodes. The four funding types are kept distinct: cash (£81,469,496.35), non-cash support (£396,639.92), public funds (£5,475,848), and exempt trust (£1,000). These are register-row amounts, not a reconciliation of the separate Electoral Commission quarterly press summary or personal MP income. Twenty-three entries have a displayed accepted date of 30 June; preserved and flagged. Names and primary record references can be searched and exported. The source is a reviewed snapshot, not a live feed or a complete historical donation archive. Refresh only after a new official capture, uniqueness and totals validation, and review the source scope and date anomalies. Do not add the register and quarterly totals together. Donor-industry/policy timelines distinguish chronology from evidence of influence or rule-breaking.
+
+## v2.0.0 review gates
+
+- Compare the source snapshots before and after; no sum of hospitality, cash donations, contracts, IPSA annual spend or government travel across unlike measures.
+- Confirm graph dates, exact row references, distinct estimated and reported values, and safe identity joins. The World Cup source formatting remains unresolved; no automatic legal finding or conclusion about the purpose of a trip.
+- Check clearly labelled ONS comparisons and Treasury sub-function parent sums, plus available/missing years.
+- Exercise consent before tag loading, reject, accept, revoke, mobile theme and scroll, donor filter and source links. Verify GA Enhanced Measurement is disabled and no raw search/URL query values enter analytics.
+- Generated SEO pages are built after the static snapshot verifier; inspect sitemap and sample real MP and minister pages before release. Review candidate journey details separately, including location disclosure. Do not publish unidentified addresses or exact home postcodes.
+- Social drafts remain subject to review. An external account or access token is not included in the code.

@@ -10,7 +10,7 @@ export function denominator(year,mode){
 }
 export function spendingUnit(million,year,mode){
  if(million===null||!Number.isFinite(million))return 'Not available';
- const gb=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:mode==='total'?2:0});
+ const gb=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:mode==='total'?2:0});
  if(mode==='total')return Math.abs(million)>=1000?gb.format(million/1000)+'bn':gb.format(million)+'m';
  if(mode==='exact')return gb.format(million*1000000);
  const d=denominator(year,mode);return d?gb.format(million*1000000/d):'Not available';

@@ -27,3 +27,17 @@ assert series['health']['values'][-1]==2575
 assert series['social']['values'][-1]==4073
 assert series['defence']['values'][1]==298 and not data['qaNotes']
 print(f'PESA verification PASS: {len(years)} years, {len(series)} series, matched to original workbook.')
+
+detail=json.loads((path.parent/'transparency/government-detail.json').read_text())
+assert detail['schema']==1 and detail['years']==years[-5:]
+assert len({r['code'] for r in detail['rows']})==len(detail['rows'])==78
+for r in detail['rows']:
+    assert r['parent'] in series and series[r['parent']]['parent'] is None
+    assert len(r['values'])==len(detail['years']) and all(v is None or type(v) is int for v in r['values'])
+    assert r.get('includedIn') is None or r['includedIn'] in {x['code'] for x in detail['rows']}
+for i,y in enumerate(detail['years']):
+    for parent in {r['parent'] for r in detail['rows']}:
+        published=series[parent]['values'][years.index(y)]*100
+        subtotal=sum(r['values'][i] or 0 for r in detail['rows'] if r['parent']==parent and not r.get('includedIn'))
+        assert abs(published-subtotal)<=60,(y,parent,published,subtotal)
+print('PESA Table 5.2 verification PASS: 78 source rows; parent totals reconcile to rounded Table 4.2.')

@@ -5,9 +5,9 @@ export async function loadSiteStats(){
  const list=document.getElementById('popular-list')||document.getElementById('audience-popular');
  for(const x of (Array.isArray(d.topics)?d.topics:[]).slice(0,5)){
   if(!Object.hasOwn(urls,x.key)||!Number.isSafeInteger(x.count)||x.count<10)continue;
-  const a=document.createElement('a');a.className='secondary small';a.href=urls[x.key];a.textContent=labels[x.key]+' · '+x.count.toLocaleString('en-GB')+' selections';list?.append(a);
+  const a=document.createElement('a');a.className='secondary small';const url=new URL(urls[x.key],location.href);url.searchParams.set('v','2.0.0');a.href=url.href;a.textContent=labels[x.key]+' · '+x.count.toLocaleString('en-GB')+' selections';list?.append(a);
  }
- if(list?.children.length&&document.getElementById('popular-topics'))document.getElementById('popular-topics').hidden=false;
+ if(list?.children.length&&document.getElementById('popular-topics')){document.getElementById('popular-topics').hidden=false;document.getElementById('popular-date').textContent='Reporting date: '+d.date;}
  const totals=document.getElementById('audience-totals');if(totals){totals.replaceChildren();for(const [label,value] of [['Page views',d.pageViews],['Active users (GA4)',d.activeUsers]]){const c=document.createElement('div');c.className='stat';const span=document.createElement('span');span.textContent=label;const n=document.createElement('strong');n.className='value';n.textContent=value.toLocaleString('en-GB');c.append(span,n);totals.append(c)}document.getElementById('audience-period').textContent='Analytics for '+d.date+' (property reporting time zone). Consenting visitors only; active users are GA estimates, not unique verified people.';if(!list?.children.length)list.textContent='No topic reached the publication threshold of 10 selections.'}
 }
 if(typeof document!=='undefined')loadSiteStats().catch(()=>{});

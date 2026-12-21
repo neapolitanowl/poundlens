@@ -15,7 +15,7 @@
   window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   window.gtag('js',new Date());
-  window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:page,page_referrer:'',page_title:document.title,cookie_expires:15552000,cookie_update:false});
+  window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:page,page_referrer:'',page_title:document.title,cookie_expires:15552000,cookie_update:false,cookie_path:'/poundlens/'});
   window.gtag('event','page_view',{page_location:page,page_referrer:'',page_title:document.title});
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.referrerPolicy='no-referrer';document.head.append(s);
   const route=location.pathname.split('/').filter(Boolean).at(-1)||'';
@@ -52,7 +52,7 @@
  function banner(){
   if(document.getElementById('analytics-banner'))return;
   const el=document.createElement('aside');el.id='analytics-banner';el.className='analytics-banner';el.setAttribute('aria-label','Analytics and privacy choices');
-  el.innerHTML='<div><h2>Help improve PoundLens?</h2><p>Optional Google Analytics measures page views and selections of published topics or MP records. We do not send typed searches or postcodes. No advertising cookies. You can change your choice any time.</p><a href="https://neapolitanowl.github.io/poundlens/about.html#privacy">Privacy and data use</a></div><div class="analytics-choices"><button type="button" class="secondary" data-consent="yes">Accept analytics</button><button type="button" class="secondary" data-consent="no">Necessary only</button></div>';
+  el.innerHTML='<div><h2>Help improve PoundLens?</h2><p>Optional Google Analytics measures page views and selections of published topics or MP records. We do not send typed searches or postcodes. No advertising cookies. You can change your choice any time.</p><a href="https://neapolitanowl.github.io/poundlens/about.html?v=2.0.0#privacy">Privacy and data use</a></div><div class="analytics-choices"><button type="button" class="secondary" data-consent="yes">Accept analytics</button><button type="button" class="secondary" data-consent="no">Necessary only</button></div>';
   el.querySelectorAll('[data-consent]').forEach(button=>button.onclick=()=>choose(button.dataset.consent));document.body.append(el);
  }
  function init(){

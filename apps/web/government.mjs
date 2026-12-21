@@ -8,7 +8,7 @@ const fmtYear=y=>y.replace('-','–');
 const option=(value,label)=>new Option(label,value);
 const descriptions={general:'Public administration, international services and debt interest.',defence:'National defence and military services.',order:'Police, courts, prisons and other public safety services.',economic:'Transport, business support, employment and economic development.',environment:'Waste management, pollution control and environmental protection.',housing:'Housing services and community development.',health:'Public health, hospitals and other health services.',culture:'Sport, recreation, cultural and religious services.',education:'Schools, further and higher education, and other education services.',social:'Pensions, benefits and other social protection.',eu:'Published EU-related transactions, including signed adjustments.'};
 let data,detail;
-const display=(units,year=$("gov-year").value)=>spendingUnit(units*100,year,$("gov-unit").value);
+const display=(units,year=$("gov-year").value)=>spendingUnit(units===null?null:units*100,year,$("gov-unit").value);
 function render(){
  const year=$('gov-year').value,query=$('gov-query').value;
  const total=key=>governmentTotal(data,year,key),tes=total('tes'),tme=total('tme');
@@ -30,7 +30,6 @@ function row(r,tes,sub=false){const share=100*r.amount/tes;const parent=data.ser
 function drill(r,year,di,detailRows,rows,tes,query){
  const items=detailRows.filter(x=>x.parent===r.id);
  if(di<0||!items.length)return rows.filter(s=>s.parent===r.id).map(s=>row(s,tes,true)).join('');
- const total=items.filter(x=>!x.includedIn).reduce((n,x)=>n+x.values[di],0);
  return '<details class="gov-drill"'+(query?' open':'')+'><summary>See '+items.length+' published spending breakdowns</summary><p class="muted">HM Treasury Table 5.2, £ million; included in the parent total. “Of which” rows overlap their parent and must not be added. <a href="'+esc(detail.source)+'">Source ↗</a></p>'+items.map(x=>'<div class="gov-detail-row'+(x.includedIn?' detail-child':'')+'"><span>'+esc(x.includedIn?'Of which: '+x.label:x.label)+'</span><strong>'+spendingUnit(x.values[di],year,$('gov-unit').value)+'</strong></div>').join('')+'</details>';
 }
 function renderHistory(){const s=data.series.find(r=>r.id===$('gov-trend').value);if(!s)return;const values=s.values.map((v,i)=>$('gov-real').checked?realAmount(v,data.years[i]):v);const max=Math.max(1,...values.map(Math.abs));$('gov-history').innerHTML=data.years.map((y,i)=>'<div class="timeline-row gov-timeline"><button type="button" data-gov-year="'+esc(y)+'">'+fmtYear(y)+'</button><div class="bartrack"><div class="bar'+(values[i]<0?' signed':'')+'" style="width:'+(data.qaNotes?.[y]&&s.parent!=='total'?0:Math.abs(values[i])/max*100)+'%"></div></div><strong>'+(data.qaNotes?.[y]&&s.parent!=='total'?'Under review':values[i]===null?'Unavailable':billions(values[i]))+'</strong></div>').join('')}
@@ -42,7 +41,7 @@ async function init(){
  for(const id of ['gov-year','gov-query','gov-unit'])$(id).addEventListener(id==='gov-query'?'input':'change',render);
  $('gov-trend').onchange=renderHistory;$('gov-real').onchange=renderHistory;$('gov-reset').onclick=()=>{$('gov-query').value='';render()};
  $('gov-history').onclick=e=>{const y=e.target.closest('[data-gov-year]');if(y){$('gov-year').value=y.dataset.govYear;render();$('gov-overview').scrollIntoView({block:'start'})}};
- $('gov-download').onclick=()=>{const y=$('gov-year').value;const rows=[['financial_year','category','parent','amount_gbp','source','edition','quality_note'],...data.series.map(s=>[y,s.label,s.parent||'',data.qaNotes?.[y]&&s.parent!=='total'?'':governmentTotal(data,y,s.id)*100000000,data.source,data.edition,data.qaNotes?.[y]&&s.parent!=='total'?'Under review':''])];const url=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='poundlens-government-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
+ $('gov-download').onclick=()=>{const y=$('gov-year').value;const rows=[['financial_year','category','parent','amount_gbp','source','edition','quality_note'],...data.series.map(s=>[y,s.label,s.parent||'',data.qaNotes?.[y]&&s.parent!=='total'?'':governmentTotal(data,y,s.id)*100000000,data.source,data.edition,data.qaNotes?.[y]&&s.parent!=='total'?'Under review':''])];if(!data.qaNotes?.[y]&&detail?.years.includes(y)){const i=detail.years.indexOf(y);for(const r of detail.rows)if(r.values[i]!==null)rows.push([y,r.label,r.includedIn||r.parent,r.values[i]*1000000,'HM Treasury PESA Table 5.2',data.edition,r.includedIn?'Of which; overlapping row':'Subfunction; included in parent'])}const url=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='poundlens-government-'+y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};render();
 }
 init().catch(e=>{$('gov-error').hidden=false;$('gov-error').textContent=e.message});
 

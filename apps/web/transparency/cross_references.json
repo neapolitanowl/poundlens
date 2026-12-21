@@ -318,6 +318,26 @@
     "disclosed": "2026-12-18",
     "minutes": "https://www.bankofengland.co.uk/freedom-of-information/2026/governors-meeting-with-reform-mps",
     "reporting": "https://apnews.com/article/b0fc280daea945583a5389b4da75f4e6",
+    "donations": [
+      {
+        "reference": "C0844196",
+        "donor": "Christopher Harborne",
+        "party": "Reform UK",
+        "unit": "Central Party",
+        "amount": 3600000000,
+        "received": "2026-07-02",
+        "accepted": "2026-07-03"
+      },
+      {
+        "reference": "C0844195",
+        "donor": "Ben Delo",
+        "party": "Reform UK",
+        "unit": "Central Party",
+        "amount": 3600000000,
+        "received": "2026-07-02",
+        "accepted": "2026-07-03"
+      }
+    ],
     "type": "documented-chronology",
     "confidence": "separately documented records; no causal inference"
   }

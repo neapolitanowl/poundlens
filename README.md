@@ -312,3 +312,65 @@ tests/                       Python and JavaScript tests
 
 ### Named political donors (v1.5)
 The dated Electoral Commission register snapshot at `apps/web/transparency/donors.json` contains all 600 visible Q3 2026 results from the documented accepted-date search (captured 21 December 2026). It excludes residential addresses and postcodes. The four funding types are kept distinct: cash (£81,469,496.35), non-cash support (£396,639.92), public funds (£5,475,848), and exempt trust (£1,000). These are register-row amounts, not a reconciliation of the separate Electoral Commission quarterly press summary or personal MP income. Twenty-three entries have a displayed accepted date of 30 June; preserved and flagged. Names and primary record references can be searched and exported. The source is a reviewed snapshot, not a live feed or a complete historical donation archive. Refresh only after a new official capture, uniqueness and totals validation, and review the source scope and date anomalies. Do not add the register and quarterly totals together. Donor-industry/policy timelines distinguish chronology from evidence of influence or rule-breaking.
+
+## PoundLens 2.0.0 — deployment and operation
+
+Version 2 keeps the existing reviewed IPSA, Parliament, Treasury and other registered data. It adds a reader-first layer, not new unverified spending totals. The home page shows the national Treasury context, a postcode or constituency search and a separate search for government spending. Each MP report opens with business costs, published claim payments, repayments and salary, then a household benchmark and a comparable full-year national median where available. Household expenditure is the published ONS average of £676.60/week in 2024–25, annualised to £35,183.20; it is not household income or an individual tax contribution. National median comparisons exclude incomplete/ambiguous annual records and are not adjusted for geography or workload. Zero/unavailable expense groups remain accessible.
+
+The Treasury explorer retains PESA Table 4.2 and adds 78 Table 5.2 sub-function rows for 2021–22 to 2025–26 (in published £million units), including separately labelled overlapping “of which” rows. Table 5.3 current/capital service expenditure is explained for 2025–26. Per-person estimates use ONS mid-year UK populations; the household option is available for 2025–26 using ONS's 29m households. No missing denominator is extrapolated. Sources: [ONS Family Spending](https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/bulletins/familyspendingintheuk/april2024tomarch2025), [ONS UK population series](https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/timeseries/ukpop), [ONS households](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/families/bulletins/familiesandhouseholds/2025), [HM Treasury PESA 2026](https://www.gov.uk/government/statistics/public-expenditure-statistical-analyses-2026).
+
+### Run locally
+
+From the project root, no Node application or npm install is needed.
+
+```bash
+git fetch origin
+git switch feat/v2-reader-first
+python3 -m http.server 8010 --bind 127.0.0.1 --directory apps/web
+```
+
+Open http://127.0.0.1:8010/. To run the QA checks with a Python 3.12 environment and Node:
+
+```bash
+python -m pip install -r requirements/warehouse.txt
+PYTHONPATH=backend/src python -m unittest discover -s tests/unit -b
+PYTHONPATH=backend/src python -m unittest discover -s tests/integration -b
+node --test tests/web/*.test.mjs
+python scripts/check-public.py
+node scripts/build-connections.mjs --check
+node scripts/build-seo.mjs apps/web /tmp/poundlens-seo-preview
+```
+
+The SEO command writes generated pages outside the repository for a generation check. Deployment builds them in the temporary Actions checkout only after the exact site allowlist and data manifests pass. The generated static pages have unique names and IDs, real summary data, individual financial-year links and source references; no redirect-only doorway pages. Unverified IDs are excluded. Do not commit generated profiles into the source snapshot. Search indexing and ranking are not guaranteed.
+
+### Data connections and journey fields
+
+`scripts/build-connections.mjs` produces the reviewed evidence graph at `apps/web/transparency/cross_references.json`. It links explicit reviewed event keys plus compatible dates and official row references. Shared event does not prove a shared payment. Same-name supplier/donor lookups are investigative leads only and are not verified identity links. The funding timeline is bound to the two exact Electoral Commission references, and the meeting predates the donations. Donor biographies need verified primary sources or attributable independent reporting; unknown names receive only the published donor classification and search links.
+
+For an exact raw IPSA CSV preserved by discovery, run:
+
+```bash
+python scripts/build-journeys.py --snapshot apps/web/data --raw-root data/raw --output data/processed/journey-candidate
+```
+
+The generator validates source SHA-256 and row counts, retains only safe allowlisted broad locations, bounded nights/mileage, controlled travel/description labels, and explicit source withholding. It never copies arbitrary details or precise addresses. The candidate is **not** public. Review matching source records, check disclosure and privacy, mark the resulting JSON `stage: reviewed` only after approval, and copy the approved file to `apps/web/journeys/<year>.json`. The publication verifier fails if the schema, source hash or values do not match. History can be built with `--snapshot apps/web/archive/<year>` and the matching raw files. No approved new journey sidecars are bundled in 2.0.0; existing claim rows and original source links still work.
+
+### GA4 — configuration required once
+
+The actual Google measurement ID `G-4YW4CCHJ5E` is loaded only after affirmative analytics consent. We intentionally use the direct Google tag rather than loading GTM container `GTM-KHHSZ49G` as well; an unknown container may fire other tags and double-count. Necessary-only blocks the tag. Cookie settings allows withdrawal. Typed searches, postcodes and URL query strings must not be sent to Google; fixed topic codes and public Parliament IDs are used instead. Configure the GA property before allowing public collection:
+
+1. GA Admin → Data streams → PoundLens: **turn Enhanced Measurement off** (especially site search, outbound clicks and browser history changes). Turn Google signals and advertising personalisation off. Set the reporting time zone to United Kingdom and appropriate retention.
+2. Admin → Custom definitions → Create event-scoped custom dimensions using event parameters `lookup_type` and `lookup_key`. The event is `poundlens_lookup`. Reporting will accrue only after setup and consent.
+3. Enable the Google Analytics Data API in a Google Cloud project. Create a dedicated read-only reporting service account, grant its email Viewer access on the GA property, and create its credentials securely. Never put the key in code/README or chat.
+4. GitHub Settings → Secrets and variables → Actions → Variables: create `GA4_PROPERTY_ID` using the numeric **property ID**, not stream ID 16597498997, GTM container, or measurement ID.
+5. Actions → Secrets: create `GA4_SERVICE_ACCOUNT_JSON` containing the service-account JSON. Do not expose it in logs or commit it. Restrict access and rotate if suspected exposed.
+
+The deployment generates a real aggregate for yesterday in UK time: page views, GA active users and at most five fixed topic codes with ≥10 consented selections. Unavailable or privacy-thresholded data is not invented. No user-level history, demographics guesses or raw search strings are published. Verify live consent with browser devtools and GA Realtime after setup; GA reporting may be delayed.
+
+### Free scheduled publishing and social drafts
+
+GitHub Pages still deploys only when repository variable `POUNDLENS_PUBLISH=true` and the default branch passes verification. The Publish PoundLens and Refresh data candidate workflows have UTC slots gated to 08:30 and 17:30 Europe/London (BST/GMT). GitHub may delay scheduled runs. Refresh validates official recent IPSA data and creates a review artifact. Set `POUNDLENS_AUTO_PR=true` if you want the existing automated data review PRs, and enable workflow PR creation in repository Actions settings. **No automated merge.** Historical and ministerial snapshots remain reviewed/controlled, not a claim that every official dataset is refreshed twice daily. Analytics and sitemap are rebuilt for deployment from the currently approved snapshot.
+
+Each morning or manual publish, the workflow produces a `poundlens-social-draft` artifact with a 1080×1080 post, 1080×1920 story, and a caption. It rotates neutral source-based themes. Facebook/Instagram/X account creation, permissions and credentials are not configured; the current workflow does not send any posts. Recommended: create dedicated PoundLens Facebook and Instagram professional pages, and X if desired; first review/post the free drafts manually. Automated news accusations or unreviewed posts are deliberately not generated; add verified editorial updates through reviewed PRs. Later integration with the official platform APIs requires the appropriate accounts, API permissions/credentials and any platform limits or charges. Do not promise free automated posting on every platform.
+
+Publish after review: open the PR, confirm CI (including browser smoke), use **Create a merge commit** to keep the meaningful commit history, and let Publish PoundLens update the existing Pages URL. Submit `https://neapolitanowl.github.io/poundlens/sitemap.xml` in Google Search Console after deployment. Free GitHub Pages remains the hosting; no need for a paid server or domain.
