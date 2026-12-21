@@ -92,7 +92,14 @@ with sync_playwright() as p:
     page.goto(BASE+'records.html?view=donors&q=Ben+Delo')
     page.locator('.donor-profile').wait_for()
     assert 'Who received the funding?' in page.locator('.donor-profile').inner_text()
-    assert '£36,000,000.00' in page.locator('.donor-total').inner_text()
+    import json
+    from pathlib import Path
+    snapshot = Path(__file__).resolve().parents[1] / 'apps/web/transparency/donors.json'
+    rows = json.loads(snapshot.read_text())['rows']
+    total = sum(r['amount'] for r in rows if r['donor'] == 'Ben Delo')
+    pounds, pence = divmod(total, 100)
+    expected = f'£{pounds:,}.{pence:02d}'
+    assert page.locator('.donor-total > strong').inner_text() == expected
     assert page.locator('.donor-party-grid').get_by_text('Reform UK').count()==1
     page.click('#records-clear')
     assert page.locator('#records-search').input_value()==''
