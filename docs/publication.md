@@ -36,3 +36,11 @@ No claim that a named individual acted illegally is generated from a spending va
 - Search Andy Burnham while 2025–26 or 2026–27 is selected; historical years are offered and unavailable amounts are never shown as zero. Test a current MP without an expense record, a constituency search, and a disabled live API. Confirm party totals and CSV scope have not changed.
 - Compare the five ministerial travel rows to the linked 15 December 2026 Cabinet Office preview. Pending costs are displayed as pending; this return is not national or personal expenditure.
 - Manual IPSA Ingest uses a fresh review candidate. Automatic refresh remains the weekly Refresh data candidate workflow; no reviewed snapshot is replaced without an explicit merge.
+
+
+## Linked ministerial disclosures and mobile profile (v1.4.0)
+
+- Review every included source row against the original government tables. The four tables contain 5, 4, 8 and 23 rows (40 total). Validate verified Parliament IDs separately from source names. Do not infer links for unmatched people.
+- Check that the World Cup travel cell is preserved as `£9,919,24`, displayed approximately, and excluded from exact sums until the source is corrected or independently confirmed; verify Los Angeles total £12,665.53 and three July hospitality values £1,200, £56 and £950. Keep group flight reporting separate.
+- Verify each event link (date and event/provider), source URL, government response where reported and policy context. No automatic finding of misconduct. Verify that the ministerial page can be opened from the search directory and MP report, and that a third-party hospitality figure is not added to travel or IPSA totals.
+- On an actual mobile browser, open a long MP expense profile from a scrolled list, scroll to the bottom, use the Individual claims shortcut, then close it. The underlying page must not move while open, and closing must preserve the original position. Check both themes and horizontal tables.
