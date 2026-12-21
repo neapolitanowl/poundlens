@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.parliament.uk https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://members-api.parliament.uk https://api.postcodes.io https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.buymeacoffee.com https://buymeacoffee.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.parliament.uk https://*.google-analytics.com https://google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://members-api.parliament.uk https://api.postcodes.io https://*.google-analytics.com https://google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.google.com https://www.googletagmanager.com; frame-src https://www.buymeacoffee.com https://buymeacoffee.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer

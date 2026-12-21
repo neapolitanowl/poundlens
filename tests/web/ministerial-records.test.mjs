@@ -1,6 +1,7 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {records,sources,people,contexts,filterRecords,totals,relevantRecords,relevantContexts,relatedRecords,memberCount,ministerialUrl,memberUrl,partyOf,breakdown,sameProvider,topicOf} from '../../apps/web/ministerial-records.mjs';
+import {records,sources,people,contexts,filterRecords,totals,relevantRecords,relevantContexts,relatedRecords,memberCount,ministerialUrl,memberUrl,partyOf,breakdown,sameProvider,topicOf,fundingEvidence,fundingMarkup,trailCaveat,travelDeparture} from '../../apps/web/ministerial-records.mjs';
 test('each reviewed source has all unique original rows and HTTPS provenance',()=>{
  assert.equal(records.length,138);assert.equal(new Set(records.map(r=>r.id)).size,records.length);
  for(const [id,s] of Object.entries(sources)){
@@ -64,4 +65,102 @@ test('topic, provider, party and event navigation are distinct',()=>{
  assert.equal(filterRecords({status:'review'}).length,8);
  assert.ok(filterRecords({topic:'events'}).every(r=>topicOf(r)==='events'));
  assert.ok(filterRecords({kind:'travel',sort:'amount'})[0].total>=filterRecords({kind:'travel',sort:'amount'})[1].total);
+});
+
+test('every reviewed declaration distinguishes the benefit and the known public funding evidence',()=>{
+ for(const r of records){
+  const e=fundingEvidence(r);
+  if(['nil','not-applicable'].includes(r.state)){
+   assert.equal(e.kind,'no-item');assert.equal(fundingMarkup(r),'');continue;
+  }
+  const facts=Object.fromEntries(e.facts),html=fundingMarkup(r);
+  if(r.kind==='hospitality'){
+   assert.equal(e.kind,'provider-benefit');
+   assert.equal(facts['What was received'],r.title);
+   assert.equal(facts['Provided by'],r.provider);
+   assert.deepEqual(Object.keys(facts),['What was received','Provided by']);
+   assert.equal(e.short,'Provided by '+r.provider);
+   assert.match(e.note,/not a confirmed public expense/);
+   assert.equal(e.amountLabel,'Declared value of benefit received');
+  }else{
+   assert.equal(e.kind,'public-travel');
+   assert.equal(facts['Public spending reported by'],sources[r.sourceId].department);
+   assert.deepEqual(Object.keys(facts),['What was provided','Public spending reported by']);
+   assert.equal(e.label,'Public spending · government travel');
+  }
+  assert.doesNotMatch(html,/not cash paid|£0\.00|government did not pay|Government paid for this item\?|Government paid directly\?|Minister paid and was reimbursed\?|Not established by this declaration|Payment method not specified/i);
+ }
+ const fifa=records.find(r=>r.id==='dcmsJuly-3'),trip=records.find(r=>r.id==='dcmsQ2-1');
+ assert.deepEqual(fundingEvidence({...fifa,provider:null}).facts,[['What was received',fifa.title]]);
+ assert.equal(fifa.total,95000);assert.equal(fifa.provider,'FIFA');
+ assert.match(fundingMarkup(fifa),/Provided by.*FIFA/);
+ assert.equal(trip.total,null);assert.equal(trip.approxPounds,9919);
+ assert.match(trailCaveat([fifa,trip]),/Do not add/);
+ assert.match(trailCaveat([fifa]),/Separate benefits received/);
+ assert.match(trailCaveat([trip]),/Separate government travel/);
+ assert.doesNotMatch(fundingMarkup({...fifa,provider:'<script>alert(1)</script>'}),/<script>/);
+});
+
+test('each connected declaration matches the exact underlying source, row and amount',()=>{
+ const snapshot=JSON.parse(readFileSync(new URL('../../apps/web/transparency/cross_references.json',import.meta.url),'utf8'));
+ for(const trail of snapshot.trails)for(const r of trail.records){
+  const match=records.find(m=>m.id===r.id);
+  assert.ok(match,r.id);
+  assert.equal(match.kind,r.kind);assert.equal(match.row,r.sourceRow);
+  assert.equal(sources[match.sourceId].url,r.source);
+  assert.equal(match.total,r.total);
+  assert.equal(match.approxPounds??null,r.approxPounds??null);
+  assert.ok(fundingMarkup(match).includes('funding-evidence'));
+ }
+});
+
+test('London is an explicitly assumed reference, never a source-record change',()=>{
+ const trip=records.find(r=>r.id==='dcmsQ2-1'),before=JSON.stringify(records);
+ assert.deepEqual(travelDeparture(trip),{place:'London',assumed:true});
+ assert.deepEqual(travelDeparture({...trip,origin:'Los Angeles'}),{place:'Los Angeles',assumed:false});
+ assert.deepEqual(travelDeparture({...trip,origin:'Not specified in reviewed table'}),{place:'London',assumed:true});
+ for(const destination of [null,'','Unknown','Not disclosed','N/A','London, UK','Westminster','London Heathrow','Gatwick airport']){
+  assert.equal(travelDeparture({...trip,destination}),null);
+ }
+ assert.equal(travelDeparture({...trip,sourceId:'unreviewed'}),null);
+ assert.equal(travelDeparture({...trip,state:'nil'}),null);
+ assert.equal(travelDeparture({...trip,state:'not-applicable'}),null);
+ assert.equal(travelDeparture(records.find(r=>r.id==='dcmsJuly-3')),null);
+ for(const record of records){
+  const origin=travelDeparture(record);
+  if(origin?.assumed){
+   assert.equal(record.kind,'travel');assert.equal(origin.place,'London');
+   assert.ok(record.destination);assert.ok(!record.origin);
+  }
+ }
+ assert.equal(JSON.stringify(records),before);
+ assert.equal(trip.total,null);assert.equal(trip.rawTotal,'£9,919,24');
+});
+
+test('spending type filters show only actual disclosures without changing amounts or other filters',()=>{
+ const all=filterRecords(),travel=filterRecords({kind:'travel'}),hospitality=filterRecords({kind:'hospitality'});
+ assert.equal(travel.length,40);assert.equal(hospitality.length,54);
+ assert.ok(travel.every(r=>r.kind==='travel'&&!['nil','not-applicable'].includes(r.state)));
+ assert.ok(hospitality.every(r=>r.kind==='hospitality'&&!['nil','not-applicable'].includes(r.state)));
+ assert.equal(totals(travel).travel,totals(all).travel);
+ assert.equal(totals(hospitality).hospitality,totals(all).hospitality);
+ assert.equal(totals(travel).hospitality,0);assert.equal(totals(hospitality).travel,0);
+ assert.equal(filterRecords({status:'nil'}).length,39);
+ assert.equal(filterRecords({status:'not-applicable'}).length,5);
+ assert.equal(filterRecords({kind:'travel',status:'review'}).length,8);
+ assert.deepEqual(filterRecords({id:'4082',event:'world-cup-atlanta',kind:'travel'}).map(r=>r.id),['dcmsQ2-1']);
+ assert.deepEqual(filterRecords({id:'4082',event:'world-cup-atlanta',kind:'hospitality'}).map(r=>r.id),['dcmsJuly-3']);
+ assert.equal(filterRecords({query:'FIFA',kind:'travel'}).length,0);
+ assert.equal(filterRecords({query:'FIFA',kind:'hospitality'}).length,1);
+});
+
+test('spending-type ordering keeps every record and orders each type by most recent first',()=>{
+ for(const [sort,kind] of [['public-first','travel'],['hospitality-first','hospitality']]){
+  const ordered=filterRecords({sort}),first=filterRecords({kind}),second=filterRecords({kind:kind==='travel'?'hospitality':'travel'});
+  assert.deepEqual(ordered.slice(0,first.length),first);
+  assert.deepEqual(ordered.slice(first.length,first.length+second.length),second);
+  assert.ok(ordered.slice(first.length+second.length).every(r=>['nil','not-applicable'].includes(r.state)));
+  assert.deepEqual(ordered.map(r=>r.id).sort(),records.map(r=>r.id).sort());
+  assert.deepEqual(totals(ordered),totals(records));
+ }
 });

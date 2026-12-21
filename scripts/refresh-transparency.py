@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Capture bounded public procurement awards and current Commons interests to a review candidate.
-No credentials, no publishing, no free-text interest narratives or contact/address fields.
+No credentials or publishing. Selected declared context only; no contact/address fields.
 """
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -12,6 +12,7 @@ import re
 import time
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
+from interest_details import project, validate_snapshot
 
 SOURCES={
     'Find a Tender': ('www.find-tender.service.gov.uk','/api/1.0/ocdsReleasePackages'),
@@ -85,17 +86,17 @@ def interests(packages,date):
     for r in items:
         member=r.get('registrant',{}).get('memberDetail');versions=r.get('versions',[])
         if not member or not versions:continue
-        v=versions[0]
-        money=[{'label':f['description'],'pence':pence(f['value'])} for f in v.get('fields',[]) if f['name']=='Value' and f.get('type')=='Decimal' and f.get('value') not in (None,'')]
-        members.setdefault(str(member['id']),[]).append({'id':r['id'],'category':r['category']['name'],'published':v['publishedDate'],'registered':v['registrationDate'],'rectified':v['rectified'],'money':money})
-    return {'schema':1,'date':date,'source':'https://interests-api.parliament.uk/api/v2/Interests?Type=Commons&ExcludeExpired=True','count':len(items),'members':members}
+        members.setdefault(str(member['id']),[]).append(project(r))
+    register={'schema':2,'date':date,'source':'https://interests-api.parliament.uk/api/v2/Interests?Type=Commons&ExcludeExpired=True','count':len(items),'members':members}
+    validate_snapshot(register)
+    return register
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--days',default=7,type=int,choices=range(1,15));args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--days',default=7,type=int,choices=range(1,15));parser.add_argument('--interests-only',action='store_true',help='Refresh only the current register, leaving contract data untouched');args=parser.parse_args()
     if args.output.exists():raise SystemExit('Use a new candidate directory, never the public tree')
     end=datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0);start=end-timedelta(days=args.days)
     periods={};records=[];hashes={}
-    for source,prefix in [('Find a Tender','updated'),('Contracts Finder','published')]:
+    for source,prefix in ([] if args.interests_only else [('Find a Tender','updated'),('Contracts Finder','published')]):
         host,path=SOURCES[source];dates={prefix+'From':start.strftime('%Y-%m-%dT%H:%M:%SZ'),prefix+'To':end.strftime('%Y-%m-%dT%H:%M:%SZ'),'limit':100}
         if source=='Find a Tender':dates['stages']='award'
         url='https://'+host+path+'?'+urlencode(dates)
@@ -107,7 +108,7 @@ def main():
     register=interests([d for d,_ in captured],end.date().isoformat())
     contracts={'schema':1,'date':end.date().isoformat(),'periods':periods,'rows':sorted(records,key=lambda r:(r['noticeDate'],r['source'],r['awardId']),reverse=True)}
     args.output.mkdir(parents=True)
-    for name,data in [('contracts.json',contracts),('interests.json',register),('source-checksums.json',hashes)]:
+    for name,data in ([('contracts.json',contracts)] if not args.interests_only else [])+[('interests.json',register),('source-checksums.json',hashes)]:
         (args.output/name).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
-    print(f'Review candidate: {len(records)} awards, {register["count"]} current register entries. Not published.')
+    print(f'Review candidate: {len(records)} awards, {register["count"]} current register entries. Not published. Review selected narrative fields and linked parent entries before copying.')
 if __name__=='__main__':main()

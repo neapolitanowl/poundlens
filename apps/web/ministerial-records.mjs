@@ -82,11 +82,61 @@ export function topicOf(r){
  return 'other';
 }
 export const partyOf=r=>people[r.personId]?.party||'Not confirmed';
-export const fundingLabels={travel:'Public travel cost reported',hospitality:'Gift / hospitality supplied — declared value'};
+export const fundingLabels={travel:'Public spending · government travel',hospitality:'Hospitality received · benefit supplied by provider'};
+// Only classify what the cited register actually establishes. A named provider
+// is not proof of the ultimate funding source. Travel totals do not identify
+// the settlement method. Never promote a declaration into a reimbursement.
+export function fundingEvidence(r){
+ const department=sources[r.sourceId]?.department||'Reporting department not specified';
+ if(['nil','not-applicable'].includes(r.state))return {kind:'no-item',label:'No item declared',amountLabel:'No amount supplied',facts:[],note:'No amount supplied in this row; this does not establish zero spending elsewhere.'};
+ if(r.kind==='hospitality')return {
+  kind:'provider-benefit',label:fundingLabels.hospitality,amountLabel:'Declared value of benefit received',
+  facts:[['What was received',r.title],...(r.provider?[['Provided by',r.provider]]:[])],
+  note:'Declared value of hospitality received. This is not a confirmed public expense and is kept separate from public spending totals.',
+  short:r.provider?'Provided by '+r.provider:'Hospitality received'
+ };
+ if(r.kind==='travel')return {
+  kind:'public-travel',label:fundingLabels.travel,amountLabel:'Reported public travel cost',
+  facts:[['What was provided','Travel for '+r.title],...(sources[r.sourceId]?.department?[['Public spending reported by',department]]:[])],
+  note:'Reported government travel expenditure, which may cover more than the minister alone.',
+  short:'Public spending · government travel'
+ };
+ return {kind:'unknown',label:'Funding not established',amountLabel:'Reported value',facts:[],note:'Check the original declaration.'};
+}
+const fundingEscape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function fundingMarkup(r){
+ const e=fundingEvidence(r);
+ if(!e.facts.length)return '';
+ return '<div class="funding-evidence" data-funding-kind="'+e.kind+'"><dl class="funding-facts">'+e.facts.map(([label,value])=>'<div><dt>'+fundingEscape(label)+'</dt><dd>'+fundingEscape(value)+'</dd></div>').join('')+'</dl><p>'+fundingEscape(e.note)+'</p></div>';
+}
+// Presentation only: never modify the source record or treat an inferred
+// reference point as an actual departure, direct flight or verified itinerary.
+const statedPlace=value=>{
+ const v=typeof value==='string'?value.trim():'';
+ return v&&!/^(?:n\/?a|nil(?: return)?|none|unknown|no information|not (?:specified|stated|reported|available|disclosed|known)(?: in (?:the )?(?:reviewed )?(?:source|table|record))?|[-–—])$/i.test(v)?v:null;
+};
+export function travelDeparture(r){
+ if(r.kind!=='travel'||['nil','not-applicable'].includes(r.state))return null;
+ const actual=statedPlace(r.origin);
+ if(actual)return {place:actual,assumed:false};
+ const destination=statedPlace(r.destination);
+ // Only allow the illustrative UK capital reference on reviewed ministerial
+ // travel sources with a stated destination away from London.
+ const travelSource=/(?:overseas|ministerial) travel/i.test(sources[r.sourceId]?.title||'');
+ const londonArea=/\b(?:London|Westminster|Heathrow|Gatwick|Stansted|Luton|LCY|LHR)\b/i;
+ if(travelSource&&destination&&!londonArea.test(destination))return {place:'London',assumed:true};
+ return null;
+}
+export function trailCaveat(rows){
+ if(rows.every(r=>r.kind==='travel'))return 'Separate government travel disclosures for the same event. Group costs may include officials; check scope and possible overlap before adding them.';
+ if(rows.every(r=>r.kind==='hospitality'))return 'Separate benefits received at the same event. The figures are declared values of those benefits. The actual funding and any reimbursement need separate evidence.';
+ return 'The public travel cost and the value of the benefit received are separate measures. A shared event does not establish that the government paid for the ticket, that anyone was reimbursed, or that either figure was private spending. Do not add the two amounts.';
+}
 export function filterRecords({id='',query='',kind='',department='',event='',party='',provider='',topic='',status='',sort='recent'}={}){
  const terms=query.trim().toLocaleLowerCase('en-GB').split(/\s+/).filter(Boolean);
- let rows=records.filter(r=>(!id||r.personId===id)&&(!kind||r.kind===kind)&&(!department||sources[r.sourceId].department===department)&&(!event||r.event===event)&&(!party||partyOf(r)===party)&&(!provider||r.provider===provider)&&(!topic||topicOf(r)===topic)&&(!status||(status==='review'?['arithmetic-review','format-review','pending'].includes(r.state):r.state===status))&&terms.every(t=>[r.name,people[r.personId]?.name,people[r.personId]?.seat,partyOf(r),r.destination,r.provider,r.title,sources[r.sourceId].department].filter(Boolean).join(' ').toLowerCase().includes(t)));
- return rows.sort((a,b)=>(sort==='amount'?(b.total??-1)-(a.total??-1):0)||(b.date||'').localeCompare(a.date||'')||a.id.localeCompare(b.id));
+ let rows=records.filter(r=>(!id||r.personId===id)&&(!kind||(r.kind===kind&&!['nil','not-applicable'].includes(r.state)))&&(!department||sources[r.sourceId].department===department)&&(!event||r.event===event)&&(!party||partyOf(r)===party)&&(!provider||r.provider===provider)&&(!topic||topicOf(r)===topic)&&(!status||(status==='review'?['arithmetic-review','format-review','pending'].includes(r.state):r.state===status))&&terms.every(t=>[r.name,people[r.personId]?.name,people[r.personId]?.seat,partyOf(r),r.destination,r.provider,r.title,sources[r.sourceId].department].filter(Boolean).join(' ').toLowerCase().includes(t)));
+ const fundingOrder=r=>['nil','not-applicable'].includes(r.state)?2:r.kind===(sort==='hospitality-first'?'hospitality':'travel')?0:1;
+ return rows.sort((a,b)=>(sort==='amount'?(b.total??-1)-(a.total??-1):['public-first','hospitality-first'].includes(sort)?fundingOrder(a)-fundingOrder(b):0)||(b.date||'').localeCompare(a.date||'')||a.id.localeCompare(b.id));
 }
 export function totals(rows){
  const sum=(kind)=>rows.filter(r=>r.kind===kind&&r.state==='published'&&Number.isSafeInteger(r.total)).reduce((n,r)=>n+r.total,0);

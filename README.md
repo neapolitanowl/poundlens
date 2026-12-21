@@ -49,7 +49,7 @@ The included snapshots contain **17 financial years (2010–11 to 2026–27)**, 
 - **Departments:** actual 2021–22 to 2025–26 expenditure from HM Treasury PESA 2026 table 1.11, 24 departmental groups and separate accounting adjustments. £million values are converted to pounds for display. The 2026–27 plans are not mixed with outturn.
 - **Councils:** the MHCLG Revenue Outturn Summary workbooks for England, 2024–25 and 2025–26. 409 and 403 individual authority records are included respectively, selected by individual authority codes and certification fields. This is not all UK councils, nor a total of capital and revenue spending. The latest official return has incomplete coverage. Source certification and signed figures are retained.
 - **Contracts:** 140 Contracts Finder awards and 111 Find a Tender awards with named recipients, from complete paginated API windows (17–18 December and 17–20 December 2026 respectively). This is a short initial snapshot, not all historical contracts or actual payment totals. Search titles, buyers, suppliers and official identifiers. The data retains original notice links and does not sum overlapping notices. Value is the published award value only; missing amounts are unavailable; currencies are not converted.
-- **MP records:** current (unexpired) register snapshot from the Parliament Interests API (4,084 entries, 585 members, 21 December 2026). Structured registered monetary values, dates, and categories only, with original entries linked; full free-text narratives and addresses are not copied. The profile opens live official Commons voting history and Hansard contribution summaries on demand. Hansard debate links are original statements, not auto-selected accusations. Neither feeds nor news searches constitute a finding.
+- **MP records:** current (unexpired) register snapshot from the Parliament Interests API (4,084 entries, 585 members, 21 December 2026). The initial schema-1 snapshot stored only monetary values, dates and categories. The v2.1.1 detail refresh below adds selected registered context and original entry links; raw address/contact fields are not copied. The profile opens live official Commons voting history and Hansard contribution summaries on demand. Hansard debate links are original statements, not auto-selected accusations. Neither feeds nor news searches constitute a finding.
 - **Political donations:** official Electoral Commission 2026 Q3 table, 22 parties, separate reported, private donation and public funding values. The published DUP accepted total differs from its components, and the reported aggregate accepted total differs from the sum of the accepted column. Both are retained and flagged instead of silently corrected. Direct link to the donor-level official database; this release does not replicate the full donation history.
 - **Inflation:** ONS CPI D7BT 12-month financial-year average, 2025–26 purchasing power. Historical MP and government trend panels can switch between nominal amounts and CPI-adjusted amounts. Incomplete years and missing figures remain unavailable in adjusted mode; CPI is not the Treasury GDP deflator.
 - **Evidence archive:** searchable selected IPSA cases, the linked Committee on Standards multi-member case, one original Commons statement compared with an official finding, and the documented PESA correction. This is curated, not a comprehensive investigation archive. Official responses and context are included only when documented.
@@ -427,8 +427,84 @@ The homepage top-five strip is hidden until GA4 provides usable aggregates. The 
 - Both MP search boxes use the same Postcodes.io lookup. Case and whitespace are normalised. A recognisable postcode prefix (e.g. N19 or SW1A) triggers a debounced, cancellable lookup. A complete outward code (e.g. N19) uses the Postcodes.io outward-code endpoint for the full list of July 2024 constituencies in that district. Incomplete prefixes use up to 100 matching postcodes; these results are not necessarily exhaustive. For a letter-only area (e.g. SW), use the explicit Search as postcode area button, so initials and names remain ordinary searches. Enter the full postcode to identify one constituency. The MP table still uses the selected financial year; earlier boundaries may differ. The postcode is not sent to Parliament's search or analytics. Names, surnames, party names and published constituency/place labels remain searchable, and the current Parliament directory supplies location matches where available. No comprehensive street or locality gazetteer is claimed.
 - Sharing uses locally rendered platform marks for WhatsApp, Facebook, X and Messenger. No social scripts are loaded. Messenger uses the device share menu where supported; on other browsers it copies the report URL and offers a link to Messenger. There is no Meta app ID or direct Send Dialog integration.
 - Named-source summaries show the total reported value and recipient-party totals across the entire captured donation snapshot, alongside the distinct cash, non-cash, public and exempt-trust amounts. These are declared values, not lifetime totals or personal MP income.
-- **Ministerial expenses & gifts** displays government travel costs separately from hospitality supplied by the named provider. The Cabinet Office's [publication guidance](https://www.gov.uk/government/publications/ministers-gifts-and-hospitality-publication-guidance/ministers-gifts-and-hospitality-publication-guidance) describes received hospitality, not expense reimbursement. Do not infer reimbursement or the ultimate source of a provider's own funds from a hospitality declaration.
+- **Ministerial expenses** displays government travel costs separately from hospitality supplied by the named provider. The Cabinet Office's [publication guidance](https://www.gov.uk/government/publications/ministers-gifts-and-hospitality-publication-guidance/ministers-gifts-and-hospitality-publication-guidance) describes received hospitality, not expense reimbursement. Do not infer reimbursement or the ultimate source of a provider's own funds from a hospitality declaration.
 
 ### Verify the Google Analytics tag
 
 PoundLens uses the direct GA4 measurement ID **G-4YW4CCHJ5E**, not GTM-KHHSZ49G. The latter identifies a Tag Manager container and may contain unrelated tags. Do not paste an unconditional GTM snippet on top of the existing integration. Under basic consent mode Google requests are blocked until the visitor affirmatively opts in, so automated tests that never interact with consent may report no tag. No advertising storage is enabled. Verify the Measurement ID in Google Analytics Admin → Data streams; keep Enhanced Measurement off to prevent automatic search/URL collection. In a browser without tracking blockers, visit the live site, accept analytics, open [About / Privacy](https://neapolitanowl.github.io/poundlens/about.html#privacy) and check the tag status. In [Tag Assistant](https://tagassistant.google.com/), connect to the same site, accept analytics if prompted and inspect the **G-4YW4CCHJ5E** tag. Confirm events in GA4 Realtime. A script-loaded state is not proof that GA accepted an event. If you choose Necessary only, script loading is intentionally blocked. Reporting to the Statistics page is a separate configuration: see the GA4 property ID and service-account instructions above.
+
+
+### v2.1.1 final stabilisation — layout and analytics verification
+
+The cookie controls are now a non-modal top-layer popover (with a fixed-position fallback); rejecting optional analytics stays as easy as accepting it. The previous CI failure was a real pointer-event interception, not a data-pipeline failure. The home cards align the figures and the MP profile starts with the selected year and annual totals/salary, followed by the expense and household views. Snapshot data and release version are unchanged; updated CSS and scripts have a new UI cache key.
+
+**Verify GA4 collection, separately from analytics reporting:**
+
+1. GA4 Admin → Data streams → PoundLens: confirm measurement ID `G-4YW4CCHJ5E` and stream URL `https://neapolitanowl.github.io/poundlens/`. Stream ID `16597498997` is not the GA4 numeric property ID. Disable Enhanced Measurement, Google signals and ad personalisation as described above. Do not add the GTM container.
+2. After deployment succeeds, open the live site in a fresh browser session with tracking blockers disabled for this test. Accept analytics. Visit About → Privacy, check the tag status and click **Send analytics test event**. This is available only after consent and successful script loading. It requests `poundlens_diagnostic` with debug mode enabled. The status may observe a collection request but only GA4 confirms receipt.
+3. In GA4, inspect Reports → Realtime and Admin → DebugView. Look for `page_view` and `poundlens_diagnostic`. If no events appear, use Tag Assistant while consent is granted; in browser DevTools Network filter for `gtag/js` and `g/collect`. Verify the measurement ID on the request and check whether network policy, blockers or CSP blocked it. Do not share request URLs containing identifiers.
+4. Once Realtime works, configure `GA4_PROPERTY_ID` and `GA4_SERVICE_ACCOUNT_JSON` in GitHub for aggregated on-site statistics. This step is independent of tag collection; the reporting action cannot fix a missing live tag.
+5. Cookie settings → Necessary only must stop and remove accessible GA cookies. Testing the Google tag before consent may correctly report no tag.
+
+The Playwright test mocks Google endpoints (no real visitors are recorded), clicks both consent choices using normal pointer interactions, and checks layout and DOM order. A successful mock test is not proof that the live GA property receives events.
+
+
+### v2.1.1 — payment clarity and profile sharing
+
+- Ministerial records, MP profiles, connected records, and summaries distinguish a benefit actually reported as received from a named provider (declared value) from public travel expenditure. The reported provider is not necessarily the ultimate funder.
+- The current reviewed registers do not establish whether each government travel bill was paid directly or reimbursed, or whether the government paid for a declared hospitality item. Unestablished settlement fields are omitted from individual cards; the payment guide explains those limits. The UI distinguishes public expenses from provider-supplied benefits without assuming that missing payment data means zero public cost. A confirmed purchase or reimbursement would require additional, matched source evidence. Values, totals, nil returns, and the World Cup source-format flag are unchanged.
+- The MP profile header now includes compact, accessible share actions for the selected MP and financial year, visible during scrolling. On phones and tablets the buttons occupy a separate header row. All record pages now use icon-only 30px visual share controls with accessible names and larger 44px touch targets. The ministerial record footer combines original source links and sharing; payment facts are aligned with their own labels. Messenger uses the device sharing menu or copy-and-paste fallback.
+- Run the web tests and browser smoke check before publishing; no new packages or data migrations are required.
+
+- Travel presentation uses London as an explicitly **assumed reference departure** where a reviewed ministerial travel record has a stated non-London destination but no departure. This is not a confirmed itinerary; the original record, amounts, and data remain unchanged.
+
+### v2.1.1 — explain registered financial interests
+
+The old snapshot kept only a top-level monetary `Value`. Detailed register
+snapshots (schema 2) retain selected published fields, the exact same-member
+parent declaration ID, current version only, nested visit destinations, and
+individual donor funding amounts. The profile separates money received for
+outside work, expected payments, ongoing remuneration arrangements, in-kind
+benefits, overseas visits and other interests. Payer, work, dates, hours and
+their qualifications appear where provided; donations of payments are marked
+without inferring whether the MP kept them. No grand total or hourly rate is
+calculated. No amount is presumed to be an IPSA claim, and declared donor names
+are not proof of ultimate funding or influence. Unknown currency is not
+converted to pounds. Amounts are not added across different currencies.
+
+The existing schema-1 snapshot remains readable with a visible detail-coverage
+notice. **To populate the detailed cards, refresh the interests snapshot once**:
+
+```bash
+candidate="data/processed/interests-$(date +%Y%m%d-%H%M%S)"
+python3 scripts/refresh-transparency.py --interests-only --output "$candidate"
+# Inspect candidate interests.json and source-checksums.json. Review the selected
+# narratives for accuracy, personal information and parent links before copying.
+python3 -m json.tool "$candidate/interests.json" | less
+# After review:
+cp "$candidate/interests.json" apps/web/transparency/interests.json
+python3 scripts/check-public.py
+node --test tests/web/*.test.mjs
+PYTHONPATH=backend/src python3 -m unittest discover -s tests/unit -b
+```
+
+The existing scheduled candidate workflow also creates schema-2 snapshots; this
+command changes only registered-interest data, not contracts or expenses. No
+address/contact fields, unfiltered API payloads or private ultimate-payer names
+are exported. Only allowlisted text is retained, with conservative contact
+filtering; the candidate still requires human review because free-text can
+contain sensitive detail. Source links remain available when fields are absent
+or withheld. Dates reflect the original registration and publication, not the
+selected MP financial year. Refresh is not an automatic publication.
+
+### v2.1.1 — ministerial spending filters
+
+Filter disclosures by All records, Public spending, or Hospitality received.
+The filter preserves the other search choices and is included in the page URL.
+Only the relevant amount and breakdown are shown for a selected spending type.
+Nil and not-applicable entries can still be found under All records. The
+Connected records toggle is independent; related declarations remain linked for
+context. Ordering can place either type first, then newest within that type.
+The departure label reads `London (assumed)`, with the explanation that this
+is an illustrative reference point retained in the payment guide. No source
+amounts or records change.
