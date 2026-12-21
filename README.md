@@ -374,3 +374,47 @@ GitHub Pages still deploys only when repository variable `POUNDLENS_PUBLISH=true
 Each morning or manual publish, the workflow produces a `poundlens-social-draft` artifact with a 1080×1080 post, 1080×1920 story, and a caption. It rotates neutral source-based themes. Facebook/Instagram/X account creation, permissions and credentials are not configured; the current workflow does not send any posts. Recommended: create dedicated PoundLens Facebook and Instagram professional pages, and X if desired; first review/post the free drafts manually. Automated news accusations or unreviewed posts are deliberately not generated; add verified editorial updates through reviewed PRs. Later integration with the official platform APIs requires the appropriate accounts, API permissions/credentials and any platform limits or charges. Do not promise free automated posting on every platform.
 
 Publish after review: open the PR, confirm CI (including browser smoke), use **Create a merge commit** to keep the meaningful commit history, and let Publish PoundLens update the existing Pages URL. Submit `https://neapolitanowl.github.io/poundlens/sitemap.xml` in Google Search Console after deployment. Free GitHub Pages remains the hosting; no need for a paid server or domain.
+
+## v2.1 reader-first refinements
+
+The MP profile now shows government trips and hospitality first, and compares
+MP-labelled parliamentary travel and residential work-accommodation claims
+with clearly dated household references. Staff, office and family travel are
+excluded from that comparison. The benchmarks are not an estimate of an MP's
+private expenses: rent uses the ONS March 2025 UK private-rent estimate,
+council tax the 2025–26 England per-dwelling average, energy the 2025 DESNZ
+standard-consumption model, and TV the applicable standard colour licence
+(2025–26 or 2026–27). Individual MP utilities cannot be separated into electricity,
+gas and water from the grouped claims; no fabricated household travel average
+or private bill is displayed. Use the original records and source links.
+
+Claim amounts identify IPSA as public payer; a payment does not imply the MP
+received cash personally (direct supplier payment and reimbursement may not
+be distinguishable). Repayment is shown separately. Government travel costs
+and declared hospitality values are never added together. Donor details
+show declarations from the current snapshot, not lifetime funding or proof
+of influence. Exact supplier-name overlaps are potential leads, not verified
+legal-entity matches.
+
+### Journey detail recovery
+
+Use **Actions → Prepare journey details for review → Run workflow** after
+merging v2.1 (optional financial year, e.g. `2025-26`). This retrieves only
+official IPSA CSV downloads whose SHA-256 matches the published source.
+The job creates an artifact containing only allowed broad city labels, safe
+descriptions, mileage and nights; raw CSVs are not included in the artifact.
+If IPSA has revised the source, the job skips that year rather than attaching
+details to the wrong claim. Some old/aggregated rows lack this information.
+Review the artifact and commit the corresponding JSON files to
+`apps/web/journeys/` via a PR. No automatic publication of unreviewed journey
+data occurs. For local raw snapshots:
+
+```bash
+python3 scripts/build-journeys.py --snapshot apps/web/data --archive apps/web/archive \
+  --raw-root data/raw --output /tmp/poundlens-journeys --prepare-public
+```
+
+Review these allowlisted files before installing. Do not publish raw addresses,
+postcodes, journey descriptions, or hotel names. Run `python3 scripts/check-public.py`
+and the CI workflow before merging. Refreshes remove stale sidecars rather than
+showing routes from a different source file.

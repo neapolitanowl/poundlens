@@ -79,6 +79,15 @@ jobs:
           cp -R data/processed/review-candidate/data/. apps/web/data/
           cp -R data/processed/review-candidate/reports/. apps/web/reports/
           PYTHONPATH=backend/src python -m poundlens.reports.build verify
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          sources={s['financial_year']:s['sha256'] for s in json.loads(Path('apps/web/data/index.json').read_text())['sources'] if s['source_id'].startswith('business_costs_')}
+          for path in Path('apps/web/journeys').glob('*.json'):
+              if path.stem in sources and json.loads(path.read_text())['sourceSha256']!=sources[path.stem]:
+                  path.unlink()
+                  print('Removed stale journey sidecar:',path)
+          PY
           python scripts/check-public.py
           node --test tests/web/*.test.mjs
       - name: Open a review pull request (never merge automatically)
@@ -97,6 +106,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "$branch"
           git add apps/web/data apps/web/reports
+          if [ -d apps/web/journeys ] || git ls-files apps/web/journeys | grep -q .; then git add -A apps/web/journeys; fi
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'data: refresh verified IPSA snapshot and claim reports'
           git push -u origin "$branch"

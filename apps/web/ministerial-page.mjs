@@ -1,13 +1,13 @@
-import {shareMarkup} from './share.mjs?v=2.0.0';
-import {donorPage} from './donor-model.mjs?v=2.0.0';
-import {people,sources,records,contexts,reviewedOn,memberUrl,ministerialUrl,filterRecords,totals,relevantContexts,relatedRecords,sameProvider,partyOf,breakdown,topicOf,govSearch} from './ministerial-records.mjs?v=2.0.0';
+import {shareMarkup} from './share.mjs?v=2.1.0';
+import {donorPage} from './donor-model.mjs?v=2.1.0';
+import {people,sources,records,contexts,reviewedOn,memberUrl,ministerialUrl,filterRecords,totals,relevantContexts,relatedRecords,sameProvider,partyOf,breakdown,topicOf,govSearch} from './ministerial-records.mjs?v=2.1.0';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gbp=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
 const date=d=>d?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not dated';
 const link=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
-const url=(params={},hash='')=>'ministerial.html?'+new URLSearchParams({v:'2.0.0',...params})+hash;
-const mpParty=(party,year='2026-27')=>'mps.html?'+new URLSearchParams({v:'2.0.0',year,party})+'#explore';
+const url=(params={},hash='')=>'ministerial.html?'+new URLSearchParams({v:'2.1.0',...params})+hash;
+const mpParty=(party,year='2026-27')=>'mps.html?'+new URLSearchParams({v:'2.1.0',year,party})+'#explore';
 const sourceLink=r=>link(sources[r.sourceId].url,'Official source · row '+r.row+' ↗');
 const status=r=>({'format-review':'Source formatting issue','arithmetic-review':'Reported total does not reconcile',pending:'Cost pending',nil:'Nothing declared','not-applicable':'Not applicable'})[r.state]||'Official disclosure';
 const amount=r=>r.state==='format-review'?'Approx. £'+r.approxPounds.toLocaleString('en-GB'):r.state==='arithmetic-review'?gbp(r.reportedTotal)+' (reported)':r.state==='pending'?'Not yet reported':r.state==='nil'?'Nothing declared':r.state==='not-applicable'?'N/A':gbp(r.total);
@@ -24,7 +24,7 @@ const name=()=>displayName(member)||fallbackName||'Selected Parliament member';
 const getFilters=()=>Object.fromEntries(Object.values(filters).map(k=>[k,$('minister-'+k).value]));
 function updateURL(){
  const next=new URL(location.href);for(const k of ['mp','name','event',...Object.keys(filters)])next.searchParams.delete(k);next.searchParams.delete('linked');if(linked)next.searchParams.set('linked','1');
- next.searchParams.set('v','2.0.0');if(member){next.searchParams.set('mp',member);if(!people[member]&&fallbackName)next.searchParams.set('name',fallbackName)}
+ next.searchParams.set('v','2.1.0');if(member){next.searchParams.set('mp',member);if(!people[member]&&fallbackName)next.searchParams.set('name',fallbackName)}
  const f=getFilters();for(const [p,k] of Object.entries(filters))if(f[k]&&!(p==='sort'&&f[k]==='recent'))next.searchParams.set(p,f[k].slice(0,120));
  if(event)next.searchParams.set('event',event);history.replaceState({},'',next);
 }
@@ -35,23 +35,23 @@ function personLink(r){
 function renderRecord(r){
  const n=people[r.personId],related=relatedRecords(r),providers=sameProvider(r);
  const empty=['nil','not-applicable'].includes(r.state);
- const purpose=r.kind==='travel'?'<span class="money-tag public-funds">Public travel cost</span>':'<span class="money-tag hospitality-value">Hospitality value · no cash recorded</span>';
+ const purpose=r.kind==='travel'?'<span class="money-tag public-funds">✈ Government-funded travel</span>':'<span class="money-tag hospitality-value">🎟 Hospitality received · declared value</span>';
  const detail=empty?'<p class="muted">The original table reports '+esc(status(r))+'. No amount is supplied; this is not evidence of zero spending elsewhere.</p>':r.kind==='travel'?
- '<p class="muted">Government’s stated purpose: '+esc(r.title)+'.</p><dl class="minister-facts"><div><dt>Travel costs</dt><dd>'+esc(r.state==='format-review'?amount(r):r.travel===null?'Not available':gbp(r.travel))+'</dd></div><div><dt>Associated costs</dt><dd>'+esc(r.associated!==null?gbp(r.associated):r.associatedStatus||'Not reported')+'</dd></div>'+
+ '<p><strong>Who paid?</strong> Recorded as overseas travel expenditure by '+esc(sources[r.sourceId].department)+'. Direct payment or reimbursement, and the amount attributable to the minister alone, are not established unless specified.</p><p class="muted">Government’s stated purpose: '+esc(r.title)+'.</p><dl class="minister-facts"><div><dt>Travel costs</dt><dd>'+esc(r.state==='format-review'?amount(r):r.travel===null?'Not available':gbp(r.travel))+'</dd></div><div><dt>Associated costs</dt><dd>'+esc(r.associated!==null?gbp(r.associated):r.associatedStatus||'Not reported')+'</dd></div>'+
  (r.mode?'<div><dt>Transport</dt><dd>'+esc(r.mode==='G-GBNI'?'Government aircraft (G-GBNI)':r.mode)+'</dd></div>':'')+(r.officials!=null?'<div><dt>Officials recorded</dt><dd>'+esc(r.officials)+'</dd></div>':'')+(r.spouse?'<div><dt>Partner at public expense</dt><dd>'+esc(r.spouse)+'</dd></div>':'')+'</dl>'+
  (r.state==='format-review'?'<p class="warning">Both original amount cells say '+esc(r.rawTotal)+'. The approximate figure is not included in the published-value total.</p>':r.state==='arithmetic-review'?'<p class="warning">The reported total differs from the sum of the supplied components. It is displayed as reported, not corrected or included in the exact-value total.</p>':''):
- '<p><strong>Offered by:</strong> '+link(url({provider:r.provider}),r.provider)+' · <strong>Guest:</strong> '+esc(r.guest)+'</p><p class="muted">Estimated hospitality value; no cash payment recorded.</p>';
+ '<p><strong>Hospitality provider:</strong> '+link(url({provider:r.provider}),r.provider)+' · <strong>Guest:</strong> '+esc(r.guest)+'</p><p class="muted">The organisation named above provided hospitality (such as a ticket, meal or access). The amount is its declared estimated value. A separate public expense is shown only when a matching expense record is documented.</p>';
  return '<article class="minister-record pane" id="'+esc(r.id)+'"><div class="minister-record-top"><div>'+purpose+(topicOf(r)==='events'?'<span class="status-tag">Sport / culture / event</span>':'')+'<h3>'+esc(r.title)+'</h3><p>'+personLink(r)+' · '+esc(r.date?date(r.date)+(r.end&&r.end!==r.date?' – '+date(r.end):''):sources[r.sourceId].period)+'</p></div><div class="minister-amount"><strong>'+esc(amount(r))+'</strong><span>'+esc(status(r))+'</span></div></div>'+
  (n?.party?'<p class="record-affiliation">Recorded party: '+link(url({party:n.party}),n.party)+' · '+link(mpParty(n.party),'MP expenses by this affiliation')+' · '+link(donorPage({party:n.party}),'Party funding (separate register)')+'</p>':'')+
- (r.destination?'<p class="muted">'+esc(r.destination)+'</p>':'')+detail+
+ (r.kind==='travel'&&!empty?'<div class="travel-route"><strong>Journey</strong><span>Departure: '+esc(r.origin||'Not specified in reviewed table')+' → Destination: '+esc(r.destination||'Not specified')+'</span><span>Hotel city / nights: '+esc(r.hotelCity||'Not separately reported in reviewed table')+' · '+esc(r.nights??'Nights not stated')+'</span></div>':'')+detail+
  '<div class="minister-source"><span>'+link(url({department:sources[r.sourceId].department}),sources[r.sourceId].department)+' · '+esc(date(sources[r.sourceId].published))+'</span>'+sourceLink(r)+'</div>'+
  (related.length?'<details class="linked-event" open><summary>'+related.length+' related record'+(related.length!==1?'s':'')+' for the same documented event</summary><ul>'+related.map(other=>'<li>'+link(url({event:r.event},'#'+other.id),other.name+' — '+other.title)+' · '+esc(amount(other))+' · '+sourceLink(other)+'</li>').join('')+'</ul><p>Same event does not mean shared payment, private use, or misconduct.</p>'+link(url({event:r.event}),'View event records →')+'</details>':'')+
- (providers.length?'<details class="linked-event"><summary>'+providers.length+' other declaration'+(providers.length===1?'':'s')+' naming '+esc(r.provider)+'</summary><ul>'+providers.slice(0,6).map(other=>'<li>'+link(url({provider:r.provider},'#'+other.id),other.name+' · '+other.title)+' · '+esc(amount(other))+' · '+esc(date(other.date))+'</li>').join('')+'</ul><p>Same named provider only, not evidence of a contract, donation, financial link or inappropriate influence.</p>'+link(url({provider:r.provider}),'All records naming this provider →')+' · '+link('records.html?'+new URLSearchParams({v:'2.0.0',view:'contracts',q:r.provider}),'Search contract notices (separate records)')+' · '+link(donorPage({q:r.provider}),'Search donor names (separate register)')+'</details>':'')+
+ (providers.length?'<details class="linked-event"><summary>'+providers.length+' other declaration'+(providers.length===1?'':'s')+' naming '+esc(r.provider)+'</summary><ul>'+providers.slice(0,6).map(other=>'<li>'+link(url({provider:r.provider},'#'+other.id),other.name+' · '+other.title)+' · '+esc(amount(other))+' · '+esc(date(other.date))+'</li>').join('')+'</ul><p>Same named provider only, not evidence of a contract, donation, financial link or inappropriate influence.</p>'+link(url({provider:r.provider}),'All records naming this provider →')+' · '+link('records.html?'+new URLSearchParams({v:'2.1.0',view:'contracts',q:r.provider}),'Search contract notices (separate records)')+' · '+link(donorPage({q:r.provider}),'Search donor names (separate register)')+'</details>':'')+
  shareMarkup(url({mp:r.personId||'',event:r.event||''},'#'+r.id),r.name+' — '+r.title+' (official disclosure)')+'</article>';
 }
 function renderContext(c){
  return '<article class="minister-context pane" id="'+esc(c.id)+'"><span class="record-type">'+(c.kind==='policy'?'Official policy announcement':'Media report · not verified spending data')+'</span><h3>'+esc(c.title)+'</h3><p class="muted">'+esc(c.publisher)+' · '+esc(date(c.date))+'</p><p>'+esc(c.summary)+'</p>'+
- (c.response?'<p><strong>Reported response:</strong> '+esc(c.response)+'</p>':'')+'<p><strong>Documented connection:</strong> '+esc(c.related)+'</p><p>'+c.people.map(id=>link(ministerialUrl(id),people[id].name)).join(' · ')+'</p><p>'+link(c.url,'Read the source ↗')+(c.relatedUrl?' · '+link(c.relatedUrl,'Original BBC report ↗'):'')+'</p></article>';
+ (c.response?'<p><strong>Reported response:</strong> '+esc(c.response)+'</p>':'')+'<p><strong>Documented connection:</strong> '+esc(c.related)+'</p><p>'+c.people.map(id=>link(ministerialUrl(id),people[id].name)).join(' · ')+'</p><p>'+link(c.url,'Read the source ↗')+(c.relatedUrl?' · '+link(c.relatedUrl,'Original BBC report ↗'):'')+'</p>'+shareMarkup(url({mp:c.people[0]||''},'#'+c.id),c.title)+'</article>';
 }
 function renderBreakdown(rows){
  const group=$('minister-group').value;
@@ -70,9 +70,11 @@ function render({anchor=false}={}){
  $('minister-person-links').innerHTML=member?link(people[member]?.house==='Lords'?'https://members.parliament.uk/member/'+member+'/career':memberUrl(member,people[member]?.name||fallbackName),people[member]?.house==='Lords'?'Official Parliament profile ↗':'MP expenses & history →')+' · '+link(govSearch(name()),'Search further official disclosures ↗')+' · '+link(ministerialUrl(),'All ministers'):'';
  $('minister-event').hidden=!event;
  $('minister-stats').innerHTML=[
- ['Travel costs with usable published totals',t.travelCount?gbp(t.travel):'Unavailable',t.travelCount+' included · '+excluded.length+' excluded'+(excluded.length?': '+excluded.map(r=>amount(r)).join(' / '):'')],
- ['Hospitality · estimated value',t.hospitalityCount?gbp(t.hospitality):'Unavailable',t.hospitalityCount+' valued declarations · no cash payment recorded']
+ ['Travel costs with usable published totals',t.travelCount?gbp(t.travel):'Unavailable',t.travelCount+' trips with usable totals · '+excluded.length+' pending or unreconciled entries excluded'],
+ ['Hospitality · estimated value',t.hospitalityCount?gbp(t.hospitality):'Unavailable',t.hospitalityCount+' gifts / hospitality declarations with a reported value']
  ].map(([label,num,sub])=>'<div class="stat"><span>'+esc(label)+'</span><strong class="value">'+esc(num)+'</strong><span>'+esc(sub)+'</span></div>').join('');
+ if(excluded.length){$('minister-stats').insertAdjacentHTML('beforeend','<button id="review-excluded" class="secondary small">Review '+excluded.length+' excluded entries →</button>');$('review-excluded').onclick=()=>{$('minister-status').value='review';page=0;render();$('disclosures').scrollIntoView({block:'start'})}}
+ const linkedButton=document.querySelector('[data-quick=linked]');if(linkedButton)linkedButton.textContent='Connected records ('+filterRecords({id:member,event,...f}).filter(r=>relatedRecords(r).length).length+')';
  $('minister-count').textContent=(rows.length-t.nil-t.notApplicable)+' trips and hospitality declarations · '+t.nil+' nothing declared · '+t.notApplicable+' not applicable. Reviewed tables only.';
  const anchorId=location.hash.slice(1);if(anchor){const i=rows.findIndex(r=>r.id===anchorId);if(i>=0)page=Math.floor(i/pageSize)}
  const pages=Math.max(1,Math.ceil(rows.length/pageSize));page=Math.min(page,pages-1);

@@ -1,11 +1,11 @@
-import {groups,metricLabel,reportValue,scopeLabels,groupLabel} from './report-model.mjs?v=2.0.0';
+import {groups,metricLabel,reportValue,scopeLabels,groupLabel} from './report-model.mjs?v=2.1.0';
 export const labels={annualTotal:'Total annual business costs',paid:'Published claim payments',salary:'Basic salary',office:'Annual office spend',staffing:'Annual staffing spend',accommodation:'Annual accommodation spend',travel:'Annual travel & subsistence'};
 for(const [dim,entries] of Object.entries(groups))for(const k of Object.keys(entries))labels[`report:${dim}:${k}`]=metricLabel(dim,k);
 for(const scope of Object.keys(scopeLabels))for(const item of Object.keys(groups.item)){const key=scope+'|'+item;labels['report:scope:'+key]=groupLabel('scope',key)+' · paid'}
 export const money=v=>v===null||v===undefined?'Unavailable':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(v/100);
 export const number=v=>v===null||v===undefined?'Unavailable':new Intl.NumberFormat('en-GB').format(v);
 export function value(m,metric){if(metric.startsWith('report:')){const [,d,k]=metric.split(':');return reportValue(m.report,d,k)}if(metric==='salary')return m.finance?.basic_salary??null;if(['office','staffing','accommodation'].includes(metric))return m.annual?.[metric+'_spend']??null;if(metric==='travel')return m.annual?.travel_subsistence_uncapped??null;return m[metric]??null}
-export function service(m){if(m.serviceDays===null)return 'Unknown service';if(m.serviceDays===0)return 'No Commons service';if(m.serviceDays===m.periodDays)return 'Full elapsed period';return 'Partial period'}
+export function service(m){if(m.serviceDays===null)return 'Unknown service';if(m.serviceDays===0)return 'Not sitting in selected period';if(m.serviceDays===m.periodDays)return m.periodDays>=365?'Full year':'Full period to date';return 'Partial period'}
 export function filtered(members,{year,query='',party='',serviceFilter='',metric='annualTotal',sort='value',direction=-1}){
  const normalise=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('en-GB').replace(/['’]/g,'');
  const terms=normalise(query).trim().split(/\s+/).filter(Boolean);
