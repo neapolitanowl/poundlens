@@ -1,4 +1,4 @@
-import {money} from './model.mjs?v=1.5.0';
+import {money} from './model.mjs?v=2.0.0';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?String(v).slice(0,10):'Date not supplied';
@@ -19,7 +19,7 @@ export function wireMemberRecords(root,m){
     output.querySelectorAll('select').forEach(s=>s.onchange=update);update();return;
    }
    if(kind==='interests'){
-    interestsPromise??=fetch('transparency/interests.json?v=1.5.0').then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
+    interestsPromise??=fetch('transparency/interests.json?v=2.0.0').then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
     const d=await interestsPromise;if(token!==sequence||!root.isConnected)return;
     const rows=d.members[m.id]||[];
     output.innerHTML='<h4>Registered financial interests</h4><p class="muted">Current, unexpired register entries captured '+esc(d.date)+'. A declaration is not a finding of wrongdoing, nor a complete statement of personal wealth. Values are as registered, not expense payments. Some entries have no monetary amount.</p><p>'+ext('https://members.parliament.uk/member/'+m.id+'/registeredinterests','Full official register and entry details')+'</p>'+

@@ -1,13 +1,13 @@
-import {shareMarkup} from './share.mjs?v=1.5.0';
-import {donorPage} from './donor-model.mjs?v=1.5.0';
-import {people,sources,records,contexts,reviewedOn,memberUrl,ministerialUrl,filterRecords,totals,relevantContexts,relatedRecords,sameProvider,partyOf,breakdown,topicOf,govSearch} from './ministerial-records.mjs?v=1.5.0';
+import {shareMarkup} from './share.mjs?v=2.0.0';
+import {donorPage} from './donor-model.mjs?v=2.0.0';
+import {people,sources,records,contexts,reviewedOn,memberUrl,ministerialUrl,filterRecords,totals,relevantContexts,relatedRecords,sameProvider,partyOf,breakdown,topicOf,govSearch} from './ministerial-records.mjs?v=2.0.0';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gbp=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
 const date=d=>d?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z')):'Not dated';
 const link=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
-const url=(params={},hash='')=>'ministerial.html?'+new URLSearchParams({v:'1.5.0',...params})+hash;
-const mpParty=(party,year='2026-27')=>'mps.html?'+new URLSearchParams({v:'1.5.0',year,party})+'#explore';
+const url=(params={},hash='')=>'ministerial.html?'+new URLSearchParams({v:'2.0.0',...params})+hash;
+const mpParty=(party,year='2026-27')=>'mps.html?'+new URLSearchParams({v:'2.0.0',year,party})+'#explore';
 const sourceLink=r=>link(sources[r.sourceId].url,'Official source · row '+r.row+' ↗');
 const status=r=>({'format-review':'Source formatting issue','arithmetic-review':'Reported total does not reconcile',pending:'Cost pending',nil:'Nothing declared','not-applicable':'Not applicable'})[r.state]||'Official disclosure';
 const amount=r=>r.state==='format-review'?'Approx. £'+r.approxPounds.toLocaleString('en-GB'):r.state==='arithmetic-review'?gbp(r.reportedTotal)+' (reported)':r.state==='pending'?'Not yet reported':r.state==='nil'?'Nothing declared':r.state==='not-applicable'?'N/A':gbp(r.total);
@@ -24,7 +24,7 @@ const name=()=>displayName(member)||fallbackName||'Selected Parliament member';
 const getFilters=()=>Object.fromEntries(Object.values(filters).map(k=>[k,$('minister-'+k).value]));
 function updateURL(){
  const next=new URL(location.href);for(const k of ['mp','name','event',...Object.keys(filters)])next.searchParams.delete(k);next.searchParams.delete('linked');if(linked)next.searchParams.set('linked','1');
- next.searchParams.set('v','1.5.0');if(member){next.searchParams.set('mp',member);if(!people[member]&&fallbackName)next.searchParams.set('name',fallbackName)}
+ next.searchParams.set('v','2.0.0');if(member){next.searchParams.set('mp',member);if(!people[member]&&fallbackName)next.searchParams.set('name',fallbackName)}
  const f=getFilters();for(const [p,k] of Object.entries(filters))if(f[k]&&!(p==='sort'&&f[k]==='recent'))next.searchParams.set(p,f[k].slice(0,120));
  if(event)next.searchParams.set('event',event);history.replaceState({},'',next);
 }
@@ -46,7 +46,7 @@ function renderRecord(r){
  (r.destination?'<p class="muted">'+esc(r.destination)+'</p>':'')+detail+
  '<div class="minister-source"><span>'+link(url({department:sources[r.sourceId].department}),sources[r.sourceId].department)+' · '+esc(date(sources[r.sourceId].published))+'</span>'+sourceLink(r)+'</div>'+
  (related.length?'<details class="linked-event" open><summary>'+related.length+' related record'+(related.length!==1?'s':'')+' for the same documented event</summary><ul>'+related.map(other=>'<li>'+link(url({event:r.event},'#'+other.id),other.name+' — '+other.title)+' · '+esc(amount(other))+' · '+sourceLink(other)+'</li>').join('')+'</ul><p>Same event does not mean shared payment, private use, or misconduct.</p>'+link(url({event:r.event}),'View event records →')+'</details>':'')+
- (providers.length?'<details class="linked-event"><summary>'+providers.length+' other declaration'+(providers.length===1?'':'s')+' naming '+esc(r.provider)+'</summary><ul>'+providers.slice(0,6).map(other=>'<li>'+link(url({provider:r.provider},'#'+other.id),other.name+' · '+other.title)+' · '+esc(amount(other))+' · '+esc(date(other.date))+'</li>').join('')+'</ul><p>Same named provider only, not evidence of a contract, donation, financial link or inappropriate influence.</p>'+link(url({provider:r.provider}),'All records naming this provider →')+' · '+link('records.html?'+new URLSearchParams({v:'1.5.0',view:'contracts',q:r.provider}),'Search contract notices (separate records)')+' · '+link(donorPage({q:r.provider}),'Search donor names (separate register)')+'</details>':'')+
+ (providers.length?'<details class="linked-event"><summary>'+providers.length+' other declaration'+(providers.length===1?'':'s')+' naming '+esc(r.provider)+'</summary><ul>'+providers.slice(0,6).map(other=>'<li>'+link(url({provider:r.provider},'#'+other.id),other.name+' · '+other.title)+' · '+esc(amount(other))+' · '+esc(date(other.date))+'</li>').join('')+'</ul><p>Same named provider only, not evidence of a contract, donation, financial link or inappropriate influence.</p>'+link(url({provider:r.provider}),'All records naming this provider →')+' · '+link('records.html?'+new URLSearchParams({v:'2.0.0',view:'contracts',q:r.provider}),'Search contract notices (separate records)')+' · '+link(donorPage({q:r.provider}),'Search donor names (separate register)')+'</details>':'')+
  shareMarkup(url({mp:r.personId||'',event:r.event||''},'#'+r.id),r.name+' — '+r.title+' (official disclosure)')+'</article>';
 }
 function renderContext(c){

@@ -2,15 +2,29 @@ name: Refresh data candidate
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '30 7 * * *'
+    - cron: '30 8 * * *'
+    - cron: '30 16 * * *'
+    - cron: '30 17 * * *' 
 permissions:
   contents: read
 concurrency:
   group: poundlens-data-refresh
   cancel-in-progress: false
 jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    outputs:
+      slot: ${{ steps.slot.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: slot
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: python3 scripts/schedule-london.py
   refresh:
-    if: github.ref_name == github.event.repository.default_branch
+    needs: schedule
+    if: github.ref_name == github.event.repository.default_branch && needs.schedule.outputs.slot != 'skip'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     outputs:

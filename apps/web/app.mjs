@@ -1,20 +1,20 @@
-import {journeyFor,journeyText} from './journey-model.mjs?v=1.5.0';
-import {household,annualOffice,peerContext,visibleExpense,constituencyForPostcode,isPostcode} from './reader-model.mjs?v=1.5.0';
-import {shareMarkup} from './share.mjs?v=1.5.0';
-import {donorPage,cryptoContext} from './donor-model.mjs?v=1.5.0';
-import {ministerialUrl,memberCount,relevantContexts} from './ministerial-records.mjs?v=1.5.0';
-import {profileScrollLock,scrollProfileTo} from './profile-scroll.mjs?v=1.5.0';
-import {historicalDirectory,mergeDirectory,searchCurrentMembers,snapshotDirectory,parliamentDirectoryUrl} from './directory.mjs?v=1.5.0';
-import {memberRecordsMarkup,wireMemberRecords} from './member-records.mjs?v=1.5.0';
-import {realAmount} from './inflation.mjs?v=1.5.0';
-import {byParty} from './public-spending.mjs?v=1.5.0';
-import {reviewedCases,reviewedStatements,newsLinks} from './editorial.mjs?v=1.5.0';
-import {expenseHelp,official} from './expense-help.mjs?v=1.5.0';
-import {portraitCredits} from './portrait-credits.mjs?v=1.5.0';
-import {evidence,officialCaseUrl,articles} from './evidence.mjs?v=1.5.0';
-import {expenseSections,reportLine,expenseValue,expenseSubtitle,splitItems,splitScopes} from './expense-overview.mjs?v=1.5.0';
-import {labels,money,number,value,service,filtered,csv} from './model.mjs?v=1.5.0';
-import {groups,groupTitles,groupKey,groupMeasure,groupAmountIndex,reportValue,reportCode,matchesReport,links,decisionExplanation,contextExplanation,tvExplanation,scopeLabels,groupLabel,policyLinks,rulesForItem} from './report-model.mjs?v=1.5.0';
+import {journeyFor,journeyText} from './journey-model.mjs?v=2.0.0';
+import {household,annualOffice,peerContext,visibleExpense,constituencyForPostcode,isPostcode} from './reader-model.mjs?v=2.0.0';
+import {shareMarkup} from './share.mjs?v=2.0.0';
+import {donorPage,cryptoContext} from './donor-model.mjs?v=2.0.0';
+import {ministerialUrl,memberCount,relevantContexts} from './ministerial-records.mjs?v=2.0.0';
+import {profileScrollLock,scrollProfileTo} from './profile-scroll.mjs?v=2.0.0';
+import {historicalDirectory,mergeDirectory,searchCurrentMembers,snapshotDirectory,parliamentDirectoryUrl} from './directory.mjs?v=2.0.0';
+import {memberRecordsMarkup,wireMemberRecords} from './member-records.mjs?v=2.0.0';
+import {realAmount} from './inflation.mjs?v=2.0.0';
+import {byParty} from './public-spending.mjs?v=2.0.0';
+import {reviewedCases,reviewedStatements,newsLinks} from './editorial.mjs?v=2.0.0';
+import {expenseHelp,official} from './expense-help.mjs?v=2.0.0';
+import {portraitCredits} from './portrait-credits.mjs?v=2.0.0';
+import {evidence,officialCaseUrl,articles} from './evidence.mjs?v=2.0.0';
+import {expenseSections,reportLine,expenseValue,expenseSubtitle,splitItems,splitScopes} from './expense-overview.mjs?v=2.0.0';
+import {labels,money,number,value,service,filtered,csv} from './model.mjs?v=2.0.0';
+import {groups,groupTitles,groupKey,groupMeasure,groupAmountIndex,reportValue,reportCode,matchesReport,links,decisionExplanation,contextExplanation,tvExplanation,scopeLabels,groupLabel,policyLinks,rulesForItem} from './report-model.mjs?v=2.0.0';
 const $=id=>document.getElementById(id);
 const modalScroll=profileScrollLock(window,document);
 function ministerialLabel(id){const n=memberCount(id);return n?n+' linked ministerial record'+(n===1?'':'s'):'Ministerial records &amp; sources';}
@@ -29,7 +29,7 @@ const option=(value,title)=>`<option value="${esc(value)}">${esc(title)}</option
 const stat=(name,v,subtitle)=>`<div class="stat"><span>${esc(name)}</span><strong class="value">${esc(v)}</strong><span>${esc(subtitle)}</span></div>`;
 const tag=t=>`<span class="status-tag">${esc(t)}</span>`;
 function failure(error){$('error').textContent='Unable to load the snapshot. Start the local server from apps/web and check the data directory. '+error.message;$('error').hidden=false}
-async function fetchJSON(file,root='data'){const res=await fetch(root+'/'+file+'?release=1.5.0',{cache:'no-cache'});if(!res.ok)throw Error(file+' HTTP '+res.status);return res.json()}
+async function fetchJSON(file,root='data'){const res=await fetch(root+'/'+file+'?release=2.0.0',{cache:'no-cache'});if(!res.ok)throw Error(file+' HTTP '+res.status);return res.json()}
 function download(name,rows){const url=URL.createObjectURL(new Blob([csv(rows)],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function metricOptions(){
  const hasAnnual=state.data.members.some(m=>m.year===state.year&&m.annual!==null);
@@ -140,9 +140,9 @@ function newsPanel(news){
 function editorialPanel(m){
  const cases=reviewedCases(m.id),statements=reviewedStatements(m.id);
  const officialURL=u=>{try{const url=new URL(u);return url.protocol==='https:'&&['www.parliament.uk','committees.parliament.uk','publications.parliament.uk','hansard.parliament.uk','www.theipsa.org.uk','www.parliamentarycompliance.org.uk','www.gov.uk'].includes(url.hostname)?esc(url.href):'#'}catch{return '#'}};
- const rendered=cases.map(c=>'<article class="evidence-case"><h4>'+esc(c.title)+'</h4><p class="muted">'+esc(c.date)+' · '+esc(c.status)+'</p><p>'+esc(c.summary)+'</p><p><a href="'+officialURL(c.source)+'">Official source ↗</a></p><h5>People named in the same official record</h5><ul>'+c.people.map(p=>'<li>'+(p.id===m.id?esc(p.name):'<a href="mps.html?v=1.5.0&amp;year='+encodeURIComponent(p.year)+'&amp;mp='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a>')+' — '+esc(p.role)+'</li>').join('')+'</ul></article>').join('');
+ const rendered=cases.map(c=>'<article class="evidence-case"><h4>'+esc(c.title)+'</h4><p class="muted">'+esc(c.date)+' · '+esc(c.status)+'</p><p>'+esc(c.summary)+'</p><p><a href="'+officialURL(c.source)+'">Official source ↗</a></p><h5>People named in the same official record</h5><ul>'+c.people.map(p=>'<li>'+(p.id===m.id?esc(p.name):'<a href="mps.html?v=2.0.0&amp;year='+encodeURIComponent(p.year)+'&amp;mp='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a>')+' — '+esc(p.role)+'</li>').join('')+'</ul></article>').join('');
  const quotes=statements.map(q=>'<article class="evidence-case"><h4>'+esc(q.title)+'</h4><blockquote>'+esc(q.quote)+'</blockquote><p><a href="'+officialURL(q.statementSource)+'">Original statement · '+esc(q.statementDate)+'</a></p><p>'+esc(q.record)+'</p><p><a href="'+officialURL(q.recordSource)+'">Documented outcome · '+esc(q.recordDate)+'</a></p><p><strong>Context and response:</strong> '+esc(q.context)+'</p></article>').join('');
- return rendered+quotes+(!rendered&&!quotes?'<p class="muted">No independently reviewed statement comparison or shared official case is included for this member. This is not a finding about their conduct.</p>':'')+'<p class="muted">Same-case links identify roles, not guilt by association. <a href="about.html?v=1.5.0#evidence">Evidence policy</a> · <a href="about.html?v=1.5.0#corrections">Submit a correction</a>.</p>';
+ return rendered+quotes+(!rendered&&!quotes?'<p class="muted">No independently reviewed statement comparison or shared official case is included for this member. This is not a finding about their conduct.</p>':'')+'<p class="muted">Same-case links identify roles, not guilt by association. <a href="about.html?v=2.0.0#evidence">Evidence policy</a> · <a href="about.html?v=2.0.0#corrections">Submit a correction</a>.</p>';
 }
 function compareReport(selected){
  const row=([d,k,label])=>`<tr><th scope="row">${infoLabel(d,k,label)}</th>${selected.map((m,i)=>{if(d==='meta')return '<td class="numeric"><strong>Not identified</strong><span class="member-seat">Not separately published</span></td>';const data=reportLine(m,d,k);const base=reportLine(selected[0],d,k);const delta=i&&d!=='context'&&data&&base?data[2]-base[2]:null;return `<td class="numeric"><strong>${esc(expenseValue(m,d,k))}</strong><span class="member-seat">${esc(expenseSubtitle(m,d,k))}</span>${delta!==null?`<span class="compare-difference">${delta>0?'+':''}${money(delta)} vs first</span>`:''}</td>`}).join('')}</tr>`;
@@ -204,7 +204,7 @@ function queueDirectorySearch(){
    const people=mergeDirectory(records,current,year,selectedIds);
    panel.innerHTML='<h3>People and records across all years</h3><p class="muted">These results ignore year-specific party and service filters. Financial comparisons below still use the selected year.</p>'+
     (people.length?'<div class="directory-results">'+people.slice(0,24).map(person=>{
-     const years=person.years.map(y=>'<a class="secondary small" href="mps.html?v=1.5.0&amp;year='+encodeURIComponent(y)+'&amp;mp='+encodeURIComponent(person.id)+'">'+esc(y.replace('-','–'))+'</a>').join(' ');
+     const years=person.years.map(y=>'<a class="secondary small" href="mps.html?v=2.0.0&amp;year='+encodeURIComponent(y)+'&amp;mp='+encodeURIComponent(person.id)+'">'+esc(y.replace('-','–'))+'</a>').join(' ');
      const profile=person.current?'<p class="muted">'+(person.current.source==='live'?'Current MP':'Commons member as at '+esc(person.current.asOf))+' · '+esc(person.current.party)+' · <a href="https://members.parliament.uk/member/'+esc(person.id)+'/career">Official Parliament profile ↗</a></p>':'<p class="muted">Historical published records</p>';
      return '<article><h4>'+esc(person.name)+'</h4><p>'+esc(person.seat)+'</p>'+profile+
       '<p class="status-tag">'+(person.hasSelectedRecord?'Record available for '+esc(year.replace('-','–')):'No published PoundLens expense record for '+esc(year.replace('-','–'))+' · amount unavailable, not £0')+'</p>'+
@@ -255,7 +255,7 @@ async function memberTrend(m){const all=await (state.trends??(state.trends=archi
 async function openProfile(id){
  closeInfo(); const m=state.data.members.find(x=>x.id===id&&x.year===state.year);if(!m){$('search').value=String(id).slice(0,120);directoryKey='';render();$('explore').scrollIntoView({block:'start'});return}state.profile=m;state.claimCategory='';state.claimStatus='';state.claimReportFilter='';state.profileDimension='item';state.claimPage=0;state.claims=[];state.claimsReady=false;state.journeyDoc=null;
  $('profile-title').textContent=m.name;$('profile-portrait').innerHTML=portrait(m,true);$('profile-credit').innerHTML=portraitCredit(m);
- $('profile-content').innerHTML=`<div class="profile-meta"><span>${esc(m.seat)}</span>${tag(m.party)}${tag(service(m))} <a href="mps.html?${esc(new URLSearchParams({v:'1.5.0',year:m.year,party:m.party,metric:state.metric}))}#parties">Compare party costs →</a> <a href="${esc(donorPage({party:m.party}))}">Party funding &amp; named donors (not personal payments) →</a>${verifiedIdentity(m)&&cryptoContext.members.some(p=>p.id===String(m.id))?'<a href="'+esc(donorPage({party:cryptoContext.party}))+"#donor-context"+'">Documented policy &amp; funding timeline →</a>':''}<span>${esc(m.year)}</span>${m.id.match(/^\d+$/)&&['matched','reviewed_alias'].includes(m.identity)?`<a href="https://members.parliament.uk/member/${esc(m.id)}/career" target="_blank" rel="noopener">Parliament career ↗</a>`:''}</div>
+ $('profile-content').innerHTML=`<div class="profile-meta"><span>${esc(m.seat)}</span>${tag(m.party)}${tag(service(m))} <a href="mps.html?${esc(new URLSearchParams({v:'2.0.0',year:m.year,party:m.party,metric:state.metric}))}#parties">Compare party costs →</a> <a href="${esc(donorPage({party:m.party}))}">Party funding &amp; named donors (not personal payments) →</a>${verifiedIdentity(m)&&cryptoContext.members.some(p=>p.id===String(m.id))?'<a href="'+esc(donorPage({party:cryptoContext.party}))+"#donor-context"+'">Documented policy &amp; funding timeline →</a>':''}<span>${esc(m.year)}</span>${m.id.match(/^\d+$/)&&['matched','reviewed_alias'].includes(m.identity)?`<a href="https://members.parliament.uk/member/${esc(m.id)}/career" target="_blank" rel="noopener">Parliament career ↗</a>`:''}</div>
  ${verifiedIdentity(m)?`<div class="profile-record-callout"><div><h3>Ministerial spending &amp; hospitality</h3><p>${memberCount(m.id)?'Linked official travel and hospitality records across available periods, with relevant policy and reporting.':'Government travel and hospitality are separate from parliamentary expenses. Check reviewed records and official source searches.'}</p></div>${ministerialLink(m.id,m.name)}</div>`:''}
  ${m.identity==='review_labels'||m.identity==='missing_member'?'<div class="warning">Historical identity or constituency labels require review. Party and service are not inferred, and cross-year links may require verification.</div>':''}${(m.annualRecords?.length||0)>1?'<div class="warning">Multiple annual source rows share this ID. Each original row is shown separately; no combined annual total is assumed.</div>':''}
  
@@ -263,7 +263,7 @@ async function openProfile(id){
  <div class="profile-year-control"><label for="profile-year">Financial year <select id="profile-year" disabled>${option(m.year,m.year.replace('-','–'))}</select></label><span id="profile-year-note" class="muted">${verifiedIdentity(m)?'Loading available years…':'Cross-year identity not confirmed.'}</span></div>
  <section class="profile-annual" id="profile-budgets"><h3>Annual totals &amp; salary</h3><div class="stats profile-summary">${stat('Annual business costs',money(m.annualTotal),m.annualRecords?.[0]?.totalMethod||'Available annual categories; not salary')}${stat('Claim payments',money(m.paid),'Published payments; different coverage')}${stat('Repayments',money(m.repaid),'Separate measure')}${stat('Basic MP salary',money(m.finance?.basic_salary),'Separate from business costs')}</div></section>
  ${readerSummary(m)}
- ${shareMarkup('mps.html?'+new URLSearchParams({v:'1.5.0',year:m.year,mp:m.id}),m.name+' – published MP expenses '+m.year)}
+ ${shareMarkup('mps.html?'+new URLSearchParams({v:'2.0.0',year:m.year,mp:m.id}),m.name+' – published MP expenses '+m.year)}
  <div class="profile-shortcuts"><a href="#profile-budgets">Summary</a><a href="#expense-overview">Expenses</a><a href="#profile-claims">Individual claims</a>${verifiedIdentity(m)?'<a href="#profile-records">Votes, interests &amp; news</a>':''}<a href="#profile-evidence">Sources &amp; findings</a><a href="#profile-finance">Budgets &amp; salary</a><a href="#profile-trend">History</a></div>
  ${memberExpenseOverview(m)}
 
@@ -286,7 +286,7 @@ async function openProfile(id){
   const [claims,profiles]=await Promise.all([claimData(m.year,id),historical(m.year)?(state.archiveProfiles??(state.archiveProfiles=archiveJSON('profiles.json'))):(state.profiles??(state.profiles=fetchJSON('profiles.json')))]);
   if(state.profile!==m||!$('profile').open)return;
   const h=profiles[m.id];$('career-history').innerHTML=h&&['matched','reviewed_alias'].includes(m.identity)?['names','seats','parties'].map(k=>`<h3>${pretty(k)}</h3>${h[k].map(r=>`<p>${esc(r.display_name||r.constituency||r.party_name||'Unknown')} · ${esc(r.start_date)} to ${esc(r.end_date||'Open')}</p>`).join('')}`).join(''):'Official history not confirmed for these source labels.';
-  state.claims=claims.filter(c=>c[0]===id);state.claimsReady=true;fetch('journeys/'+m.year+'.json?v=1.5.0',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(state.profile===m&&d){state.journeyDoc=d;renderClaims()}}).catch(()=>{});$('claim-status').innerHTML=option('','All statuses')+[...new Set(state.claims.map(c=>c[6]))].sort().map(x=>option(x,x)).join('');
+  state.claims=claims.filter(c=>c[0]===id);state.claimsReady=true;fetch('journeys/'+m.year+'.json?v=2.0.0',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(state.profile===m&&d){state.journeyDoc=d;renderClaims()}}).catch(()=>{});$('claim-status').innerHTML=option('','All statuses')+[...new Set(state.claims.map(c=>c[6]))].sort().map(x=>option(x,x)).join('');
   $('claim-category').onchange=e=>{state.claimCategory=e.target.value;state.claimPage=0;renderClaims()};$('claim-status').onchange=e=>{state.claimStatus=e.target.value;state.claimPage=0;renderClaims()};
   $('claim-prev').onclick=()=>{state.claimPage--;renderClaims()};$('claim-next').onclick=()=>{state.claimPage++;renderClaims()};$('claim-csv').onclick=()=>download(`poundlens-${id}-${m.year}-claims.csv`,[[...state.data.claimFields,'purpose','expense_type','payment_decision','personal_context','published_refusal_reason','journey_type','legal_assessment'],...visibleClaims().map(c=>{const code=reportCode(state.report,c);return [...c,...(code?[groups.purpose[code[0]],groups.item[code[1]],groups.decision[code[2]],groups.context[code[3]],code[4],code[5],'Not determined from claim data']:['','','','','','','Not determined'])]})]);renderClaims();
  }catch(e){if(state.profile===m&&$('claim-body'))$('claim-body').textContent='Unable to load claim details: '+e.message}

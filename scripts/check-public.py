@@ -7,12 +7,31 @@ def read(name):
     return json.loads((root/name).read_text(encoding='utf-8'))
 allowed={'.gitkeep','directory.mjs','ministerial.mjs','ministerial-records.mjs','ministerial-additions.mjs','statistics.html','statistics.mjs','ministerial-page.mjs','ministerial.html','profile-scroll.mjs','index.html','style.css','favicon.png','theme.js','app.mjs','model.mjs','report-model.mjs','expense-overview.mjs','expense-help.mjs','evidence.mjs','portrait-credits.mjs','release.json','mps.html','government.html','about.html','home.mjs','government.mjs','government-data.json','public-spending.mjs','site-config.mjs','support.mjs','editorial.mjs','_headers'}
 allowed.update({'records.html','records.mjs','donor-model.mjs','transparency/donors.json','member-records.mjs','inflation.mjs','transparency/contracts.json','transparency/councils.json','transparency/departments.json','transparency/donations.json','transparency/interests.json','transparency/inflation.json','transparency/corrections.json'})
+allowed.update({'analytics-consent.js','reader-model.mjs','share.mjs','site-stats.mjs','journey-model.mjs','connections.html','connections.mjs','transparency/government-detail.json','transparency/cross_references.json','transparency/site-stats.json'})
+# Reviewed optional journey details must be bound to exactly the published source hash.
+import runpy
+journey_validator=runpy.run_path(str(root.parent.parent/'scripts/build-journeys.py'))['validate']
+for p in (root/'journeys').glob('*.json'):
+    y=p.stem
+    if y not in read('data/index.json')['years']+read('archive/catalog.json')['years']:raise SystemExit('Unknown journey year')
+    index=read('archive/'+y+'/index.json') if y in read('archive/catalog.json')['years'] else read('data/index.json')
+    source=next(s for s in index['sources'] if s['source_id']=='business_costs_'+y)
+    journey_validator(json.loads(p.read_text()),source,y)
+    allowed.add('journeys/'+p.name)
 for folder in ['data','archive']:
     allowed.add(folder+'/manifest.json')
     allowed.update(folder+'/'+f for f in read(folder+'/manifest.json')['files'])
 sources=read('data/index.json')['years']+read('archive/catalog.json')['years']
 allowed.update('reports/'+y+'.json' for y in sources)
-assert read('release.json')['version']=='1.5.0'
+assert read('release.json')['version']=='2.0.0'
+stats=read('transparency/site-stats.json')
+assert stats['schema']==1 and stats['status'] in ('not_configured','available')
+if stats['status']=='available':
+    import datetime
+    datetime.date.fromisoformat(stats['date'])
+    assert all(type(stats[k]) is int and stats[k]>=0 for k in ('pageViews','activeUsers'))
+    topic_codes={'mp-expenses','government','ministers','travel','hospitality','connected','tv-licences','rent','council-tax','donors','contracts','councils','statistics'}
+    assert len(stats['topics'])<=5 and all(x['key'] in topic_codes and type(x['count']) is int and x['count']>=10 for x in stats['topics'])
 actual=set()
 size=0
 for p in root.rglob('*'):
