@@ -1,10 +1,51 @@
-# PoundLens v1.0.1
+# PoundLens v1.2.1
 
-**Follow the public pound.**
+**Public money. Public information.**
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
+
+### v1.2.1 — checkout and responsive layout hotfix
+
+- Corrected Buy Me a Coffee profile to `poundlens`. Both the creator page and widget endpoint returned HTTP 200 during release preparation. The modal has a prominent direct-checkout link independent of iframe rendering.
+- Restored consistent panel padding on the home and government pages; improved records-grid breakpoints, navigation wrapping, responsive filters and dark-mode secondary text.
+- No expense or public-record snapshot changes.
+
+### v1.2.0 — public records, MP activity and voluntary support
+
+- **Departments:** actual 2021–22 to 2025–26 expenditure from HM Treasury PESA 2026 table 1.11, 24 departmental groups and separate accounting adjustments. £million values are converted to pounds for display. The 2026–27 plans are not mixed with outturn.
+- **Councils:** the MHCLG Revenue Outturn Summary workbooks for England, 2024–25 and 2025–26. 409 and 403 individual authority records are included respectively, selected by individual authority codes and certification fields. This is not all UK councils, nor a total of capital and revenue spending. The latest official return has incomplete coverage. Source certification and signed figures are retained.
+- **Contracts:** 140 Contracts Finder awards and 111 Find a Tender awards with named recipients, from complete paginated API windows (17–18 December and 17–20 December 2026 respectively). This is a short initial snapshot, not all historical contracts or actual payment totals. Search titles, buyers, suppliers and official identifiers. The data retains original notice links and does not sum overlapping notices. Value is the published award value only; missing amounts are unavailable; currencies are not converted.
+- **MP records:** current (unexpired) register snapshot from the Parliament Interests API (4,084 entries, 585 members, 21 December 2026). Structured registered monetary values, dates, and categories only, with original entries linked; full free-text narratives and addresses are not copied. The profile opens live official Commons voting history and Hansard contribution summaries on demand. Hansard debate links are original statements, not auto-selected accusations. Neither feeds nor news searches constitute a finding.
+- **Political donations:** official Electoral Commission 2026 Q3 table, 22 parties, separate reported, private donation and public funding values. The published DUP accepted total differs from its components, and the reported aggregate accepted total differs from the sum of the accepted column. Both are retained and flagged instead of silently corrected. Direct link to the donor-level official database; this release does not replicate the full donation history.
+- **Inflation:** ONS CPI D7BT 12-month financial-year average, 2025–26 purchasing power. Historical MP and government trend panels can switch between nominal amounts and CPI-adjusted amounts. Incomplete years and missing figures remain unavailable in adjusted mode; CPI is not the Treasury GDP deflator.
+- **Evidence archive:** searchable selected IPSA cases, the linked Committee on Standards multi-member case, one original Commons statement compared with an official finding, and the documented PESA correction. This is curated, not a comprehensive investigation archive. Official responses and context are included only when documented.
+- **Security:** static hosting, no credentials, no payment handling, allowlisted public files, escaped external text, no automatically inserted news narratives, no raw addresses from the new register or procurement responses. External requests are limited to approved official Parliament endpoints and the provider's iframe. GitHub Pages uses the CSP meta element; Cloudflare Pages also applies `_headers`. No website is guaranteed attack-proof.
+
+#### Refresh contracts and registered interests
+
+Run **Actions → Refresh public records candidate → Run workflow**, or locally:
+
+```bash
+python3 scripts/refresh-transparency.py --output data/processed/transparency-candidate --days 7
+```
+
+This runs weekly on Mondays, fetches a bounded rolling award window and current register, checks pagination and rejects incomplete captures. It creates an artifact, not an automatic publication. Review the complete candidate, source checksums, coverage, unusual labels, corrections and any changes to published values. Then copy the reviewed `contracts.json` and `interests.json` to `apps/web/transparency/`, retaining the source checksums in documentation, run `python3 scripts/check-public.py` and create a PR. Existing MP refresh and publish workflows remain separate. Department, council, CPI and quarterly donation snapshots require a reviewed source refresh when their publishers release new data. Editorial cases and corrections must remain human-reviewed. No paid service or API key is needed for the website.
+
+
+### v1.1.0 — public spending and transparency
+
+- The new home page gives MPs’ expenses and government spending their own searches. The existing MP explorer, claim drill-downs, comparisons and history are retained on `mps.html`.
+- The MP profile now has its own year selector. It offers years with a confirmed matching identity and does not guess identity continuity.
+- **Party comparison:** sum the selected spending measure for members' recorded affiliation during that financial year. Members with multiple affiliations are listed together in a separate group; unconfirmed affiliations are separate. It is not a ledger of money paid to a political party. Records, available figures and the mean are shown alongside totals. Annual costs and claim payments are never added together.
+- **Government spending:** HM Treasury's July 2026 PESA table 4.2, from 2003–04 through 2025–26, with category search, a year selector, historical comparisons, source links and CSV. Money is stored as integer units of £100 million in nominal prices. Subcategories overlap their parents. The earlier 2004–05 defence transcription was corrected from £28.9bn to £29.8bn using the original Treasury spreadsheet. All 506 series values (22 series × 23 years) were checked against that workbook, and the original discrepancy is retained in the correction archive. The November 2026 release is linked separately; no revisions are mixed into the July series.
+- **Evidence and news:** independently labelled original statements, official findings, responses, linked participants and current external news searches for each confirmed member. No automated allegation generation or unreviewed article republication. The editorial registry is a starter collection, not exhaustive. More cases require source review under the [editorial policy](docs/editorial-policy.md).
+- The redesigned centred logo, full dark mode, mobile layouts and separate About page retain the existing PoundLens name until a new brand is approved.
+- All content is free to access. The voluntary support button opens a secure Buy Me a Coffee checkout for the poundlens profile. No payment information is collected by PoundLens.
+- No server or log-in is required. Content security policy, exact output/file-size checks and optional Cloudflare Pages response headers reduce attack surface. They cannot guarantee availability.
+
+The v1.1 update does not replace or download the existing IPSA snapshots; a separate small government-data file is added.
 
 ### v1.0.1 — profile usability and council tax
 
@@ -32,7 +73,7 @@ From the repository root:
 bash scripts/serve.sh 8010
 ```
 
-Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.0.1**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.0.0 and schema 2.
+Open [http://127.0.0.1:8010](http://127.0.0.1:8010) in your browser. Stop old servers with Ctrl-C. Use the new port to avoid accidentally viewing an older checkout. The header should show **v1.2.1**; [release.json](http://127.0.0.1:8010/release.json) should report version 1.2.1 and report schema 2.
 
 The website reads the versioned JSON files under `apps/web/data/`, `apps/web/archive/`, and `apps/web/reports/`. They are included in the repository, so no live source download or enrichment is needed before opening the site. Opening index.html directly via file:// is unsupported because browsers restrict local fetches.
 
@@ -140,7 +181,7 @@ This repository is public and uses `main` as its default branch. Commit code, do
 
 ### Merge the working version
 
-If you are on `feature/historical-data-and-usability`, commit and push the v1.0.1 changes there. Open a pull request with base `main` and compare `feature/historical-data-and-usability`. Wait for CI and review the changes, then merge. If you use a different feature branch, substitute its name.
+Create a new feature branch from an up-to-date `main`, commit and push the v1.2.1 changes, and open a pull request with base `main`. Wait for CI, review the changes, and merge. Do not stage raw files or local credentials. If the exact static output check flags old Astro files or `node_modules`, move them outside `apps/web/` (keep any tracked legacy code in `apps/legacy-astro/`); never loosen the allowlist to publish development dependencies.
 
 ### Publish using GitHub Pages (free for a public project)
 
@@ -151,6 +192,27 @@ If you are on `feature/historical-data-and-usability`, commit and push the v1.0.
 
 See [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). The included static site is under the 1 GB published-site limit. Standard hosted Actions for public repos and Pages are free within their terms and quotas; high bandwidth may require a different hosting arrangement. No paid server, database, or domain is required. The project is currently a non-commercial public information site; review host terms before adding commercial services.
 
+### Free alternative address and hosting
+
+The current GitHub Pages URL can remain available. For a new public address, Cloudflare Pages provides a free project subdomain (`<project>.pages.dev`) if the project name is available. This is not an owned domain, and neither subdomain nor trade mark availability is guaranteed. Wait until the brand has been approved.
+
+1. Create a free Cloudflare account, protect it with two-factor authentication, and connect the GitHub repository via the Pages Git integration. Limit access to this repository.
+2. Create a Pages project (not a Worker), select the approved name, production branch `main`, framework preset **None**, root directory repository root, build output directory `apps/web`, and build command `python3 scripts/check-public.py`. Use Python 3 if prompted.
+3. Set main-branch CI as a required review/check before merging; verify the local site and the new deployment. The static `_headers` file is applied on Cloudflare Pages, not GitHub Pages.
+4. Keep the GitHub Pages address as a fallback or link to the new address. Verify HTTPS, headers, redirects, data, and mobile layout after deployment. No domain purchase is necessary.
+
+See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [custom headers](https://developers.cloudflare.com/pages/configuration/headers/).
+
+### Configure corrections and voluntary donations
+
+The donation destination in `apps/web/site-config.mjs` is already set to [buymeacoffee.com/poundlens](https://buymeacoffee.com/poundlens). The popup loads the official provider widget only when the visitor clicks Donate; a prominent direct checkout link is available above the embedded form. In Buy Me a Coffee's dashboard, select the **Supporters** settings, set your currency to GBP (where available), configure **Suggested Amounts** to 3, 5 and 10, and customise the post-payment thank-you message. Check the public checkout for a custom amount option. These are provider-side settings; the site cannot set or confirm them for you. The provider, not PoundLens, handles the confirmation and sends the configured thank-you. A click, iframe load or close is never treated as a payment. The payment flow requires an end-to-end test after configuring your account.
+
+Suggested thank-you: “Thank you for supporting PoundLens. Your contribution helps keep independently maintained, factual public spending information free and accessible to everyone. Every contribution is voluntary and never influences our reporting.”
+
+Use a dedicated project email address for `correctionsEmail`, never your personal address. Both configuration values are public; never commit API keys or other secrets. A private corrections contact remains unconfigured until you provide one. Do not invite sensitive reports through public issues.
+
+Before expanding the evidence section, enable private vulnerability reporting in GitHub, provide a working private corrections/privacy contact, and request UK media/data-protection legal advice on the About page and publication policy. The policy is not legal immunity. Review host and source terms before accepting donations or commercialising. See [security guidance](SECURITY.md) and the [editorial policy](docs/editorial-policy.md).
+
 ### Automated updates
 
 - **CI:** executes Python and JavaScript tests and both snapshot and report verifications on pushes/PRs. A manually triggered CI run also produces a downloadable preview artifact.
@@ -160,6 +222,8 @@ See [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-g
 - **Publish PoundLens:** verifies everything and deploys only reviewed `main` when `POUNDLENS_PUBLISH=true`.
 
 If the weekly workflow fails on a changed source schema, checksum, ID match, missing total or reconciliation, the published site remains unchanged. Review logs before changing the pipeline. GitHub may disable scheduled workflows after 60 days of inactivity in public repositories; re-enable them from Actions. The configured four recent-year source files must be extended at financial-year rollover (2027–28 in the current setup). No unreviewed data is silently published.
+
+Government-spending releases and reviewed evidence are currently maintained separately: replace the versioned PESA transcription only after verifying the official table, date, definitions and reconciliation. Do not automatically publish scraped headlines, statements, or allegations. The current news links run a fresh external search when clicked; they are not an embedded feed. See the [editorial policy](docs/editorial-policy.md).
 
 #### Manual promotion from an Actions artifact
 

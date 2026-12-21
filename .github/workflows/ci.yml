@@ -30,6 +30,13 @@ jobs:
       - name: Frontend checks
         run: |
           node --check apps/web/app.mjs
+          node --check apps/web/home.mjs
+          node --check apps/web/government.mjs
+          node --check apps/web/editorial.mjs
+          node --check apps/web/support.mjs
+          node --check apps/web/records.mjs
+          node --check apps/web/member-records.mjs
+          node --check apps/web/inflation.mjs
           node --check apps/web/model.mjs
           node --check apps/web/report-model.mjs
           node --check apps/web/expense-overview.mjs

@@ -1,0 +1,23 @@
+name: Refresh public records candidate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "43 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Capture procurement awards and current MPs' interests
+        run: python scripts/refresh-transparency.py --output data/processed/transparency-candidate --days 7
+      - uses: actions/upload-artifact@v7
+        with:
+          name: transparency-review-candidate
+          path: data/processed/transparency-candidate/
+          retention-days: 14

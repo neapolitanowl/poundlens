@@ -1,1 +1,8 @@
-{"version":"1.0.1","reportSchema":2,"snapshot":"2026-12-20","website":"PoundLens"}
+{
+  "version": "1.2.1",
+  "reportSchema": 2,
+  "snapshot": "2026-12-20",
+  "website": "PoundLens",
+  "governmentSnapshot": "2026-07",
+  "transparencySnapshot": "2026-12-21"
+}

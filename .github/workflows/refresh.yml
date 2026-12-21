@@ -65,6 +65,8 @@ jobs:
           cp -R data/processed/review-candidate/data/. apps/web/data/
           cp -R data/processed/review-candidate/reports/. apps/web/reports/
           PYTHONPATH=backend/src python -m poundlens.reports.build verify
+          python scripts/check-public.py
+          node --test tests/web/*.test.mjs
       - name: Open a review pull request (never merge automatically)
         env:
           GH_TOKEN: ${{ github.token }}
