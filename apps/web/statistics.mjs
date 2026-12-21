@@ -1,6 +1,6 @@
 import './site-stats.mjs?v=2.1.1';
 import {types,donorTotals} from './donor-model.mjs?v=2.1.1';
-import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.1.1';
+import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.1.1&ui=5';
 import {byParty} from './public-spending.mjs?v=2.1.1';
 import {money,number} from './model.mjs?v=2.1.1';
 const $=id=>document.getElementById(id);
@@ -12,9 +12,9 @@ const sum=(xs,k)=>xs.reduce((n,x)=>n+(Number.isSafeInteger(x[k])?x[k]:0),0);
 const get=async path=>{const r=await fetch(path+'?release=2.1.1',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
 function ministerStats(){
  const t=totals(records);
- $('minister-stats-coverage').innerHTML=stat('Source tables',number(Object.keys(sources).length),'April–September 2026')+stat('Source rows',number(records.length),'Includes nil and N/A')+stat('Reported travel entry sum',money(t.travel),t.travelCount+' reported trip totals')+stat('Hospitality value',money(t.hospitality),t.hospitalityCount+' valued declarations, not cash paid');
+ $('minister-stats-coverage').innerHTML=stat('Source tables',number(Object.keys(sources).length),'April–September 2026')+stat('Source rows',number(records.length),'Includes nil and N/A')+stat('Reported travel entry sum',money(t.travel),t.travelCount+' reported trip totals')+stat('Benefits received · declared value',money(t.hospitality),t.hospitalityCount+' benefits received · separate from public travel');
  const groups=breakdown(records,r=>sources[r.sourceId].department);
- $('minister-stats-table').innerHTML='<div class="table-scroll"><table><thead><tr><th>Department</th><th>Rows</th><th>Public travel</th><th>Hospitality value</th><th>Review / pending</th></tr></thead><tbody>'+groups.map(g=>'<tr><th scope="row">'+a(href('ministerial',{department:g.label}),g.label)+'</th><td>'+g.rows+'</td><td class="numeric">'+(g.travelCount?money(g.travel):'—')+'</td><td class="numeric">'+(g.hospitalityCount?money(g.hospitality):'—')+'</td><td>'+(g.pending+g.formatReview+g.arithmeticReview)+'</td></tr>').join('')+'</tbody></table></div>';
+ $('minister-stats-table').innerHTML='<div class="table-scroll"><table><thead><tr><th>Department</th><th>Rows</th><th>Public travel</th><th>Benefits received · declared value</th><th>Review / pending</th></tr></thead><tbody>'+groups.map(g=>'<tr><th scope="row">'+a(href('ministerial',{department:g.label}),g.label)+'</th><td>'+g.rows+'</td><td class="numeric">'+(g.travelCount?money(g.travel):'—')+'</td><td class="numeric">'+(g.hospitalityCount?money(g.hospitality):'—')+'</td><td>'+(g.pending+g.formatReview+g.arithmeticReview)+'</td></tr>').join('')+'</tbody></table></div>';
 }
 async function init(){
  ministerStats();

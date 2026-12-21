@@ -3,6 +3,7 @@
 import json,re
 from pathlib import Path
 from urllib.parse import urlsplit
+from interest_details import validate_snapshot
 root=Path(__file__).resolve().parents[1]/'apps/web/transparency'
 def load(n):
     d=json.loads((root/(n+'.json')).read_text(encoding='utf-8'));assert d['schema']==1;return d
@@ -33,13 +34,8 @@ for r in a['rows']:
     url(r['url'],{'www.find-tender.service.gov.uk','www.contractsfinder.service.gov.uk'})
     assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',r['noticeDate'])
 for p in a['periods'].values():url(p['query'],{'www.find-tender.service.gov.uk','www.contractsfinder.service.gov.uk'});assert p['pages']>0 and p['from']<p['to']
-i=load('interests');ids=set();n=0
-for m,rs in i['members'].items():
-    assert m.isdigit()
-    for r in rs:
-        keys(r,'id category published registered rectified money');assert type(r['id']) is int and r['id'] not in ids;ids.add(r['id']);n+=1
-        for v in r['money']:keys(v,'label pence');assert integer(v['pence'])
-assert n<=i['count'] and n>0
+i=json.loads((root/'interests.json').read_text(encoding='utf-8'))
+n=validate_snapshot(i)
 p=load('donations');url(p['source'],{'www.electoralcommission.org.uk'})
 for r in p['rows']:
     keys(r,'name reported donations publicFunds accepted');assert all(integer(r[k]) and r[k]>=0 for k in p['total'])

@@ -1,4 +1,4 @@
-import {shareMarkup} from './share.mjs?v=2.1.1';
+import {shareMarkup} from './share.mjs?v=2.1.1&ui=4';
 import {spendingUnit} from './reader-model.mjs?v=2.1.1';
 import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.1.1';
 import './support.mjs?v=2.1.1';
