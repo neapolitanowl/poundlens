@@ -395,3 +395,5 @@ html.profile-open body{position:fixed;top:var(--profile-offset,0px);left:0;right
 .trail-steps strong{display:block;font-size:clamp(20px,3vw,32px);line-height:1.15;margin:8px 0}
 .trail-steps small{display:block}
 @media(max-width:600px){.trail-steps{grid-template-columns:1fr}}
+.journey-route{padding:12px 0;border-top:1px solid var(--line)}
+.journey-route strong{display:block;font-size:1.1rem}
