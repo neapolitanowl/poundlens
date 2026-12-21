@@ -12,7 +12,7 @@ for folder in ['data','archive']:
     allowed.update(folder+'/'+f for f in read(folder+'/manifest.json')['files'])
 sources=read('data/index.json')['years']+read('archive/catalog.json')['years']
 allowed.update('reports/'+y+'.json' for y in sources)
-assert read('release.json')['version']=='1.2.1'
+assert read('release.json')['version']=='1.2.2'
 actual=set()
 size=0
 for p in root.rglob('*'):

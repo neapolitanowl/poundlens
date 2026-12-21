@@ -1,4 +1,4 @@
-# Public release checklist (v1.2.1)
+# Public release checklist (v1.2.2)
 
 ## Source and scope
 - The exact IPSA files used by the site are identified by year, URL, capture date, row count and SHA-256. The 2010–11 to 2026–27 archive includes current-year partial data.
@@ -9,7 +9,7 @@
 - Report corrections via GitHub Issues. For privacy or security reports, use GitHub private vulnerability reporting if enabled; do not post a person's private information publicly.
 
 ## Acceptance checks
-1. Stop the old Python server, run the complete release from port 8010 and check the v1.2.1 header and /release.json.
+1. Stop the old Python server, run the complete release from port 8010 and check the v1.2.2 header and /release.json.
 2. Open Graeme Downie in 2025–26: verify rent, accommodation council tax, TV-licence rows, scope filters and amount drill-down.
 3. Open 2014–15, select accommodation TV licence as spending measure, open a member and confirm the historical rule link.
 4. Compare two MPs. Switch light/dark and reload; confirm the theme persists. Check mobile.
@@ -26,3 +26,7 @@ No claim that a named individual acted illegally is generated from a spending va
 - Confirm CPI mode changes historical amounts only; incomplete years remain unavailable.
 - Confirm the donation popup is only opened by an explicit click and the direct external fallback works. Configure the provider's suggested amounts and thank-you before publication. Don't present a payment as successful without the provider's confirmation.
 - Review new snapshot dates and scope, including the Electoral Commission source discrepancy. On every update, keep curated evidence separate from live searches.
+
+## Navigation cache check (v1.2.2)
+
+- Open every page, use the brand or Home link, and verify that it targets `index.html?v=1.2.2`. Test both forms and legacy MP bookmarks. The unversioned public URL remains valid; it may retain older cached content temporarily.
