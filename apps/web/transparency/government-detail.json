@@ -1,0 +1,964 @@
+{
+  "schema": 1,
+  "source": "https://assets.publishing.service.gov.uk/media/6a608addf869f6a53d0c89ef/PESA_2026_Accessible.pdf#page=71",
+  "table": "PESA 2026 Table 5.2",
+  "years": [
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+  ],
+  "unit": "GBP million",
+  "rows": [
+    {
+      "parent": "general",
+      "code": "1.1",
+      "label": "Executive and legislative organs, financial and fiscal affairs, external affairs",
+      "values": [
+        22838,
+        24649,
+        21910,
+        18061,
+        19872
+      ]
+    },
+    {
+      "parent": "general",
+      "code": "1.2",
+      "label": "Foreign economic aid",
+      "values": [
+        5797,
+        5182,
+        7294,
+        7669,
+        7189
+      ]
+    },
+    {
+      "parent": "general",
+      "code": "1.3",
+      "label": "General services",
+      "values": [
+        3444,
+        2629,
+        3078,
+        2866,
+        2350
+      ]
+    },
+    {
+      "parent": "general",
+      "code": "1.4",
+      "label": "Basic research",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent": "general",
+      "code": "1.5",
+      "label": "R&D general public services",
+      "values": [
+        43,
+        344,
+        356,
+        558,
+        510
+      ]
+    },
+    {
+      "parent": "general",
+      "code": "1.6",
+      "label": "General public services not elsewhere classified",
+      "values": [
+        4397,
+        3026,
+        3926,
+        4583,
+        5279
+      ]
+    },
+    {
+      "parent": "general",
+      "code": "1.7",
+      "label": "Public debt transactions",
+      "values": [
+        72703,
+        130374,
+        127255,
+        126492,
+        130305
+      ]
+    },
+    {
+      "parent": "defence",
+      "code": "2.1",
+      "label": "Military defence",
+      "values": [
+        45766,
+        50375,
+        51524,
+        57073,
+        58171
+      ]
+    },
+    {
+      "parent": "defence",
+      "code": "2.2",
+      "label": "Civil defence",
+      "values": [
+        125,
+        90,
+        69,
+        72,
+        64
+      ]
+    },
+    {
+      "parent": "defence",
+      "code": "2.3",
+      "label": "Foreign military aid",
+      "values": [
+        509,
+        2618,
+        2522,
+        3485,
+        3999
+      ]
+    },
+    {
+      "parent": "defence",
+      "code": "2.4",
+      "label": "R&D defence",
+      "values": [
+        2061,
+        2253,
+        2439,
+        2809,
+        2939
+      ]
+    },
+    {
+      "parent": "defence",
+      "code": "2.5",
+      "label": "Defence not elsewhere classified",
+      "values": [
+        221,
+        215,
+        227,
+        262,
+        245
+      ]
+    },
+    {
+      "parent": "order",
+      "code": "3.1",
+      "label": "Police services",
+      "values": [
+        22507,
+        25508,
+        28146,
+        29121,
+        31557
+      ]
+    },
+    {
+      "parent": "order",
+      "code": "3.1.13",
+      "label": "immigration and citizenship",
+      "values": [
+        1845,
+        3550,
+        4758,
+        3692,
+        4781
+      ],
+      "includedIn": "3.1"
+    },
+    {
+      "parent": "order",
+      "code": "3.1.14",
+      "label": "other police services",
+      "values": [
+        20662,
+        21957,
+        23388,
+        25428,
+        26776
+      ],
+      "includedIn": "3.1"
+    },
+    {
+      "parent": "order",
+      "code": "3.2",
+      "label": "Fire-protection services",
+      "values": [
+        3110,
+        3418,
+        3681,
+        3956,
+        4166
+      ]
+    },
+    {
+      "parent": "order",
+      "code": "3.3",
+      "label": "Law courts",
+      "values": [
+        7838,
+        8053,
+        8949,
+        9252,
+        10029
+      ]
+    },
+    {
+      "parent": "order",
+      "code": "3.4",
+      "label": "Prisons",
+      "values": [
+        5388,
+        6115,
+        6614,
+        7405,
+        8411
+      ]
+    },
+    {
+      "parent": "order",
+      "code": "3.5",
+      "label": "R&D public order and safety",
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "parent": "order",
+      "code": "3.6",
+      "label": "Public order and safety not elsewhere classified",
+      "values": [
+        912,
+        1119,
+        1326,
+        2016,
+        1556
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.1",
+      "label": "General economic, commercial and labour affairs",
+      "values": [
+        35038,
+        22035,
+        20214,
+        18498,
+        17878
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.2",
+      "label": "Agriculture, forestry, fishing and hunting",
+      "values": [
+        5902,
+        6038,
+        6907,
+        6012,
+        6598
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.3",
+      "label": "Fuel and energy",
+      "values": [
+        2697,
+        41715,
+        6987,
+        3821,
+        6564
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.4",
+      "label": "Mining, manufacturing and construction",
+      "values": [
+        965,
+        651,
+        423,
+        428,
+        312
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.5",
+      "label": "Transport",
+      "values": [
+        44628,
+        45185,
+        48277,
+        47373,
+        48923
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.5.25",
+      "label": "national roads",
+      "values": [
+        5438,
+        5667,
+        6119,
+        6475,
+        6128
+      ],
+      "includedIn": "4.5"
+    },
+    {
+      "parent": "economic",
+      "code": "4.5.26",
+      "label": "local roads",
+      "values": [
+        5811,
+        6103,
+        6982,
+        7139,
+        8111
+      ],
+      "includedIn": "4.5"
+    },
+    {
+      "parent": "economic",
+      "code": "4.5.27",
+      "label": "local public transport",
+      "values": [
+        4983,
+        4161,
+        4463,
+        5078,
+        5552
+      ],
+      "includedIn": "4.5"
+    },
+    {
+      "parent": "economic",
+      "code": "4.5.28",
+      "label": "railway",
+      "values": [
+        25862,
+        27101,
+        28663,
+        26251,
+        26479
+      ],
+      "includedIn": "4.5"
+    },
+    {
+      "parent": "economic",
+      "code": "4.5.29",
+      "label": "other transport",
+      "values": [
+        2535,
+        2153,
+        2050,
+        2430,
+        2653
+      ],
+      "includedIn": "4.5"
+    },
+    {
+      "parent": "economic",
+      "code": "4.6",
+      "label": "Communication",
+      "values": [
+        412,
+        482,
+        744,
+        978,
+        1195
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.7",
+      "label": "Other industries",
+      "values": [
+        351,
+        318,
+        290,
+        277,
+        302
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.8",
+      "label": "R&D economic affairs",
+      "values": [
+        6638,
+        7365,
+        9727,
+        9682,
+        11268
+      ]
+    },
+    {
+      "parent": "economic",
+      "code": "4.9",
+      "label": "Economic affairs not elsewhere classified",
+      "values": [
+        1102,
+        759,
+        838,
+        886,
+        918
+      ]
+    },
+    {
+      "parent": "environment",
+      "code": "5.1",
+      "label": "Waste management",
+      "values": [
+        9532,
+        10117,
+        10939,
+        11146,
+        11869
+      ]
+    },
+    {
+      "parent": "environment",
+      "code": "5.2",
+      "label": "Waste water management",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent": "environment",
+      "code": "5.3",
+      "label": "Pollution abatement",
+      "values": [
+        838,
+        452,
+        761,
+        1358,
+        2196
+      ]
+    },
+    {
+      "parent": "environment",
+      "code": "5.4",
+      "label": "Protection of biodiversity and landscape",
+      "values": [
+        433,
+        495,
+        583,
+        616,
+        606
+      ]
+    },
+    {
+      "parent": "environment",
+      "code": "5.5",
+      "label": "R&D environment protection",
+      "values": [
+        103,
+        199,
+        266,
+        314,
+        484
+      ]
+    },
+    {
+      "parent": "environment",
+      "code": "5.6",
+      "label": "Environment protection not elsewhere classified",
+      "values": [
+        2879,
+        3092,
+        3403,
+        3819,
+        4002
+      ]
+    },
+    {
+      "parent": "housing",
+      "code": "6.1",
+      "label": "Housing development",
+      "values": [
+        9412,
+        11301,
+        13933,
+        14624,
+        14866
+      ]
+    },
+    {
+      "parent": "housing",
+      "code": "6.2",
+      "label": "Community development",
+      "values": [
+        3473,
+        3516,
+        4231,
+        4164,
+        4655
+      ]
+    },
+    {
+      "parent": "housing",
+      "code": "6.3",
+      "label": "Water supply",
+      "values": [
+        968,
+        1126,
+        1042,
+        1105,
+        534
+      ]
+    },
+    {
+      "parent": "housing",
+      "code": "6.4",
+      "label": "Street lighting",
+      "values": [
+        877,
+        988,
+        1078,
+        978,
+        1075
+      ]
+    },
+    {
+      "parent": "housing",
+      "code": "6.5",
+      "label": "R&D housing and community amenities",
+      "values": [
+        2,
+        3,
+        8,
+        6,
+        9
+      ]
+    },
+    {
+      "parent": "housing",
+      "code": "6.6",
+      "label": "Housing and community amenities not elsewhere classified",
+      "values": [
+        541,
+        469,
+        616,
+        825,
+        1331
+      ]
+    },
+    {
+      "parent": "health",
+      "code": "Medical services",
+      "label": "Medical services",
+      "values": [
+        193314,
+        199101,
+        213052,
+        232098,
+        247359
+      ]
+    },
+    {
+      "parent": "health",
+      "code": "Medical research",
+      "label": "Medical research",
+      "values": [
+        1829,
+        1918,
+        2088,
+        2490,
+        2871
+      ]
+    },
+    {
+      "parent": "health",
+      "code": "Central and other health services",
+      "label": "Central and other health services",
+      "values": [
+        21093,
+        11656,
+        6834,
+        7841,
+        7311
+      ]
+    },
+    {
+      "parent": "culture",
+      "code": "8.1",
+      "label": "Recreational and sporting services",
+      "values": [
+        3987,
+        4110,
+        3884,
+        4000,
+        3869
+      ]
+    },
+    {
+      "parent": "culture",
+      "code": "8.2",
+      "label": "Cultural services",
+      "values": [
+        4533,
+        4519,
+        4585,
+        4710,
+        5364
+      ]
+    },
+    {
+      "parent": "culture",
+      "code": "8.3",
+      "label": "Broadcasting and publishing services",
+      "values": [
+        4008,
+        5444,
+        4066,
+        4441,
+        5312
+      ]
+    },
+    {
+      "parent": "culture",
+      "code": "8.4",
+      "label": "Religious and other community services",
+      "values": [
+        73,
+        191,
+        205,
+        191,
+        144
+      ]
+    },
+    {
+      "parent": "culture",
+      "code": "8.5",
+      "label": "R&D recreation, culture and religion",
+      "values": [
+        74,
+        97,
+        70,
+        108,
+        107
+      ]
+    },
+    {
+      "parent": "culture",
+      "code": "8.6",
+      "label": "Recreation, culture and religion not elsewhere classified",
+      "values": [
+        88,
+        169,
+        150,
+        159,
+        257
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.1",
+      "label": "Pre-primary and primary education",
+      "values": [
+        33327,
+        35212,
+        38029,
+        42107,
+        43429
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.2",
+      "label": "Secondary education",
+      "values": [
+        47756,
+        50941,
+        53386,
+        58949,
+        60842
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.3",
+      "label": "Post-secondary non-tertiary education",
+      "values": [
+        634,
+        730,
+        873,
+        1045,
+        1078
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.4",
+      "label": "Tertiary education",
+      "values": [
+        4720,
+        4558,
+        7157,
+        4790,
+        4641
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.5",
+      "label": "Education not definable by level",
+      "values": [
+        1532,
+        1822,
+        1188,
+        1421,
+        1275
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.6",
+      "label": "Subsidiary services to education",
+      "values": [
+        5017,
+        5628,
+        5983,
+        6708,
+        6960
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.7",
+      "label": "R&D education",
+      "values": [
+        2608,
+        2972,
+        2754,
+        2824,
+        2626
+      ]
+    },
+    {
+      "parent": "education",
+      "code": "9.8",
+      "label": "Education not elsewhere classified",
+      "values": [
+        4553,
+        5483,
+        4839,
+        5123,
+        4870
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.1",
+      "label": "Sickness and disability",
+      "values": [
+        61589,
+        65832,
+        75862,
+        83997,
+        84330
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.1.64",
+      "label": "personal social services",
+      "values": [
+        12705,
+        13767,
+        15497,
+        16785,
+        18059
+      ],
+      "includedIn": "10.1"
+    },
+    {
+      "parent": "social",
+      "code": "10.1.65",
+      "label": "incapacity, disability and injury benefits",
+      "values": [
+        48884,
+        52065,
+        60365,
+        67213,
+        66272
+      ],
+      "includedIn": "10.1"
+    },
+    {
+      "parent": "social",
+      "code": "10.2",
+      "label": "Old age",
+      "values": [
+        128578,
+        137493,
+        155941,
+        162908,
+        172180
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.2.67",
+      "label": "personal social services",
+      "values": [
+        12749,
+        13677,
+        15402,
+        16464,
+        17322
+      ],
+      "includedIn": "10.2"
+    },
+    {
+      "parent": "social",
+      "code": "10.2.68",
+      "label": "pensions",
+      "values": [
+        115829,
+        123816,
+        140539,
+        146444,
+        154858
+      ],
+      "includedIn": "10.2"
+    },
+    {
+      "parent": "social",
+      "code": "10.3",
+      "label": "Survivors",
+      "values": [
+        1213,
+        1343,
+        1364,
+        1348,
+        1383
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.4",
+      "label": "Family and children",
+      "values": [
+        27606,
+        29644,
+        32922,
+        34792,
+        35543
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.5",
+      "label": "Unemployment",
+      "values": [
+        1219,
+        1054,
+        1255,
+        1303,
+        1396
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.6",
+      "label": "Housing",
+      "values": [
+        17649,
+        17149,
+        17390,
+        17039,
+        14462
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.7",
+      "label": "Social exclusion not elsewhere classified",
+      "values": [
+        56137,
+        57754,
+        66397,
+        76556,
+        86773
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.7.74",
+      "label": "personal social services",
+      "values": [
+        1397,
+        1748,
+        2228,
+        2932,
+        2501
+      ],
+      "includedIn": "10.7"
+    },
+    {
+      "parent": "social",
+      "code": "10.7.75",
+      "label": "family benefits, income support, Universal Credit and tax credits",
+      "values": [
+        54740,
+        56007,
+        64169,
+        73624,
+        84272
+      ],
+      "includedIn": "10.7"
+    },
+    {
+      "parent": "social",
+      "code": "10.8",
+      "label": "R&D social protection",
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "parent": "social",
+      "code": "10.9",
+      "label": "Social protection not elsewhere classified",
+      "values": [
+        6302,
+        11966,
+        14079,
+        8323,
+        11201
+      ]
+    }
+  ]
+}
