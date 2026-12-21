@@ -6,6 +6,15 @@ Independent UK parliamentary spending explorer. This independent public informat
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
 
+### v1.4.0 — linked ministerial disclosures and mobile MP profiles
+
+- New `ministerial.html` explorer, linked from every verified MP profile and the all-year directory. Search by minister, destination, event, organisation, department or record type. Filtered person links use independently confirmed Parliament member IDs; source-only names remain unlinked.
+- Four complete reviewed tables (40 rows): No. 10 overseas travel July–September 2026; DCMS overseas travel April–June and July–September 2026; DCMS hospitality July 2026. Each row links to its government source and publication date. This is a curated starter dataset, not a full register or automated scrape.
+- Government travel costs and third-party hospitality estimates are displayed separately. The original DCMS World Cup amount `£9,919,24` has malformed punctuation: display approximately £9,919, retain the literal source string and exclude it from exact totals. Pending and nil returns are not zero. No changes to IPSA or national expenditure data.
+- Policy announcements and media reporting are separate contextual cards, with the original links, response where reported, and limitations. Show same-event relationships only when verified by the source date/event; no inferred misconduct, financial causation or aggregate double-counting.
+- MP dialog uses a single scrolling content panel, fixed header, background page lock and explicit internal section scrolling. Mobile profiles are full-viewport; closing restores the previous page position.
+- Source data and review logic are in `apps/web/ministerial-records.mjs`; extend by reviewing the complete official tables, verifying IDs and row counts, recording source provenance, keeping uncertain values null, and adding tests. No automated unreviewed media claims or disclosure rows are published.
+
 ### v1.3.0 — all-year people directory, ministerial travel and automation repair
 
 - Directory searches the historical trend index and modern member rows across financial years. It uses the recorded open constituency terms from both official Parliament history snapshots, independently of expense coverage, and also checks current Commons membership through the Parliament API by name or constituency. A current MP can appear even without a matching expense record. Missing records are unavailable, never £0. Live lookup is optional; historical results remain accessible if Parliament is unavailable. Broad searches may need refining.
