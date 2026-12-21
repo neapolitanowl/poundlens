@@ -97,7 +97,7 @@ for(const [param,id] of Object.entries(filters)){
 $('minister-person').onchange=()=>{member=$('minister-person').value;fallbackName='';page=0;render();if(member)window.trackPoundLensLookup?.('minister',member)};
 $('minister-clear').onclick=()=>{member='';fallbackName='';event='';linked=false;page=0;$('minister-person').value='';for(const k of Object.values(filters))$('minister-'+k).value=k==='sort'?'recent':'';render()};
 $('minister-event-clear').onclick=()=>{event='';page=0;render()};
-$('minister-group').onchange=()=>renderBreakdown(filterRecords({id:member,event,...getFilters()}));
+$('minister-group').onchange=()=>renderBreakdown(filterRecords({id:member,event,...getFilters()}).filter(r=>!linked||relatedRecords(r).length>0));
 for(const [id,step] of [['minister-prev',-1],['minister-next',1]])$(id).onclick=()=>{page+=step;render();$('disclosures').scrollIntoView({block:'start'})};
 $('reviewed-on').textContent=date(reviewedOn);$('minister-coverage').textContent=Object.keys(sources).length+' reviewed tables · '+records.length+' source rows from April–September 2026.';
 document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const k=b.dataset.quick;linked=k==='linked';event='';$('minister-kind').value=['travel','hospitality'].includes(k)?k:'';$('minister-sort').value=k==='travel'?'amount':'recent';page=0;render();window.trackPoundLensLookup?.('topic',k==='linked'?'connected':k==='travel'?'travel':k==='hospitality'?'hospitality':'ministers');});
