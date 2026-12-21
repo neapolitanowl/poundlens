@@ -18,7 +18,7 @@ export const partyAliases=Object.freeze({
 });
 export const officialPartyName=name=>Object.hasOwn(partyAliases,name)?partyAliases[name]:String(name||'');
 export function donorPage({party='',q='',type=''}={}){
- const p=new URLSearchParams({v:'2.1.0',view:'donors'});
+ const p=new URLSearchParams({v:'2.1.1',view:'donors'});
  if(party)p.set('party',officialPartyName(party));
  if(q)p.set('q',q);
  if(type&&(Object.hasOwn(types,type)||type==='same-name'))p.set('type',type);
@@ -46,3 +46,15 @@ export const cryptoContext=Object.freeze({
  minutes:'https://www.bankofengland.co.uk/freedom-of-information/2026/governors-meeting-with-reform-mps',
  reporting:'https://apnews.com/article/b0fc280daea945583a5389b4da75f4e6'
 });
+
+// Aggregate the same named source across the captured register, not just active
+// filters. Cash, value in kind and public funding remain separate measures.
+export function donorBreakdown(rows,name){
+ const key=s=>String(s).trim().toLocaleLowerCase('en-GB');
+ const matched=rows.filter(r=>key(r.donor)===key(name));
+ const totals=donorTotals(matched),groups=new Map();
+ for(const r of matched){if(!groups.has(r.party))groups.set(r.party,[]);groups.get(r.party).push(r)}
+ const summarise=byType=>Object.values(byType).reduce((n,x)=>n+x.pence,0);
+ const parties=[...groups].map(([party,lines])=>{const byType=donorTotals(lines);return {party,count:lines.length,byType,total:summarise(byType)}}).sort((a,b)=>b.total-a.total||a.party.localeCompare(b.party));
+ return {count:matched.length,totals,total:summarise(totals),parties};
+}
