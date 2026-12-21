@@ -6,15 +6,15 @@ export function directoryMatches(query,...values){
 }
 export function historicalDirectory(trends,modern,query,includeIds=[]){
  const grouped=new Map();
- const add=(id,year,name,seat)=>{
+ const add=(id,year,name,seat,party)=>{
   id=String(id);
   if(!grouped.has(id))grouped.set(id,[]);
-  grouped.get(id).push({year,name,seat});
+  grouped.get(id).push({year,name,seat,party});
  };
  for(const [id,rows] of Object.entries(trends??{}))for(const row of rows)add(id,row[0],row[4],row[5]);
- for(const row of modern??[])add(row.id,row.year,row.name,row.seat);
+ for(const row of modern??[])add(row.id,row.year,row.name,row.seat,row.party);
  const also=new Set(includeIds); const numeric=/^\d+$/.test(String(query).trim());
- return [...grouped].filter(([id,rows])=>also.has(id)||(numeric?id===String(query).trim():rows.some(r=>directoryMatches(query,id,r.name,r.seat))))
+ return [...grouped].filter(([id,rows])=>also.has(id)||(numeric?id===String(query).trim():rows.some(r=>directoryMatches(query,id,r.name,r.seat,r.party))))
   .map(([id,rows])=>{rows.sort((a,b)=>b.year.localeCompare(a.year));return {id,name:rows[0].name,seat:rows[0].seat,years:[...new Set(rows.map(r=>r.year))]}})
   .sort((a,b)=>a.name.localeCompare(b.name,'en-GB')||a.id.localeCompare(b.id));
 }
@@ -42,7 +42,7 @@ export function snapshotDirectory(profiles,asOf,query){
   if(!/^\d+$/.test(id))continue;
   const seat=active(p.seats),name=active(p.names),party=active(p.parties);
   if(!seat||!name||typeof name.display_name!=='string')continue;
-  const matching=/^\d+$/.test(String(query).trim())?id===String(query).trim():directoryMatches(query,id,name.display_name,seat.constituency);
+  const matching=/^\d+$/.test(String(query).trim())?id===String(query).trim():directoryMatches(query,id,name.display_name,seat.constituency,party?.party_name);
   if(matching)people.push({id,name:name.display_name,seat:seat.constituency,party:party?.party_name??'Not recorded',start:seat.start_date,source:'snapshot',asOf});
  }
  return people;
@@ -65,11 +65,11 @@ export async function searchCurrentMembers(query,{fetcher=globalThis.fetch,signa
  }));
  if(results.every(r=>r.status==='rejected'))throw Error('Parliament directory unavailable');
  const map=new Map();let incomplete=false;
- for(const r of results){
+ for(const [index,r] of results.entries()){
   if(r.status==='rejected'){incomplete=true;continue}
   if(!Array.isArray(r.value.items)){incomplete=true;continue}
   if(Number(r.value.totalResults)>r.value.items.length)incomplete=true;
-  for(const item of r.value.items){const p=currentMember(item?.value);if(p&&directoryMatches(term,p.name,p.seat,p.id))map.set(p.id,p)}
+  for(const item of r.value.items){const p=currentMember(item?.value);if(p&&(index===1||directoryMatches(term,p.name,p.seat,p.id,p.party)))map.set(p.id,p)}
  }
  return {people:[...map.values()],incomplete};
 }
