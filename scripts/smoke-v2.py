@@ -63,6 +63,7 @@ with sync_playwright() as p:
     assert page.locator('html').evaluate("(e)=>e.classList.contains('profile-open')")
     page.locator('#close-profile').click()
     page.locator('#profile[open]').wait_for(state='hidden')
+    page.wait_for_function("!document.documentElement.classList.contains('profile-open')")
     assert not page.locator('html').evaluate("(e)=>e.classList.contains('profile-open')")
     assert not errors,errors
     print('Browser smoke: consent, theme, Treasury, linked records, donors and MP profile passed.')
