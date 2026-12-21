@@ -1,3 +1,4 @@
+import './site-stats.mjs?v=1.5.0';
 import {types,donorTotals} from './donor-model.mjs?v=1.5.0';
 import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=1.5.0';
 import {byParty} from './public-spending.mjs?v=1.5.0';

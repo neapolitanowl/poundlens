@@ -1,3 +1,4 @@
+import './site-stats.mjs?v=1.5.0';
 import {isPostcode,constituencyForPostcode} from './reader-model.mjs?v=1.5.0';
 import './support.mjs?v=1.5.0';
 // Retain old shared bookmarks and old navigation anchors without external redirects.
