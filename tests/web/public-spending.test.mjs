@@ -43,3 +43,9 @@ test('donation and contact settings accept only intended destinations',()=>{
  for(const url of ['','javascript:alert(1)','https://buymeacoffee.com.evil.example/dom','https://user@buymeacoffee.com/dom','https://buymeacoffee.com/dom?redirect=evil','http://buymeacoffee.com/dom'])assert.equal(donationLink(url),null);
  assert.equal(donationLink('https://buymeacoffee.com/dom'),'https://buymeacoffee.com/dom');assert.equal(correctionLink('test@example.com'),'mailto:test@example.com');assert.equal(correctionLink('test@example.com?bcc=x'),null);
 });
+
+test('party breakdown accepts claim categories without interpreting missing report as zero',()=>{
+ const rows=[{party:'A',report:{item:{office_tv:[1,15000,15000,0,0]}}},{party:'A',report:{item:{}}},{party:'B',report:null}];
+ const b=byParty(rows,'report:item:office_tv');
+ assert.deepEqual(b,[{party:'A',records:2,available:2,total:15000,average:7500},{party:'B',records:1,available:0,total:null,average:null}]);
+});

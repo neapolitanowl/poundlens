@@ -1,10 +1,21 @@
-# PoundLens v1.4.0
+# PoundLens v1.5.0
 
 **Public money. Public information.**
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
 The included snapshots contain **17 financial years (2010–11 to 2026–27)**, covering all 49 files in IPSA’s annual publication catalogue at the time of collection. The two recent claim files and 2025–26 annual files retain their verified 19 December 2026 snapshot; historical files were captured on 20 December 2026. In total, there are **1,378,858 source records**, including **1,356,104 individual business-cost lines**, 11,384 annual spending records and 11,370 other financial records. Annual spending and financial records are available through 2025–26; the ongoing 2026–27 year contains published claim lines only.
+
+### v1.5.0 — connected public records and statistics
+
+- Topic-first homepage: public travel, sports/cultural events, TV licences, housing, private-use wording/adjustments, and reviewed official findings. Neutral topic labels do not assert personal leisure, illegality or a loophole.
+- 15 reviewed ministerial source tables (138 rows, including 98 additional rows), April–September 2026. Eleven added tables: DfE, Cabinet Office, DESNZ, HM Treasury, MOD, Home Office, MOJ travel; DBT July, Business/Innovation/Science/Trade September, DCMS August/September hospitality. This is not complete or live. Source URLs and row positions are preserved; descriptions are paraphrased. IDs link to the verified member-year data or reviewed Parliament profiles, with source-only names and unconfirmed party labels retained.
+- Filter ministerial records by topic, person, party, organisation, department, and data status. Same-event links and same-provider lookups are separate; contract and donation searches do not assert a financial relationship. The five inconsistent reported totals and malformed DCMS figure are excluded from exact-value sums and remain visible for review. Nil, N/A, pending and unavailable remain distinct.
+- Government travel is a reported trip cost, potentially for multiple people. Hospitality is a declared estimate of the value received (including accompanied guests where applicable), not cash transferred to the minister or evidence of a government purchase; the provider’s funding and related travel may differ. Separate official, press and policy records.
+- Party comparisons support specific claim categories, and direct links from topics, member profiles, party records and statistics use versioned query parameters.
+- Statistics page calculates coverage from existing source metadata, displays historical claim/annual series and year-specific recorded party coverage, and links to published 2024 election demographic estimates. No visitor counts are fabricated and no visitor demographics are collected.
+- **Free analytics option:** [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) can be configured without moving from GitHub Pages. The owner must first create a site in their Cloudflare dashboard for `neapolitanowl.github.io`, then share only its public beacon snippet/token, never an account/API secret. Before enabling any beacon, review path scope (only `/poundlens/`), CSP, privacy notice, and restrict any published metrics to site-specific aggregate data. Do not infer visitor age, ethnicity or political affiliation. The current site does not send analytics events.
+- Existing IPSA, historical, Treasury and other published snapshots are unchanged.
 
 ### v1.4.0 — linked ministerial disclosures and mobile MP profiles
 
