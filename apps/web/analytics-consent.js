@@ -7,7 +7,6 @@
  let enabled=false,choice=null;
  try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&['yes','no'].includes(saved.value)&&Date.now()-saved.at<180*86400000)choice=saved.value}catch{}
  window['ga-disable-'+ID]=true;
- const gtag=(...args)=>{window.dataLayer.push(args)};
  function enable(){
   if(enabled||choice!=='yes')return;
   enabled=true;window['ga-disable-'+ID]=false;window.dataLayer=window.dataLayer||[];
@@ -19,6 +18,14 @@
   window.gtag('config',ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:page,page_referrer:'',page_title:document.title,cookie_expires:15552000,cookie_update:false});
   window.gtag('event','page_view',{page_location:page,page_referrer:'',page_title:document.title});
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;s.referrerPolicy='no-referrer';document.head.append(s);
+  const route=location.pathname.split('/').filter(Boolean).at(-1)||'';
+  const qs=new URLSearchParams(location.search);
+  const view=qs.get('view'),metric=qs.get('metric')||'',type=qs.get('type');
+  let topic=({'government.html':'government','connections.html':'connected','statistics.html':'statistics','mps.html':'mp-expenses','ministerial.html':'ministers'})[route];
+  if(route==='records.html'&&['donors','contracts','councils'].includes(view))topic=view;
+  if(route==='mps.html'){if(metric.includes('_tv'))topic='tv-licences';else if(metric.includes('_rent'))topic='rent';else if(metric.includes('council_tax'))topic='council-tax'}
+  if(route==='ministerial.html'){if(type==='travel')topic='travel';if(type==='hospitality')topic='hospitality';if(qs.has('event')||qs.get('linked')==='1')topic='connected'}
+  if(topic)window.trackPoundLensLookup('topic',topic);
  }
  window.trackPoundLensLookup=(type,key)=>{
   if(!enabled||choice!=='yes'||typeof window.gtag!=='function')return;
@@ -51,7 +58,7 @@
  function init(){
   const button=document.createElement('button');button.type='button';button.className='secondary small';button.textContent='Cookie settings';button.onclick=banner;(document.querySelector('footer .footer-inner')||document.body).append(button);
   if(choice==='yes')enable();else if(choice===null)banner();else withdrawCookies();
-  document.addEventListener('click',e=>{const link=e.target.closest('[data-lookup-topic]');if(link)window.trackPoundLensLookup('topic',link.dataset.lookupTopic)});
+
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
