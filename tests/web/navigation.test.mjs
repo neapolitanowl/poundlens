@@ -5,14 +5,14 @@ import vm from 'node:vm';
 const web=new URL('../../apps/web/',import.meta.url);
 const read=f=>readFileSync(new URL(f,web),'utf8');
 const version=JSON.parse(read('release.json')).version;
-const pages=['index.html','mps.html','government.html','records.html','about.html'];
+const pages=['index.html','mps.html','government.html','records.html','about.html','ministerial.html'];
 
 test('all page links and home/brand navigation target the current version',()=>{
  for (const page of pages) {
   const source=read(page);
   assert.ok(source.includes('v'+version+'</span>'));
   const links=[...source.matchAll(/href="([^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'));
-  assert.equal(links.filter(h=>h==='index.html?v='+version).length,2,page);
+  assert.equal(links.filter(h=>h==='index.html?v='+version).length,page==='ministerial.html'?3:2,page);
   assert.ok(!links.includes('./'),page);
   for(const link of links) {
    if (!pages.some(p=>link===p||link.startsWith(p+'?')||link.startsWith(p+'#'))) continue;

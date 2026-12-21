@@ -32,6 +32,9 @@ jobs:
           node --check apps/web/app.mjs
           node --check apps/web/directory.mjs
           node --check apps/web/ministerial.mjs
+          node --check apps/web/ministerial-records.mjs
+          node --check apps/web/ministerial-page.mjs
+          node --check apps/web/profile-scroll.mjs
           node --check apps/web/home.mjs
           node --check apps/web/government.mjs
           node --check apps/web/editorial.mjs
