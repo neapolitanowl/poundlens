@@ -28,8 +28,7 @@ with sync_playwright() as p:
     page.wait_for_function("()=>document.querySelector('#members .directory-only')?.textContent.includes('Andy Burnham')",timeout=30000)
     assert 'Not published' in page.locator('#members .directory-only').inner_text()
     assert '2017–18' in page.locator('#members .directory-only').inner_text()
-    assert page.locator('#other-roles-1427 summary').is_visible()
-    assert 'Mayor of Greater Manchester' in page.locator('#other-roles-1427 summary').inner_text()
+    assert page.locator('#members .directory-only a[href="role-records.html?role=burnham"]').is_visible()
     assert page.locator('#members .directory-only input[type=checkbox]').count()==0
     page.goto(BASE+'councils.html?council=E09000007&year=2025-26')
     page.locator('#council-finance h2').first.wait_for(timeout=30000)

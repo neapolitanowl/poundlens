@@ -24,7 +24,7 @@ test('home council query resolves to actual reviewed annual data even without st
  const code=(await fs.readFile(new URL('councils.mjs',root),'utf8')).replace(/^import .+;\n/gm,'');
  const ctx={document:{getElementById:get,createElement:t=>new El(t)},fetch,historyEntries,readHistory,financeLines,fundingCards,serviceGroups,serviceLabel,reserveFlows,representativeSeats,location:url,history:{replaceState(){}},URL,URLSearchParams,Option:Opt,Intl,Map,Promise};
  vm.runInNewContext(code,ctx);
- await new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{if(get('council-finance').children.some(x=>x.className==='council-reading-section')){clearInterval(timer);resolve()}else if(++n>100){clearInterval(timer);reject(Error(get('council-status').textContent+' / '+get('council-coverage').textContent))}},20)});
+ await new Promise((resolve,reject)=>{let n=0;const timer=setInterval(()=>{if(get('council-finance').children.some(x=>x.className==='council-reading-section')&&get('council-people').children.some(x=>x.className==='representative-grid')){clearInterval(timer);resolve()}else if(++n>100){clearInterval(timer);reject(Error(get('council-status').textContent+' / '+get('council-coverage').textContent))}},20)});
  assert.match(get('council-name').textContent,/Rochdale/);
  assert.ok(get('council-people').children.some(x=>x.className==='representative-grid'));
  assert.ok(get('council-year').children.length>=7);

@@ -1,5 +1,5 @@
 // Descriptions explain published classifications, not individual eligibility findings.
-import {groups,scopeLabels,groupLabel,contextExplanation,decisionExplanation,links} from './report-model.mjs?v=2.2.4&ui=10';
+import {groups,scopeLabels,groupLabel,contextExplanation,decisionExplanation,links} from './report-model.mjs?v=2.2.5&ui=11';
 
 export const official={
  housing:'https://www.theipsa.org.uk/news/why-do-mps-need-an-accommodation-budget',

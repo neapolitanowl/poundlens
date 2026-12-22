@@ -1,8 +1,8 @@
 import {humanDate,plainField} from './reading-format.mjs';
-import {reviewContext} from './event-context.mjs';
+import {reviewContext,purposeBrief} from './event-context.mjs';
 // Evidence-first display helpers. Pure functions; never adjust original amounts or source rows.
-import {expenseHelp,yearRules} from './expense-help.mjs?v=2.2.4&ui=10';
-import {groups,links,rulesForItem} from './report-model.mjs?v=2.2.4&ui=10';
+import {expenseHelp,yearRules} from './expense-help.mjs?v=2.2.5&ui=11';
+import {groups,links,rulesForItem} from './report-model.mjs?v=2.2.5&ui=11';
 export const expenseDateGuide='https://www.theipsa.org.uk/a-guide-to-mps-business-costs';
 export const aggregateNotice='https://theipsa.org.uk/news/supporting-democracy-understanding-our-2025-26-data';
 export const scheme25='https://assets.ctfassets.net/s90k6prbkeee/41fjIrc58oEjBrSYXPVa6i/3cc70395eb8dd47fe86f05c2232f33f1/IPSA_Scheme_2025-26.pdf';
@@ -99,6 +99,11 @@ export function ministerContextMarkup(x,{guidance=true}={}){
 
 // A separately labelled reported FOI supplement. Never enters official expense totals.
 export function supplementaryReporting(r){
- if(r.event!=='world-cup-atlanta')return '';
- return '<details class="expense-context-details" open><summary>Separate group-cost reporting (not an additional expense)</summary><p>BBC reporting on 19 December 2026, reproduced in secondary coverage, described a departmental FOI response for the full delegation. The underlying FOI document has not been independently obtained by PoundLens.</p><div class="table-scroll"><table><thead><tr><th>Reported cost</th><th>Amount</th></tr></thead><tbody><tr><td>Minister: return business-class flights</td><td>£9,000</td></tr><tr><td>Special adviser: return business-class flights</td><td>£9,600</td></tr><tr><td>Third official: outbound business, return economy</td><td>£4,800</td></tr><tr><td>Flights subtotal</td><td>£23,400</td></tr><tr><td>Difference to reported total (ground transport)</td><td>£2,100</td></tr><tr><th>Reported delegation total</th><th>£25,500</th></tr></tbody></table></div><p>Do not add this figure to the malformed official travel entry or the separate FIFA ticket declaration. They may overlap or describe different kinds of value. The £950 ticket is hospitality supplied by FIFA, not a confirmed government purchase.</p><p><a href="https://www.bbc.co.uk/news/articles/ck9872g0z686o">Original BBC reporting ↗</a> · <a href="https://www.newsfusion.com/news/85896532/nandy-s-business-class-flights-to-world-cup-cost-25-000-bbc-learns">Secondary reproduction of BBC reporting ↗</a></p></details>';
+ if(r.event!=='world-cup-atlanta'||r.kind!=='travel')return '';
+ return '<section class="group-cost-report"><h4>Separate group-cost reporting (not an additional expense)</h4><p>BBC reporting on 19 December 2026, reproduced in secondary coverage, described a departmental FOI response for the full delegation. The underlying FOI document has not been independently obtained by PoundLens.</p><div class="table-scroll"><table><thead><tr><th>Reported cost</th><th>Amount</th></tr></thead><tbody><tr><td>Minister: return business-class flights</td><td>£9,000</td></tr><tr><td>Special adviser: return business-class flights</td><td>£9,600</td></tr><tr><td>Third official: outbound business, return economy</td><td>£4,800</td></tr><tr><td>Flights subtotal</td><td>£23,400</td></tr><tr><td>Difference to reported total (ground transport)</td><td>£2,100</td></tr><tr><th>Reported delegation total</th><th>£25,500</th></tr></tbody></table></div><p>Do not add this figure to the malformed official travel entry or the separate FIFA ticket declaration. They may overlap or describe different kinds of value. The £950 ticket is hospitality supplied by FIFA, not a confirmed government purchase.</p><p><a href="https://www.bbc.co.uk/news/articles/ck9872g0z686o">Original BBC reporting ↗</a> · <a href="https://www.newsfusion.com/news/85896532/nandy-s-business-class-flights-to-world-cup-cost-25-000-bbc-learns">Secondary reproduction of BBC reporting ↗</a></p></section>';
+}
+
+export function purposeBriefMarkup(r){
+ const b=purposeBrief(r);
+ return '<div class="record-why"><strong>'+escapeHTML(b.label)+'</strong><p>'+escapeHTML(b.text)+'</p>'+(b.links.length?'<p class="record-why-sources">'+b.links.map(([label,url])=>anchor(url,label)).join(' · ')+'</p>':'')+'</div>';
 }

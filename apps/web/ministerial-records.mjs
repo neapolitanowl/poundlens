@@ -1,8 +1,8 @@
 // Reviewed public transparency records, captured 2026-12-21 from official previews.
 // Values are integer pence; nil, pending, malformed and missing are distinct.
 // IDs link to independently verified UK Parliament member profiles, not names alone.
-import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.4&ui=10';
-import {ministerialTravel,source} from './ministerial.mjs?v=2.2.4&ui=10';
+import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.5&ui=11';
+import {ministerialTravel,source} from './ministerial.mjs?v=2.2.5&ui=11';
 export const reviewedOn='2026-12-21';
 export const people=expandedPeople;
 const dcms='Department for Culture, Media and Sport (DCMS)';

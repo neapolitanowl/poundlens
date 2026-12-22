@@ -66,7 +66,7 @@ with sync_playwright() as p:
     assert len(analytics_requests())==count_after_withdrawal
     assert page.locator('#mp-search').is_visible()
     assert page.locator('.header-actions .preview').count()==0
-    assert page.locator('footer .footer-version').inner_text()=='v2.2.4'
+    assert page.locator('footer .footer-version').inner_text()=='v2.2.5'
     page.locator('.header-actions .support-trigger').wait_for()
     assert page.evaluate("document.querySelector('.support-trigger').offsetHeight===document.querySelector('#theme-toggle').offsetHeight && document.querySelector('.support-trigger').offsetWidth===document.querySelector('#theme-toggle').offsetWidth")
     for width in [320,390,768,1024,1440]:
@@ -117,7 +117,7 @@ with sync_playwright() as p:
     page.wait_for_function("() => document.querySelector('#members tr td:nth-child(2)')?.textContent.includes('Labour')")
     page.locator('#theme-toggle').click()
     theme=page.locator('html').get_attribute('data-theme')
-    page.goto(BASE+'government.html?v=2.2.4')
+    page.goto(BASE+'government.html?v=2.2.5')
     assert page.locator('html').get_attribute('data-theme')==theme
     page.locator('.gov-drill summary').first.click()
     page.locator('.gov-detail-row').first.wait_for()
@@ -243,18 +243,17 @@ with sync_playwright() as p:
     assert page.locator('.donor-party-grid').get_by_text('Reform UK').count()==1
     page.click('#records-clear')
     assert page.locator('#records-search').input_value()==''
-    page.goto(BASE+'mps.html?v=2.2.4&year=2025-26&mp=4082')
-    page.locator('#profile[open] .reader-summary').wait_for(timeout=30000)
-    assert 'Household bills and public payments' in page.locator('.reader-summary').inner_text()
-    assert 'Staffing and office costs (annual)' not in page.locator('.reader-summary').inner_text()
+    page.goto(BASE+'mps.html?v=2.2.5&year=2025-26&mp=4082')
+    page.locator('#profile[open] #profile-budgets').wait_for(timeout=30000)
+    assert page.locator('#profile-household').count()==0
+    assert page.get_by_text('Household comparison',exact=True).count()==0
     assert page.locator('.profile-minister').count()==1
     assert page.locator('#profile-content').evaluate("""e=>{
       const before=(a,b)=>Boolean(e.querySelector(a).compareDocumentPosition(e.querySelector(b))&Node.DOCUMENT_POSITION_FOLLOWING);
       return before('.profile-year-control','#profile-budgets') &&
         before('.profile-shortcuts','#profile-budgets') &&
         before('#profile-budgets','.profile-minister') &&
-        before('#profile-budgets','#profile-household') &&
-        before('#expense-overview','#profile-household');
+        before('#profile-budgets','#expense-overview');
     }"""), 'Annual totals / salary must precede the detailed sections'
     assert page.locator('#profile-budgets .stat').count()==4
     assert 'Basic MP salary' in page.locator('#profile-budgets').inner_text()

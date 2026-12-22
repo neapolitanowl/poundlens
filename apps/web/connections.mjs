@@ -1,12 +1,12 @@
-import {initReviewLinks} from './review-links.mjs?v=2.2.4&ui=10';
-import {donorSource,donorPage} from './donor-model.mjs?v=2.2.4&ui=10';
-import {records,sources,fundingEvidence,fundingMarkup,trailCaveat} from './ministerial-records.mjs?v=2.2.4&ui=10';
-import {shareMarkup} from './share.mjs?v=2.2.4&ui=10';
+import {initReviewLinks} from './review-links.mjs?v=2.2.5&ui=11';
+import {donorSource,donorPage} from './donor-model.mjs?v=2.2.5&ui=11';
+import {records,sources,fundingEvidence,fundingMarkup,trailCaveat} from './ministerial-records.mjs?v=2.2.5&ui=11';
+import {shareMarkup} from './share.mjs?v=2.2.5&ui=11';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
 const source=(url,label)=>'<a href="'+esc(url)+'" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 async function init(){
- const response=await fetch('transparency/cross_references.json?v=2.2.4');if(!response.ok)throw Error('Connections unavailable');
+ const response=await fetch('transparency/cross_references.json?v=2.2.5');if(!response.ok)throw Error('Connections unavailable');
  const d=await response.json();if(d.schema!==1)throw Error('Unsupported connection schema');
  const byId=new Map(records.map(r=>[r.id,r]));
  const stories=d.trails.map(t=>'<article class="pane trail-card" data-trail="'+(new Set(t.records.map(r=>r.kind)).size>1?'cross':'same')+'" id="'+esc(t.id)+'"><span class="record-type">Documented event · '+esc(t.date)+'</span><h2>'+esc(t.title)+'</h2><div class="trail-steps">'+t.records.map(r=>{
@@ -28,4 +28,7 @@ async function init(){
 }
 init().catch(()=>{document.getElementById('trails').textContent='Connections could not be loaded. Try the official registers on Public records.'});
 
-initReviewLinks().catch(()=>{document.getElementById('name-match-status').textContent='Name-match index unavailable; the original registers remain accessible.'});
+const reviewReady=initReviewLinks().catch(()=>{document.getElementById('name-match-status').textContent='Name-match index unavailable; the original registers remain accessible.'});
+
+import {initSupplierLinks} from './supplier-links.mjs?v=2.2.5';
+reviewReady.then(()=>initSupplierLinks()).catch(()=>{});

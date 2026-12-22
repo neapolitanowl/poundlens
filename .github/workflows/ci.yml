@@ -88,3 +88,4 @@ jobs:
           POUNDLENS_BASE=http://127.0.0.1:8010/ python scripts/smoke-release.py
           POUNDLENS_BASE=http://127.0.0.1:8010/ python scripts/smoke-v223.py
           POUNDLENS_BASE=http://127.0.0.1:8010/ python scripts/smoke-v224.py
+          POUNDLENS_BASE=http://127.0.0.1:8010/ python scripts/smoke-v225.py

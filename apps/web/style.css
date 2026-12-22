@@ -1076,3 +1076,42 @@ main.shell>section[hidden],.postcode-results[hidden]{display:none}
 .profile-minister .minister-profile-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .profile-minister .minister-profile-items a{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;white-space:normal;padding:12px}
 .profile-minister .minister-profile-items strong{font-size:20px;color:var(--ink)}
+
+/* 2.2.5: uniform action tiles and readable itemised money. */
+#profile-content .profile-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow:visible;position:relative;top:auto;margin:0 0 16px;box-shadow:none;padding:10px 0;border-bottom:1px solid var(--line)}
+#profile-content .profile-shortcuts a,#profile-content .profile-record-actions>a,#profile-content .record-tabs>button{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;min-height:46px;padding:9px 10px;font-size:13px;line-height:1.35;font-weight:650;text-align:center;white-space:normal;overflow-wrap:anywhere}
+#profile-content .profile-record-actions,#profile-content .record-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#profile-content .profile-missing{padding:clamp(16px,2vw,22px);margin:16px 0}
+#profile-content .profile-missing h3{margin:0 0 12px}
+.missing-amount{display:grid;gap:6px;padding:14px;border-radius:8px;background:var(--soft)}
+.missing-amount>strong{font-size:1.2rem}
+.missing-amount>span{color:var(--sub);font-size:14px}
+#profile-content .profile-meta-links{display:flex;gap:8px 14px;flex-wrap:wrap}
+.record-why{border-left:3px solid var(--green);padding:10px 12px;background:var(--soft);border-radius:4px;font-size:14px;line-height:1.5}
+.record-why p{margin:3px 0!important;font-size:14px;line-height:1.5}
+.record-why-sources{font-size:12px!important}
+.group-cost-report{padding:16px;border:1px solid var(--line);border-left:4px solid #9b7535;border-radius:9px;background:var(--paper)}
+.group-cost-report h4{margin:0 0 7px}.group-cost-report p{font-size:13px;line-height:1.5;margin:8px 0}
+.council-reader-card.service-reader-card{display:grid;grid-template-rows:3rem auto auto minmax(3.8rem,auto) 1fr auto;gap:8px}
+.service-reader-card h3{align-items:flex-start}
+.council-reader-card.service-reader-card dl>div{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding-block:7px;border-bottom:1px solid var(--line)}
+.council-reader-card.service-reader-card dt{line-height:1.35;color:var(--sub)}
+.council-reader-card.service-reader-card dd{text-align:left;font-variant-numeric:tabular-nums;font-size:.98rem;overflow-wrap:anywhere}
+.council-reader-card.service-reader-card .council-net{min-height:82px;align-self:end}
+.representative-card{display:flex;flex-direction:column;gap:8px}.representative-card .person-actions{margin-top:auto;display:grid;grid-template-columns:1fr;gap:6px}
+.representative-card .person-actions a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:7px 10px;border:1px solid var(--line);border-radius:7px;text-align:center;text-decoration:none}
+@media(max-width:700px){#profile-content .profile-shortcuts,#profile-content .profile-record-actions,#profile-content .record-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#profile-content .profile-shortcuts a,#profile-content .profile-record-actions>a,#profile-content .record-tabs>button{font-size:12px;min-height:44px}}
+/* Cross-office disclosures: a compact screenshot-friendly card, without combining amounts. */
+.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.role-card{display:flex;flex-direction:column;gap:9px;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:18px;overflow-wrap:anywhere}
+.role-card .record-type{align-self:flex-start;font-size:.78rem}.role-card h3,.role-card p,.role-card dl{margin:0}.role-card h3{font-size:1.08rem}.role-value{font-size:1.65rem;line-height:1.15;font-variant-numeric:tabular-nums}.role-card dt{color:var(--sub);font-size:.8rem}.role-card dd{margin:3px 0 0;font-weight:600}.role-card>a{margin-top:auto;padding-top:6px}
+.role-filters{display:grid;grid-template-columns:1fr 1.2fr 1.4fr;gap:12px}.role-filters label{display:grid;gap:6px}.role-filters :is(select,input){width:100%;min-width:0}.role-source-list{padding-left:20px;display:grid;gap:8px}
+.council-card-grid:has(.service-reader-card){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.role-grid,.council-card-grid:has(.service-reader-card){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.role-grid,.role-filters,.council-card-grid:has(.service-reader-card){grid-template-columns:minmax(0,1fr)}}
+.supplier-card{margin:14px 0}.supplier-card h3{font-size:1.3rem}.supplier-controls{display:grid;gap:12px}.supplier-controls details{padding:13px;border:1px solid var(--line);border-radius:9px}.supplier-controls summary{font-weight:700;cursor:pointer}.supplier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.supplier-line{min-width:0;padding:14px;border:1px solid var(--line);border-radius:9px;background:var(--paper);overflow-wrap:anywhere}.supplier-line strong{font-size:1.4rem;line-height:1.25}.supplier-line h4,.supplier-line p{margin:6px 0}.supplier-controls details details{margin-top:10px}
+@media(max-width:620px){.supplier-grid{grid-template-columns:1fr}}
+.service-reader-card>p:nth-child(2){min-height:1.6em}.service-reader-card>p:nth-child(4){min-height:3.6em;margin:0}.service-reader-card dl>div{align-content:start}
+.council-reader-card.service-reader-card{grid-template-rows:minmax(2.4rem,auto) auto auto minmax(3.1rem,auto) auto 1fr}
+.council-reader-card.service-reader-card dl{grid-template-rows:repeat(5,minmax(55px,auto));gap:4px;align-self:start}
+.council-reader-card.service-reader-card .council-net{min-height:106px;align-self:end}

@@ -1,8 +1,8 @@
 import {humanDate,plainField} from './reading-format.mjs';
-import {spotlightCategory,spotlightCaveat} from './public-cost-review.mjs?v=2.2.4&ui=10';
+import {spotlightCategory,spotlightCaveat} from './public-cost-review.mjs?v=2.2.5&ui=11';
 // Read source-linked annual disclosures without treating register values as payments.
-import {shareMarkup} from './share.mjs?v=2.2.4&ui=10';
-import {ministerExplanation,ministerContextMarkup} from './spending-context.mjs?v=2.2.4&ui=10';
+import {shareMarkup} from './share.mjs?v=2.2.5&ui=11';
+import {ministerExplanation,ministerContextMarkup,purposeBriefMarkup} from './spending-context.mjs?v=2.2.5&ui=11';
 export const money=n=>Number.isSafeInteger(n)?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n/100):'Exact amount not published';
 const clean=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 export const matches=(q,value)=>clean(q).split(/\s+/).filter(Boolean).every(t=>clean(value).includes(t));
@@ -63,7 +63,7 @@ export function archivePublisher(e){
 }
 export function archiveCard({e,r,editions=[]}){
  const box=node('article');box.className='pane minister-record compact-record';box.id=r.id;
- const heading=node('div');heading.className='minister-record-top';const left=node('div'),right=node('div');right.className='minister-amount';left.append(node('span',r.kind==='travel'?'Public spending · government travel':r.kind==='meeting'?'Meeting · not an expense':r.kind==='gift'?'Gift declaration':'Hospitality · benefit received'),node('h3',r.what||'Purpose not stated'),node('p',sourcePerson(e,r)+(sourcePerson(e,r)!==r.person?' (named in official table title)':'')+' · '+humanDate(r.date)+(r.end&&r.end!==r.date?' – '+humanDate(r.end):'')));right.append(node('strong',r.kind==='meeting'?'No expense reported':money(r.amount)),node('span',r.kind==='travel'?'Reported public travel cost':r.kind==='meeting'?'Meeting declaration':r.kind==='gift'?'Declared gift value':'Declared benefit value'),node('span',plainField(r.status)));if(r.kind==='travel'&&[r.amount,r.travel,r.associated].every(Number.isSafeInteger)&&r.amount!==r.travel+r.associated)right.append(node('span','Difference: '+money(Math.abs(r.amount-r.travel-r.associated))));heading.append(left,right);box.append(heading);
+ const heading=node('div');heading.className='minister-record-top';const left=node('div'),right=node('div');right.className='minister-amount';left.append(node('span',r.kind==='travel'?'Public spending · government travel':r.kind==='meeting'?'Meeting · not an expense':r.kind==='gift'?'Gift declaration':'Hospitality · benefit received'),node('h3',r.what||'Purpose not stated'),node('p',sourcePerson(e,r)+(sourcePerson(e,r)!==r.person?' (named in official table title)':'')+' · '+humanDate(r.date)+(r.end&&r.end!==r.date?' – '+humanDate(r.end):'')));right.append(node('strong',r.kind==='meeting'?'No expense reported':money(r.amount)),node('span',r.kind==='travel'?'Reported public travel cost':r.kind==='meeting'?'Meeting declaration':r.kind==='gift'?'Declared gift value':'Declared benefit value'),node('span',plainField(r.status)));if(r.kind==='travel'&&[r.amount,r.travel,r.associated].every(Number.isSafeInteger)&&r.amount!==r.travel+r.associated)right.append(node('span','Difference: '+money(Math.abs(r.amount-r.travel-r.associated))));heading.append(left,right);box.append(heading);const why=node('div');why.innerHTML=purposeBriefMarkup({...r,name:sourcePerson(e,r)});box.append(why.firstElementChild);
  const quick=node('div');quick.className='record-quick-facts';
  for(const [label,value] of [['Destination',r.destination],['Transport',r.mode],['Provider',r.provider],['Reported by',archivePublisher(e)]]){
   if(!value)continue;const fact=node('div');fact.append(node('span',label),node('strong',value));quick.append(fact)

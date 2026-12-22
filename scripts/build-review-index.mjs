@@ -15,7 +15,7 @@ const key=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g
 const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s??'')&&!Number.isNaN(Date.parse(s));
 const validUrl=s=>{try{return new URL(s).protocol==='https:'}catch{return false}};
 const catalogue=read('transparency/expanded/index.json');
-const donorMap=new Map(),byName=new Map(),events=new Map(),spotlights=new Map(),social=new Map();
+const donorMap=new Map(),byName=new Map(),events=new Map(),spotlights=new Map(),social=new Map(),supplierEvents=new Map();
 function donor(row){
  if(!donorSource(row.reference)||!row.donor||!row.party||!['Cash','Non Cash','Exempt Trust','Permissible Donor Exempt Trust','Visit'].includes(row.type)||!validDate(row.received)||!Number.isSafeInteger(row.amount)||row.amount<=0)return;
  donorMap.set(row.reference,{reference:row.reference,name:row.donor,donorStatus:row.donorStatus||"Not stated in source",party:row.party,unit:row.unit,type:row.type,received:row.received,accepted:row.accepted??null,amount:row.amount,source:donorSource(row.reference)});
@@ -33,6 +33,7 @@ function event(r,s,link,reviewed=false){
  const person=r.name||sourcePerson(s,r),what=r.title||r.what||'Purpose not stated',provider=r.provider;
  if(!person)return;
  const identity=[person,r.date,what,provider,r.kind,r.destination,r.total??r.amount??r.reportedTotal].map(key).join('|');
+ if(provider&&['meeting','hospitality','gift'].includes(r.kind)&&!supplierEvents.has(identity))supplierEvents.set(identity,{person,provider,what,date:r.date,kind:r.kind,source:s.url,sourceRow:r.row,link});
  const category=spotlightCategory(r);
  const state=r.state||r.status||'',value=r.total??r.amount??null;
  if(Number.isSafeInteger(value)&&value>0&&((r.kind==='travel'&&['published','Reported government cost'].includes(state))||(['gift','hospitality'].includes(r.kind)&&provider&&!/given|pending|reconcile|format/i.test(state)))){
@@ -113,3 +114,25 @@ console.log('Review index:',ordered.length,'event/name matches;',donorMap.size,'
 
 write('transparency/social-records.json',{schema:1,rows:[...social.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)),scope:'Published eligible monetary travel, gift and hospitality disclosures; one sampled paid IPSA line per person, year and topic. No inferred private expenditure.'});
 console.log('Social draft candidates:',social.size);
+
+// Procurement: include valid archived award windows, de-duplicated by authoritative award ID.
+const {supplierLinks}=await import('./supplier-links-model.mjs');
+const {createHash}=await import('node:crypto');
+const awardRows=[];
+if(has('transparency/history/index.json'))for(const e of read('transparency/history/index.json').entries){
+ if(e.dataset!=='contracts'||!/^\w{64}$/.test(e.sha256))continue;
+ const file=path.join(root,'transparency/history/contracts-'+e.sha256+'.json');
+ const bytes=fs.readFileSync(file);if(createHash('sha256').update(bytes).digest('hex')!==e.sha256)throw Error('Contract archive checksum mismatch');
+ awardRows.push(...JSON.parse(bytes).rows);
+}
+if(has('transparency/contracts.json'))awardRows.push(...read('transparency/contracts.json').rows);
+const memberNames=Object.fromEntries(Object.entries(read('archive/profiles.json')).map(([id,p])=>[id,p.names?.at(-1)?.display_name]).filter(([,n])=>n));
+for(const p of read('transparency/commons-directory.json').people)memberNames[p.id]=p.name;
+const interestRows={};
+for(const file of ['transparency/commons-interests-history.json','transparency/interests.json'])if(has(file))for(const [id,rows] of Object.entries(read(file).members)){
+ const map=new Map((interestRows[id]||[]).map(r=>[r.id,r]));for(const r of rows)map.set(r.id,r);interestRows[id]=[...map.values()];
+}
+const affiliateFile=path.join(path.dirname(fileURLToPath(import.meta.url)),'supplier-affiliations.json');
+const supplierIndex=supplierLinks({awards:awardRows,donations:[...donorMap.values()],interests:interestRows,people:memberNames,events:[...supplierEvents.values(),...Object.entries(read('transparency/role-records.json').roles).flatMap(([key,role])=>role.rows.filter(r=>!r.kind.startsWith('Approved')).map(r=>({person:role.name,provider:r.provider,what:r.item,date:r.date,kind:r.kind,source:r.source,link:'role-records.html?'+new URLSearchParams({role:key})})))],affiliations:JSON.parse(fs.readFileSync(affiliateFile,'utf8'))});
+write('transparency/supplier-links.json',supplierIndex);
+console.log('Supplier candidates:',supplierIndex.groups.length,'matched supplier names across',supplierIndex.scope.awardCount,'award notices.');

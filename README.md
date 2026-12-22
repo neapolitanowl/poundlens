@@ -1,8 +1,8 @@
-# PoundLens v2.2.4
+# PoundLens v2.2.5
 
 **Public money. Public information.**
 
-[Release 2.2.4: compact evidence, representatives, installation, publication and social studio](docs/RELEASE-2.2.4.md).
+[Release 2.2.5: profiles, regional records, procurement connections and installation](docs/RELEASE-2.2.5.md). Previous social studio and deployment instructions: [2.2.4](docs/RELEASE-2.2.4.md).
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 

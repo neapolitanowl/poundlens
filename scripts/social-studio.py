@@ -24,7 +24,7 @@ def https(url):
     return url
 def snapshot(a):
     if a.local:return json.loads(Path(a.local).read_text())
-    with urlopen(Request(urljoin(https(a.site.rstrip('/')+'/'),'transparency/social-records.json'),headers={'User-Agent':'PoundLens-social-studio/2.2.4'}),timeout=30) as r:
+    with urlopen(Request(urljoin(https(a.site.rstrip('/')+'/'),'transparency/social-records.json'),headers={'User-Agent':'PoundLens-social-studio/2.2.5'}),timeout=30) as r:
         return json.load(r)
 def valid(r):
     return (r.get('kind') in ('ministerial','ipsa','gift','hospitality') and isinstance(r.get('amount'),int) and r['amount']>0

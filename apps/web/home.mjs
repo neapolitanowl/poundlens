@@ -1,6 +1,6 @@
-import './site-stats.mjs?v=2.2.4&ui=10';
-import {bindPostcodeSearch} from './postcode-search.mjs?v=2.2.4&ui=10';
-import './support.mjs?v=2.2.4&ui=10';
+import './site-stats.mjs?v=2.2.5&ui=11';
+import {bindPostcodeSearch} from './postcode-search.mjs?v=2.2.5&ui=11';
+import './support.mjs?v=2.2.5&ui=11';
 // Retain old shared bookmarks and old navigation anchors without external redirects.
 const current=new URL(location.href);const params=current.searchParams;
 const hash=current.hash;
@@ -17,7 +17,7 @@ if(search)bindPostcodeSearch({input:search,areaButton:document.getElementById('h
 
 // Read the verified Treasury snapshot without downloading every individual MP record.
 async function nationalSummary(){
- const response=await fetch('government-data.json?v=2.2.4');if(!response.ok)return;
+ const response=await fetch('government-data.json?v=2.2.5');if(!response.ok)return;
  const data=await response.json(),i=data.years.length-1,year=data.years[i];
  if(data.qaNotes?.[year])return;
  const fmt=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2}).format(v/10)+'bn';

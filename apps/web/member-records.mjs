@@ -1,5 +1,5 @@
-import {historyEntries,readHistory} from './public-history.mjs?v=2.2.4&ui=10';
-import {money} from './model.mjs?v=2.2.4&ui=10';
+import {historyEntries,readHistory} from './public-history.mjs?v=2.2.5&ui=11';
+import {money} from './model.mjs?v=2.2.5&ui=11';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?String(v).slice(0,10):'Date not supplied';
@@ -108,7 +108,7 @@ export function interestRegisterMarkup(d,member,selected='all'){
  (rows.length?'<div class="interest-tools"><label>Show declarations<select id="interest-filter">'+groups.map(([key,label])=>{const count=key==='all'?rows.length:rows.filter(r=>interestKind(r)===key).length;return count?'<option value="'+key+'"'+(key===selected?' selected':'')+'>'+esc(label)+' ('+count+')</option>':''}).join('')+'</select></label></div><div class="record-list interest-list">'+listed.map(r=>interestCard(r,byId)).join('')+'</div>':'<p>No entries in this snapshot; check the official register for historic records.</p>');
 }
 
-let interestsPromise;
+let interestsPromise, historicInterestsPromise;
 export function wireMemberRecords(root,m){
  if(!root||!/^\d+$/.test(m.id))return;
  const output=root.querySelector('#member-record-output'),tabs=[...root.querySelectorAll('[data-record]')];let sequence=0,controller=null,kind='',page=0;
@@ -123,27 +123,31 @@ export function wireMemberRecords(root,m){
     output.querySelectorAll('select').forEach(s=>s.onchange=update);update();return;
    }
    if(kind==='interests'){
-    interestsPromise??=fetch('transparency/interests.json?v=2.2.4&ui=10',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
+    interestsPromise??=fetch('transparency/interests.json?v=2.2.5&ui=11',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
     const latest=await interestsPromise;
     const editions=await historyEntries('interests').catch(()=>[]);
+    historicInterestsPromise??=fetch('transparency/commons-interests-history.json?v=2.2.5',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}).catch(()=>null);
+    const historic=await historicInterestsPromise;
     if(token!==sequence||!root.isConnected)return;
     const bar=document.createElement('div');bar.className='interest-tools';
     const label=document.createElement('label');label.textContent='Register edition';
     const edition=document.createElement('select');edition.id='interest-edition';edition.append(new Option('Latest · '+latest.date,''));
+    if(historic)edition.append(new Option('API archive · includes expired interests ('+(historic.members[m.id]?.length||0)+')','historic'));
     for(const e of editions)edition.append(new Option(e.label,e.sha256));
     label.append(edition);bar.append(label);
     const content=document.createElement('div');output.replaceChildren(bar,content);
     let d=latest,selection=0;
+    if(!latest.members[m.id]?.length&&historic?.members[m.id]?.length){d=historic;edition.value='historic'}
     const renderInterests=(selected='all')=>{
-     content.innerHTML=interestRegisterMarkup(d,m.id,selected);
+     content.innerHTML=(d===historic?'<p class="muted">Includes expired API v2 entries; not all older paper/HTML editions. Do not add this edition to the latest register.</p>':'')+interestRegisterMarkup(d,m.id,selected);
      const filter=content.querySelector('#interest-filter');if(filter)filter.onchange=()=>{renderInterests(filter.value);content.querySelector('#interest-filter')?.focus()};
     };
     edition.onchange=async()=>{
      const requested=++selection,entry=editions.find(e=>e.sha256===edition.value);
      content.textContent='Loading selected register…';
-     try{const next=entry?await readHistory(entry):latest;if(token!==sequence||requested!==selection||!root.isConnected)return;d=next;renderInterests()}catch(e){if(token===sequence&&requested===selection)content.textContent='This historical register could not be loaded. Choose another edition.'}
+     try{const next=edition.value==='historic'?historic:entry?await readHistory(entry):latest;if(token!==sequence||requested!==selection||!root.isConnected)return;d=next;renderInterests()}catch(e){if(token===sequence&&requested===selection)content.textContent='This historical register could not be loaded. Choose another edition.'}
     };
-    const history=document.createElement('a');history.href='history.html?dataset=interests';history.textContent='Previous registers and original sources →';bar.append(history);
+    const history=document.createElement('a');history.href='history.html?dataset=interests';history.textContent='Previous registers and original sources →';bar.append(history);const older=document.createElement('a');older.href='https://publications.parliament.uk/pa/cm/cmregmem.htm';older.textContent='Older Commons register editions ↗';bar.append(older);
     renderInterests();return;
    }
    const endpoint=kind==='votes'?'Voting':'ContributionSummary';

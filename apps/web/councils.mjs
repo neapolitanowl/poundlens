@@ -1,6 +1,6 @@
-import {representativeSeats} from './public-office.mjs?v=2.2.4';
-import {financeLines,fundingCards,serviceGroups,serviceLabel,reserveFlows} from './council-reader.mjs?v=2.2.4&ui=10';
-import {historyEntries,readHistory} from './public-history.mjs?v=2.2.4&ui=10';
+import {representativeSeats} from './public-office.mjs?v=2.2.5';
+import {financeLines,fundingCards,serviceGroups,serviceLabel,reserveFlows} from './council-reader.mjs?v=2.2.5&ui=11';
+import {historyEntries,readHistory} from './public-history.mjs?v=2.2.5&ui=11';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
 const link=(url,text)=>{const e=node('a',text);e.href=url;return e};
 const validCode=c=>/^[EWSN]\d{8}$/.test(c||'');
@@ -106,9 +106,9 @@ function serviceCards(groups){
  const cards=grid();
  for(const g of groups){
   if(!['gross','net','income'].some(k=>Object.hasOwn(g,k)))continue;
-  const label=/parking|congestion|bus lane/i.test(g.name)?{title:g.name,icon:'🅿️',note:'Published transport account.'}:serviceLabel(g.name),c=card(label.title,label.icon,g.gross,label.note||'Published service category.');
-  const heading=node('p','Total spent before income');c.insertBefore(heading,c.children[1]);
-  detailRows(c,[['Fees and charges',g.fees],['Other income',g.other],['Total service income',g.income],...(g.staff!=null?[['Staff costs (included)',g.staff]]:[]),...(g.running!=null?[['Running costs (included)',g.running]]:[])]);
+  const label=/parking|congestion|bus lane/i.test(g.name)?{title:g.name,icon:'🅿️',note:'Published transport account.'}:serviceLabel(g.name),c=card(label.title,label.icon,g.gross??null,label.note||'Published service category.');
+  c.classList.add('service-reader-card');const heading=node('p','Total spent before income');c.insertBefore(heading,c.children[1]);
+  detailRows(c,[['Fees and charges',g.fees],['Other income',g.other],['Total service income',g.income],['Staff costs (included)',g.staff??null],['Running costs (included)',g.running??null]]);
   const net=node('div');net.className='council-net';net.append(node('p',g.net<0?'Income exceeded spending by':'Cost after service income'),node('strong',money(Number.isSafeInteger(g.net)?Math.abs(g.net):null)));if(g.net<0){net.classList.add('credit');net.append(node('p','Net credit, not negative spending or unrestricted cash.'))}c.append(net);cards.append(c);
  }
  return cards;
@@ -151,21 +151,19 @@ async function representatives(c){
  out.replaceChildren(node('h2','Who represents this area?'));
  const intro=node('p','Current representatives, not officeholders during the selected financial year. MPs represent constituencies, not the council.');intro.className='muted';out.append(intro);
  const main=grid();main.className='representative-grid';
- const localCard=node('article');localCard.className='representative-card';localCard.append(node('h3','Council mayor or leader'),node('p','Current local officeholders, councillors and their allowances.'));
- const localLinks=node('div');localLinks.className='person-actions';
  const directory=local?.councils?.[c.code];
- localLinks.append(link(directory?.url||'https://www.gov.uk/find-local-council',directory?'Official councillor directory ↗':'Find the official council ↗'),link('https://www.data.gov.uk/search?q='+encodeURIComponent(c.name+' councillor allowances'),'Find allowance records ↗'));localCard.append(localLinks);main.append(localCard);
  const reg=c.code.startsWith('E09')?{code:'London',name:'Greater London'}:geo?.regions?.[c.code];
  const regional=reg&&mayors?.rows?.[reg.code];
- if(reg){
+ if(reg&&regional?.name){
   const card=node('article');card.className='representative-card';card.append(node('h3','Regional mayor · '+reg.name),node('strong',regional?.name||'No current mayor verified'),node('p',regional?.office||'Regional officeholder not loaded.'));
   const buttons=node('div');buttons.className='person-actions';
+  buttons.append(link('role-records.html?'+new URLSearchParams({role:reg.code}),'Expenses, interests & funding →'));
   if(regional?.source)buttons.append(link(regional.source,'Officeholder source ↗'));
   if(regional?.expenses)buttons.append(link(regional.expenses,regional.expenseLabel+' ↗'));
   else buttons.append(link('https://www.data.gov.uk/search?q='+encodeURIComponent(reg.name+' mayor expenses'),'Search official expenses ↗'));
   card.append(buttons);main.append(card);
  }
- out.append(main);
+ if(main.children.length)out.append(main);
  const reps=representativeSeats(geo,roster,c.code);
  out.append(node('h3','Members of Parliament'+(reps.length?' ('+reps.length+')':'')));
  if(reps.length){
@@ -185,6 +183,7 @@ async function representatives(c){
  const source=node('p');source.className='muted council-source-row';
  if(geo)source.append(link(geo.wardSource,'ONS constituency boundaries · '+geo.wardAsOf),' · ');
  if(roster)source.append(link(roster.source,'Commons directory · '+roster.asOf),' · ');
+ if(directory)source.append(link(directory.url,'Official councillor directory'),' · ');
  if(local)source.append(link(local.source,'Local councillor directory source'),' · ');
  if(regional)source.append('Mayoral officeholder checked '+mayors.reviewed+'. ');
  source.append('No missing expenses are treated as £0.');out.append(source);

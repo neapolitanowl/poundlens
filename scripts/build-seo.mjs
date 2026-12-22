@@ -26,7 +26,7 @@ export function build({site,output}){
  const modern=read('data/index.json');
  const members=collectMembers([...archive.map(y=>read('archive/'+y+'/index.json')),modern]);
  if(!members.size)throw Error('No verified MP identities');
- const canonicalPages=['','mps.html','government.html','ministerial.html','records.html','connections.html','statistics.html','about.html','history.html','historical-data.html','councils.html'];
+ const canonicalPages=['','mps.html','government.html','ministerial.html','records.html','connections.html','statistics.html','about.html','history.html','historical-data.html','councils.html','role-records.html'];
  const paths=[...canonicalPages];
  const commonHead=readFileSync(join(site,'index.html'),'utf8').match(/<meta http-equiv="Content-Security-Policy" content="[^"]+">/)?.[0]||'';
  function writeProfile(dir,id,name,description,body){

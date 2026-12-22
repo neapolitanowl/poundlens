@@ -1,0 +1,3588 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-22",
+  "roles": {
+    "E47000001": {
+      "name": "Bev Craig",
+      "office": "Mayor of Greater Manchester",
+      "memberId": null,
+      "sources": [
+        [
+          "Official annual accounts",
+          "https://www.greatermanchester-ca.gov.uk/who-we-are/accounts-transparency-and-governance/annual-statement-of-accounts/"
+        ],
+        [
+          "Official office",
+          "https://www.greatermanchester-ca.gov.uk/the-mayor"
+        ],
+        [
+          "Gifts and hospitality",
+          "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?RPID=0&UID=140"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000002": {
+      "name": "Oliver Coppard",
+      "office": "Mayor of South Yorkshire",
+      "memberId": null,
+      "sources": [
+        [
+          "Published historical accounts (2023–24)",
+          "https://governance.southyorkshire-ca.gov.uk/documents/s16516/21i%20App%20A%20-%202023-2024%20SYMCA%20Statement%20of%20Accounts%20-%20Unaudited%20Published.pdf#page=103"
+        ],
+        [
+          "Official office",
+          "https://www.southyorkshire-ca.gov.uk/about-the-mayor"
+        ],
+        [
+          "Interests and hospitality",
+          "https://governance.southyorkshire-ca.gov.uk/mgUserInfo.aspx?UID=1631"
+        ],
+        [
+          "Registered interests",
+          "https://governance.southyorkshire-ca.gov.uk/mgDeclarationSubmission.aspx?FID=0&HID=19&HPID=0&UID=1631"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000003": {
+      "name": "Tracy Brabin",
+      "office": "Mayor of West Yorkshire",
+      "memberId": "4588",
+      "sources": [
+        [
+          "Transparency and expenses",
+          "https://www.westyorks-ca.gov.uk/governance/transparency-and-freedom-of-information/"
+        ],
+        [
+          "Official office",
+          "https://www.westyorks-ca.gov.uk/the-mayor-of-west-yorkshire/"
+        ],
+        [
+          "Gifts and hospitality 2024–25",
+          "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=1"
+        ],
+        [
+          "Gifts and hospitality register",
+          "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        ],
+        [
+          "Official profile and interests",
+          "https://westyorkshire.moderngov.co.uk/mgUserInfo.aspx?UID=1255"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2025-01-27",
+          "item": "Two Bradford 2025 scarves",
+          "provider": "Bradford 2025 organisers",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; City of Culture promotion",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2025-01-06",
+          "item": "Magnum of prosecco",
+          "provider": "Anonymous",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted by reception; donated to staff raffle",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2025-01-06",
+          "item": "Desktop calendar",
+          "provider": "Ministry of Education, People’s Republic of China",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted by reception",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2024-11-04",
+          "item": "VIP reception and pantomime invitation for two",
+          "provider": "Lawrence Batley Theatre Huddersfield",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Declined",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2024-11-04",
+          "item": "Handmade Japanese mirror",
+          "provider": "SSE",
+          "value": "£15",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted at strategic climate partnership signing",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2024-11-01",
+          "item": "Two live music tickets",
+          "provider": "Tileyard North",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; creative industries engagement",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2024-10-22",
+          "item": "A Midsummer Night’s Dream press-night invitation for two",
+          "provider": "Royal Shakespeare Company",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Declined",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        },
+        {
+          "date": "2024-08-21",
+          "item": "Sean Lock Comedy Awards ceremony",
+          "provider": "Channel 4",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; arts and cultural engagement",
+          "source": "https://westyorkshire.moderngov.co.uk/documents/s39812/RegisterofGiftsandHospitalityMayor202425.pdf#page=3"
+        }
+      ],
+      "coverage": "8 selected source-linked gift and hospitality declarations. Full original register and accounts linked; not a comprehensive total or proof of public payment."
+    },
+    "E47000004": {
+      "name": "Steve Rotheram",
+      "office": "Mayor of Liverpool City Region",
+      "memberId": "4035",
+      "sources": [
+        [
+          "Official statement of accounts",
+          "https://www.liverpoolcityregion-ca.gov.uk/2026/03/policy-documents"
+        ],
+        [
+          "Official office",
+          "https://www.liverpoolcityregion-ca.gov.uk/elected-members-and-cabinet-responsibilities"
+        ],
+        [
+          "Interests and official profile",
+          "https://liverpoolcityregion-ca.moderngov.co.uk/mgUserInfo.aspx?UID=266"
+        ],
+        [
+          "Gifts and hospitality",
+          "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2026-11-01",
+          "item": "Liverpool v Arsenal football ticket",
+          "provider": "Provider not stated in reviewed entry",
+          "value": "£432",
+          "kind": "Declared gift or hospitality",
+          "status": "Hosted Mariana Mazzucato on regional visit",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        },
+        {
+          "date": "2026-10-20",
+          "item": "Liverpool v Villarreal football ticket",
+          "provider": "Liverpool City Council",
+          "value": "Value not stated",
+          "kind": "Declared gift or hospitality",
+          "status": "Acceptance not stated in reviewed entry",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        },
+        {
+          "date": "2026-10-16",
+          "item": "Everton shirt",
+          "provider": "Everton in the Community coach",
+          "value": "£85",
+          "kind": "Declared gift or hospitality",
+          "status": "Declared at Premier League event in Mumbai",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        },
+        {
+          "date": "2026-10-16",
+          "item": "Framed wooden artwork",
+          "provider": "Maharashtra Industrial Development Corporation",
+          "value": "£220",
+          "kind": "Declared gift or hospitality",
+          "status": "Acceptance not stated in reviewed entry",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        },
+        {
+          "date": "2026-09-11",
+          "item": "Bottle of whisky",
+          "provider": "High Commissioner of India",
+          "value": "£55",
+          "kind": "Declared gift or hospitality",
+          "status": "Acceptance not stated in reviewed entry",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        },
+        {
+          "date": "2026-09-09",
+          "item": "Liverpool v Atlético Madrid football ticket",
+          "provider": "John Barnes",
+          "value": "Not available for public sale",
+          "kind": "Declared gift or hospitality",
+          "status": "Civic attendance; invited to meet new shareholders",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        },
+        {
+          "date": "2026-08-23",
+          "item": "Newcastle v Liverpool football ticket",
+          "provider": "Sir Kenny Dalglish",
+          "value": "Not available for public sale",
+          "kind": "Declared gift or hospitality",
+          "status": "Acceptance not stated in reviewed entry",
+          "source": "https://liverpoolcityregion-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=266"
+        }
+      ],
+      "coverage": "7 selected source-linked gift and hospitality declarations. Full original register and accounts linked; not a comprehensive total or proof of public payment."
+    },
+    "E47000006": {
+      "name": "Ben Houchen",
+      "office": "Mayor of Tees Valley",
+      "memberId": null,
+      "sources": [
+        [
+          "Official annual accounts",
+          "https://teesvalley-ca.gov.uk/about/transparency-policy-procedures/transparency/annual-statement-of-accounts/"
+        ],
+        [
+          "Official office",
+          "https://teesvalley-ca.gov.uk/about/leadership/mayor/"
+        ],
+        [
+          "Register of interests",
+          "https://teesvalley-ca.gov.uk/about/wp-content/uploads/sites/2/2024/12/Mayor-Ben-Houchen-9.pdf#page=1"
+        ],
+        [
+          "Gifts and hospitality",
+          "https://teesvalley-ca.gov.uk/about/wp-content/uploads/sites/2/2026/09/Gifts-and-Hospitality-Declarations-of-Cabinet-Members-and-Directors-7.pdf#page=2"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2026-09-09",
+          "item": "Desk ornament",
+          "provider": "SABIC",
+          "value": "Value not published",
+          "kind": "Declared gift",
+          "status": "Accepted",
+          "source": "https://teesvalley-ca.gov.uk/about/wp-content/uploads/sites/2/2026/09/Gifts-and-Hospitality-Declarations-of-Cabinet-Members-and-Directors-7.pdf#page=2"
+        }
+      ],
+      "coverage": "Selected source-linked disclosures, not an exhaustive register or a combined public-spending total."
+    },
+    "E47000007": {
+      "name": "Richard Parker",
+      "office": "Mayor of the West Midlands",
+      "memberId": null,
+      "sources": [
+        [
+          "Official mayoral expenses",
+          "https://www.wmca.org.uk/documents/policies/mayor-of-the-west-midlands-expenses/"
+        ],
+        [
+          "Official office",
+          "https://www.wmca.org.uk/mayor-of-the-west-midlands-more-information-about-the-role/"
+        ],
+        [
+          "Register of interests",
+          "https://governance.wmca.org.uk/mgDeclarationSubmission.aspx?FID=0&HID=98&HPID=0&UID=2555"
+        ],
+        [
+          "Gifts and hospitality",
+          "https://wmca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=2555"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2026-09-07",
+          "item": "Oasis T-shirt and bag",
+          "provider": "Walt Disney Studios",
+          "value": "£50",
+          "kind": "Declared gift",
+          "status": "Check acceptance in original register",
+          "source": "https://wmca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=2555"
+        },
+        {
+          "date": "2026-07-14",
+          "item": "ODI lounge hospitality",
+          "provider": "West Midlands Growth Company",
+          "value": "£150",
+          "kind": "Declared hospitality",
+          "status": "Check acceptance in original register",
+          "source": "https://wmca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=2555"
+        }
+      ],
+      "coverage": "Selected source-linked disclosures, not an exhaustive register or a combined public-spending total."
+    },
+    "E47000008": {
+      "name": "Paul Bristow",
+      "office": "Mayor of Cambridgeshire and Peterborough",
+      "memberId": "4792",
+      "sources": [
+        [
+          "Published draft accounts 2025–26",
+          "https://cambridgeshirepeterborough-ca.gov.uk/news/publication-of-draft-statement-of-accounts-2025-2026/"
+        ],
+        [
+          "Official office",
+          "https://cambridgeshirepeterborough-ca.gov.uk/news/mayor-of-cambridgeshire-and-peterborough-elected/"
+        ],
+        [
+          "Official interests and member records",
+          "https://cambridgeshirepeterborough-ca.moderngov.co.uk/mgUserInfo.aspx?UID=362"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000009": {
+      "name": "Helen Godwin",
+      "office": "Mayor of the West of England",
+      "memberId": null,
+      "sources": [
+        [
+          "Official annual accounts",
+          "https://www.westofengland-ca.gov.uk/about-us/democracy-funding-transparency/annual-account/"
+        ],
+        [
+          "Official office",
+          "https://www.westofengland-ca.gov.uk/about-us/the-mayor/"
+        ],
+        [
+          "Official profile, gifts and interests",
+          "https://westofengland-ca.moderngov.co.uk/mgUserInfo.aspx?UID=647"
+        ],
+        [
+          "Gifts and hospitality register",
+          "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2026-09-28",
+          "item": "Forwards Festival tickets for Clean Power Pilot",
+          "provider": "Team Love",
+          "value": "£180",
+          "kind": "Declared gift or hospitality",
+          "status": "Acceptance not stated in reviewed entry",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        },
+        {
+          "date": "2026-09-01",
+          "item": "Bristol Rovers tickets and merchandise",
+          "provider": "Club chairman",
+          "value": "£430",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; regional representation and stakeholder engagement",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        },
+        {
+          "date": "2026-08-08",
+          "item": "Carranza Trophy tickets",
+          "provider": "Office of Mayor of Cadiz",
+          "value": "£141.69",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; regional representation",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        },
+        {
+          "date": "2026-07-10",
+          "item": "Bloomberg Harvard City Leadership Initiative",
+          "provider": "Bloomberg Harvard",
+          "value": "Approx. £41,094.27",
+          "kind": "Declared gift or hospitality",
+          "status": "Anticipated programme costs: tuition $23,712; international travel $26,844; meals/events $4,731. Not confirmed cash received.",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        },
+        {
+          "date": "2026-05-16",
+          "item": "Bath Rugby attendance for two",
+          "provider": "Bath Rugby",
+          "value": "£499",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; stakeholder engagement",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        },
+        {
+          "date": "2026-04-07",
+          "item": "Bristol Hippodrome tickets",
+          "provider": "Theatre director, Bristol Hippodrome",
+          "value": "£400",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; stakeholder engagement",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        },
+        {
+          "date": "2025-11-13",
+          "item": "Tertulias Hispano-Britanicas conference travel, hotels and meals",
+          "provider": "Baroness Royall of Blaisdon",
+          "value": "£534",
+          "kind": "Declared gift or hospitality",
+          "status": "Accepted; stakeholder engagement",
+          "source": "https://westofengland-ca.moderngov.co.uk/mgListGifts.aspx?RPID=0&UID=647"
+        }
+      ],
+      "coverage": "7 selected source-linked gift and hospitality declarations. Full original register and accounts linked; not a comprehensive total or proof of public payment."
+    },
+    "E47000012": {
+      "name": "David Skaith",
+      "office": "Mayor of York and North Yorkshire",
+      "memberId": null,
+      "sources": [
+        [
+          "Published mayoral expenses",
+          "https://yorknorthyorks-ca.gov.uk/meet-your-mayor/"
+        ],
+        [
+          "Official office",
+          "https://yorknorthyorks-ca.gov.uk/meet-your-mayor/"
+        ],
+        [
+          "Official profile and interests",
+          "https://yorknorthyorks-ca.moderngov.co.uk/mgUserInfo.aspx?UID=123"
+        ],
+        [
+          "Gifts and hospitality 2025–26",
+          "https://yorknorthyorks-ca.gov.uk/wp-content/uploads/2025/10/Mayors-Gifts-and-Hospitality-Register-25-26.pdf#page=1"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000013": {
+      "name": "Claire Ward",
+      "office": "Mayor of the East Midlands",
+      "memberId": null,
+      "sources": [
+        [
+          "Official annual accounts",
+          "https://www.eastmidlands-cca.gov.uk/annual-statement-of-accounts/"
+        ],
+        [
+          "Official office",
+          "https://www.eastmidlands-cca.gov.uk/the-mayor/"
+        ],
+        [
+          "Governance statement and register arrangements",
+          "https://www.eastmidlands-cca.gov.uk/content/uploads/2026/02/FINAL-Annual-Governance-Statement-2324-FINAL.pdf#page=8"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000014": {
+      "name": "Kim McGuinness",
+      "office": "Mayor of the North East",
+      "memberId": null,
+      "sources": [
+        [
+          "Allowance rules, not payments",
+          "https://www.northeast-ca.gov.uk/downloads/2689/part-6-members-allowance-scheme.pdf"
+        ],
+        [
+          "Official office",
+          "https://www.northeast-ca.gov.uk/about/the-mayor"
+        ],
+        [
+          "Register of interests",
+          "https://www.northeast-ca.gov.uk/downloads/3041/kim-mcguinness-doi-form-4-oct-2024-redacted-signature.pdf#page=5"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000016": {
+      "name": "Luke Campbell",
+      "office": "Mayor of Hull and East Yorkshire",
+      "memberId": null,
+      "sources": [
+        [
+          "Official annual accounts",
+          "https://www.hullandeastyorkshire.gov.uk/statement-accounts"
+        ],
+        [
+          "Official office",
+          "https://www.hullandeastyorkshire.gov.uk/mayor"
+        ],
+        [
+          "Register of interests",
+          "https://www.hullandeastyorkshire.gov.uk/downloads/file/156/roi-mayor-campbell#page=1"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "E47000017": {
+      "name": "Andrea Jenkyns",
+      "office": "Mayor of Greater Lincolnshire",
+      "memberId": "4490",
+      "sources": [
+        [
+          "Allowance rules, not payments",
+          "https://greaterlincolnshire-cca.gov.uk/downloads/file/66/constitution-of-the-glcca"
+        ],
+        [
+          "Official office",
+          "https://greaterlincolnshire-cca.gov.uk/about-1/mayor"
+        ]
+      ],
+      "rows": [],
+      "coverage": "Source directory; individual rows have not yet been imported. This does not mean no expenses or gifts exist."
+    },
+    "London": {
+      "name": "Sadiq Khan",
+      "office": "Mayor of London",
+      "memberId": "1577",
+      "sources": [
+        [
+          "Official mayoral expenses",
+          "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/sadiq-khan-expenses"
+        ],
+        [
+          "Official office",
+          "https://www.london.gov.uk/who-we-are/governance-and-spending/spending-money-wisely/mayors-budget/previous-mayors-budgets"
+        ],
+        [
+          "Gifts and hospitality",
+          "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality"
+        ],
+        [
+          "Register of interests",
+          "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/register-of-interests"
+        ],
+        [
+          "International travel disclosure",
+          "https://www.london.gov.uk/who-we-are/governance-and-spending/sharing-our-information/foi-disclosure-log/foi-mayors-international-travel-sep-2025"
+        ],
+        [
+          "GLA salary, allowances and expenses rules",
+          "https://www.london.gov.uk/who-we-are/governance-and-spending/spending-money-wisely/salaries-expenses-benefits-and-workforce-information"
+        ],
+        [
+          "GLA spending register (not personal claims)",
+          "https://www.london.gov.uk/who-we-are/governance-and-spending/spending-money-wisely/our-spending"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2026-11-21",
+          "item": "2 Tickets to EFG London Jazz Festival",
+          "provider": "British Airways ARC",
+          "value": "£88.5 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-11-13",
+          "item": "Travel and accommodation to participate in the COP31 Local Leaders Forum in Anatalya, Turkiye, in my role as co-Chair of C40 Cities.",
+          "provider": "C40 Cities Climate Leadership Group Inc",
+          "value": "£1,144.50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-11-13",
+          "item": "Book",
+          "provider": "Turkiye Tourism Promotion and Development Agency",
+          "value": "£415",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-11-06",
+          "item": "Painting, The Great Wave off Kanagawa",
+          "provider": "Governor of Tokyo",
+          "value": "£400",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-11-03",
+          "item": "Attended U2 show at Tate Modern",
+          "provider": "U2",
+          "value": "Private event, value is not commercially available",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-10-26",
+          "item": "2 x tickets to Ballon d'Or Ceremony",
+          "provider": "UEFA",
+          "value": "Invite only, tickets are not commercially available",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-10-11",
+          "item": "Complimentary ticket to Philadelphia Eagles v Jacksonville Jaguars",
+          "provider": "The National Football League (NFL)",
+          "value": "£1,250",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-10-09",
+          "item": "Complimentary ticket x 2 to Phantom of the Opera",
+          "provider": "Cameron Mackintosh Ltd",
+          "value": "Ticket not commercially available",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-09-30",
+          "item": "Complimentary ticket x 2 for Who's Afraid of Virginia Woolf?",
+          "provider": "Sonia Friedman Productions",
+          "value": "£75 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-09-29",
+          "item": "Conference accommodation",
+          "provider": "The Labour Party",
+          "value": "£150",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-09-27",
+          "item": "Complimentary ticket to the Laver Cup",
+          "provider": "Laver Cup",
+          "value": "Value estimated to be £2000, as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-07-12",
+          "item": "2 x Royal Box tickets to Wimbledon Men's Singles Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "Value estimated to be £680 for ticket and hospitality as it is not commercially available",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-06-30",
+          "item": "Tfl roundel",
+          "provider": "TfL",
+          "value": "£500",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-06-24",
+          "item": "Dinner",
+          "provider": "The Earthshot Prize",
+          "value": "Awaits",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-06-23",
+          "item": "Two tickets to the Serpentine Summer Fundraiser 2026",
+          "provider": "Serpentine Galleries",
+          "value": "Commercial value: £2,000 per ticket, £4,000 in total",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-06-16",
+          "item": "Accommodation (14-16 June 2026)",
+          "provider": "Lee Kuan Yew World City Prize Secretariat, Urban Redevelopment Authority",
+          "value": "£373.72",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-06-15",
+          "item": "Flights to World Cities Summit to accept the Lee Kuan Yew World City Prize",
+          "provider": "Urban Redevelopment Authority of Singapore",
+          "value": "£9,269.39",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-05-18",
+          "item": "Chelsea Flower Show President's Lunch",
+          "provider": "Royal Horticultural Society",
+          "value": "£117.94",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-04-29",
+          "item": "Travel and accommodation",
+          "provider": "The Aspen Institute",
+          "value": "£2690.89",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-04-06",
+          "item": "2 x tickets to the 50th anniversary of the 2026 Olivier Awards",
+          "provider": "Society of London Theatre",
+          "value": "£660 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-01-18",
+          "item": "Ticket to attend the National Basketball Association (NBA) London game.",
+          "provider": "NBA",
+          "value": "Value estimated to be £2000 for ticket and hospitality, as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2026-01-15",
+          "item": "London Government Dinner",
+          "provider": "City of London Corporation",
+          "value": "£56.15",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-12-24",
+          "item": "Hamper",
+          "provider": "Embassy of Qatar",
+          "value": "£295",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-12-24",
+          "item": "Hamper",
+          "provider": "Embassy of Kuwait",
+          "value": "£100",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-12-01",
+          "item": "2 x complimentary tickets to attend the Fashion Awards, in support of British Fashion Council charity event",
+          "provider": "British Fashion Council",
+          "value": "TBC",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-11-06",
+          "item": "Travel, accommodation and subsistence to co-host the C40 World Mayors Summit and participate in the COP30 Local Leaders Forum in my role as co-Chair of C40 Cities.",
+          "provider": "Bloomberg Philanthropies",
+          "value": "£16,913.31",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-10-18",
+          "item": "2 x tickets to British Museum's Inaugural Pink Ball charity fundraiser",
+          "provider": "British Museum",
+          "value": "£1,875",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-10-14",
+          "item": "Hospitality at a private event hosted by Shahid Khan",
+          "provider": "Shahid Khan, owner of the NFL’s Jacksonville Jaguars and Fulham Football Club",
+          "value": "£190 per guest",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-09-30",
+          "item": "Conference accommodation",
+          "provider": "The Labour Party",
+          "value": "£300",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-09-27",
+          "item": "1 x Ticket to Women’s Rugby World Cup Final",
+          "provider": "World Rugby",
+          "value": "£515",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-09-24",
+          "item": "2 x ticket to An Evening With President Obama at the 02",
+          "provider": "Seat Unique",
+          "value": "Value estimated to be £86",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-09-10",
+          "item": "1 x ticket to Inter Ali at the National Theatre",
+          "provider": "National Theatre",
+          "value": "Value estimated to be £150 for ticket and hospitality",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-07-13",
+          "item": "2 x Royal Box tickets to Wimbledon Men's Singles Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "Value estimated to be £750 for ticket and hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-06-22",
+          "item": "Paris Agreement 10-year anniversary dinner",
+          "provider": "City of Paris",
+          "value": "€190 or £163.25",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-05-28",
+          "item": "1 x ticket to the Unity Cup semi-final – Nigeria v Ghana",
+          "provider": "Brentford FC",
+          "value": "£595. This value included wider hospitality than was accepted",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-05-25",
+          "item": "2 x ticket to Liverpool v Crystal Palace",
+          "provider": "Liverpool F.C.",
+          "value": "£450",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-05-19",
+          "item": "2 x tickets to the Chelsea Flower Show President's Lunch",
+          "provider": "Royal Horticultural Society",
+          "value": "Not available for sale to the public, so monetary value unknown",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-05-17",
+          "item": "2 x tickets to the FA Cup Final at Wembley Stadium",
+          "provider": "Football Association",
+          "value": "£350 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-05-15",
+          "item": "2 x tickets to Mission Impossible Premiere",
+          "provider": "Paramount Pictures",
+          "value": "Not available for sale to the public, so monetary value unknown.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-05-09",
+          "item": "1 x ticket to London Lions v. Newcastle Eagles",
+          "provider": "London Lions",
+          "value": "£79",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-04-09",
+          "item": "The Lord Mayor's Eid-Al-Fitr Dinner",
+          "provider": "The Lord Mayor of London/City of London Corporation",
+          "value": "£350",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-03-16",
+          "item": "2 x tickets to the Carabao Cup Final at Wembley Stadium",
+          "provider": "The Football Association",
+          "value": "£275 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-03-10",
+          "item": "Return economy flights from London to Nice - 10-11 March 2025",
+          "provider": "Opportunity London",
+          "value": "£713.73",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-03-10",
+          "item": "MIPIM delegate pass, accommodation and airport transfer - 10/11 March 2025",
+          "provider": "RX Global",
+          "value": "€2,255 or approx. £1896",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-01-18",
+          "item": "2 x tickets to Brentford v Liverpool",
+          "provider": "Liverpool FC",
+          "value": "Not available for sale to the public, so monetary value unknown.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2025-01-09",
+          "item": "The London Government Dinner",
+          "provider": "The City of London Corporation",
+          "value": "£39.44 + vat",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-12-22",
+          "item": "2 x tickets to Tottenham Hotspur v Liverpool",
+          "provider": "Tottenham Hotspur FC",
+          "value": "£575 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-12-18",
+          "item": "Hamper",
+          "provider": "Ambassador of the State of Qatar to the UK & Northern Ireland",
+          "value": "£70",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-12-04",
+          "item": "Dinner in honour of His Highness The Amir of the State of Qatar",
+          "provider": "The Lord Mayor of London/City of London Corporation",
+          "value": "£150",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-12-02",
+          "item": "The Lord Mayor's Banquet",
+          "provider": "The Lord Mayor of London/City of London Corporation",
+          "value": "£128",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-12-02",
+          "item": "The Standard Christmas Lunch",
+          "provider": "The London Standard",
+          "value": "£90",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-10-19",
+          "item": "1 x ticket to Fulham v Aston Villa",
+          "provider": "Fulham F.C.",
+          "value": "£1500",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-10-13",
+          "item": "1 x ticket to Jacksonville Jaguars v Chicago Bears",
+          "provider": "The National Football League (NFL)",
+          "value": "£1000",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-09-23",
+          "item": "Travel and accommodation to New York to promote London as leading destination for business, tourism and sport and represent C40 Cities in my role as co-Chair (23 to 26 September).",
+          "provider": "C40 Cities",
+          "value": "£14,626.59 (flights and accommodation)",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-09-22",
+          "item": "Conference accommodation",
+          "provider": "The Labour Party",
+          "value": "£450",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-09-21",
+          "item": "1 x ticket to Liverpool v Bournemouth",
+          "provider": "Liverpool F.C.",
+          "value": "£450",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-08-15",
+          "item": "6 x tickets to Taylor Swift Concert at Wembley Stadium",
+          "provider": "Wembley Stadium (FA) – tickets provided by LS Events",
+          "value": "£500 x 6",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-07-18",
+          "item": "Model Bus",
+          "provider": "Go Ahead",
+          "value": "£50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-07-14",
+          "item": "2 x Royal Box tickets to Wimbledon Men's Singles Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "Value estimated to be £530 for ticket and hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-06-01",
+          "item": "1 x ticket to UEFA Champions League Final.",
+          "provider": "UEFA",
+          "value": "Value estimated to be £1000 for ticket and hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-04-10",
+          "item": "Hamper",
+          "provider": "Fortnum & Mason",
+          "value": "£260",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-02-25",
+          "item": "2 x tickets to Carabao Cup Final",
+          "provider": "English Football League",
+          "value": "£800",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2024-01-11",
+          "item": "London Government Dinner",
+          "provider": "Rt Hon Lord Mayor of London",
+          "value": "£35.85",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-12-23",
+          "item": "2 x tickets to Liverpool v Arsenal",
+          "provider": "Liverpool F.C.",
+          "value": "£120.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-11-05",
+          "item": "2 x tickets to Luton v Liverpool",
+          "provider": "Liverpool F.C.",
+          "value": "£120.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-10-15",
+          "item": "Two tickets for Madonna's concert at the O2",
+          "provider": "Live Nation Entertainment",
+          "value": "£800",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-09-30",
+          "item": "3 nights hotel accommodation 30 September - 3 October 2023",
+          "provider": "The Labour Party",
+          "value": "£237",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-09-17",
+          "item": "Return flights and hotel accommodation to promote trade and investment in London and participate in the UN Climate Ambition Summit. 17 - 20 September 2023 £2,466.70 flight, £2,408.42 accommodation",
+          "provider": "C40",
+          "value": "£4,875.12",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-09-14",
+          "item": "Vogue World London x 2 tickets",
+          "provider": "Vogue",
+          "value": "£800",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-07-08",
+          "item": "Bruce Springsteen reception 2 tickets for Bruce Springsteen Concert at Hyde Park",
+          "provider": "The Royal Docks",
+          "value": "£239.90",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-01-12",
+          "item": "The London Government Dinner - SK",
+          "provider": "The Rt Hon Lord Mayor of London",
+          "value": "£34.30",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2023-01-02",
+          "item": "2x tickets to Brentford v Liverpool",
+          "provider": "Brentford FC",
+          "value": "£150 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-11-03",
+          "item": "Train to St Austell for Anthropy conference",
+          "provider": "Greater London Authority",
+          "value": "£110.32",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/media/100291/download?attachment=#page=1"
+        },
+        {
+          "date": "2022-10-19",
+          "item": "Travel and accommodation at C40 Mayors Summit (19-22 October 2022)",
+          "provider": "C40",
+          "value": "£11,118.16 (travel) and £680 (hotel)",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-09-26",
+          "item": "2 nights hotel accommodation",
+          "provider": "Labour Party",
+          "value": "£158",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-07-31",
+          "item": "2 x tickets to UEFA Women’s Euro England v Germany",
+          "provider": "UEFA",
+          "value": "£199 per ticket plus hospitality - dinner and drinks, UEFA do not provide a value for this hospitality as it is not commercially available",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-06-05",
+          "item": "2 X tickets to The Platinum Pageant",
+          "provider": "HM The Queen",
+          "value": "The grandstand seating around Queen’s Victoria Memorial was allocated to trusted partner organisations. These tickets had no monetary value as they were allocated to named individuals in partner organisations and no tickets were sold for this event.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-06-04",
+          "item": "2 X tickets to Platinum Jubilee Concert",
+          "provider": "HM The Queen",
+          "value": "The grandstand seating around Queen’s Victoria Memorial was allocated to trusted partner organisations. These tickets had no monetary value as they were allocated to named individuals in partner organisations and no tickets were sold for this event.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-30",
+          "item": "London Government Dinner",
+          "provider": "City of London Corporation",
+          "value": "£35.54",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-28",
+          "item": "2 x tickets to 2022 UEFA Champions League Final",
+          "provider": "UEFA",
+          "value": "€690 per person",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-26",
+          "item": "2 x tickets to ABBA Voyage",
+          "provider": "ABBA Voyage",
+          "value": "£195 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-14",
+          "item": "1 x ticket to the FA Cup Final",
+          "provider": "The FA",
+          "value": "£282",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-11",
+          "item": "Los Angeles hotel for US trade mission",
+          "provider": "Greater London Authority",
+          "value": "£182.71",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/media/100291/download?attachment=#page=1"
+        },
+        {
+          "date": "2022-05-10",
+          "item": "Personalised San Francisco Giants Jersey and cap",
+          "provider": "San Francisco Giants",
+          "value": "£120",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-09",
+          "item": "Engraved baseball hat",
+          "provider": "Mayor League Baseball (MLB)",
+          "value": "£50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-09",
+          "item": "San Francisco hotel for US trade mission",
+          "provider": "Greater London Authority",
+          "value": "£374.82",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/media/100291/download?attachment=#page=1"
+        },
+        {
+          "date": "2022-05-08",
+          "item": "Travel to New York, San Francisco and Los Angeles. Start date: 8 May 2022. End date: 12 May 2022",
+          "provider": "United Airlines Inc",
+          "value": "£6,377",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-05-08",
+          "item": "Flight on US trade mission",
+          "provider": "Greater London Authority",
+          "value": "£254.76",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/media/100291/download?attachment=#page=1"
+        },
+        {
+          "date": "2022-05-07",
+          "item": "New York hotel for US trade mission",
+          "provider": "Greater London Authority",
+          "value": "£236.66",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/media/100291/download?attachment=#page=1"
+        },
+        {
+          "date": "2022-02-19",
+          "item": "1 x ticket to Amir Khan v Kell Brook",
+          "provider": "Amir Khan",
+          "value": "£999",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2022-02-19",
+          "item": "2 x tickets to Liverpool v Norwich City",
+          "provider": "Liverpool F.C.",
+          "value": "TBC",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-12-23",
+          "item": "Hamper",
+          "provider": "Serum Institute of India",
+          "value": "£500",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-12-23",
+          "item": "Hamper",
+          "provider": "The Hinduja Group",
+          "value": "£250",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-12-23",
+          "item": "Hamper",
+          "provider": "H.E. Mr Raffaele Trombetta - Italy's Ambassador to the UK",
+          "value": "£87",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-12-23",
+          "item": "Hamper",
+          "provider": "M. Jaafar Al-Sadr - Ambassador of the Republic of Iraq",
+          "value": "£50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-11-29",
+          "item": "2x tickets to The Fashion Awards 2021",
+          "provider": "British Fashion Council (BFC)",
+          "value": "£999 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-11-26",
+          "item": "2021 Booker Prize shortlist",
+          "provider": "Four Communications",
+          "value": "£83.34",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-11-07",
+          "item": "1 x ticket to West Ham v Liverpool",
+          "provider": "The MBS Group",
+          "value": "£150",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-10-18",
+          "item": "UK's Global Investment Summit Dinner",
+          "provider": "Department for International Trade and Department for Business, Energy and Industrial Strategy",
+          "value": "£250.00. Cost of hospitality not commercially available",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-10-06",
+          "item": "4 x tickets to BFI London Film Festival Opening Night",
+          "provider": "BFI",
+          "value": "£50 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-09-28",
+          "item": "2 x tickets to premiere of No Time to Die",
+          "provider": "Eon Productions Ltd",
+          "value": "£500 per ticket",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-09-04",
+          "item": "2 x tickets and hospitality to 4th Test, England v India 2021",
+          "provider": "Surrey County Cricket Club (SCCC)",
+          "value": "£149 per person",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-08-27",
+          "item": "1 x Ray-Ban sunglasses",
+          "provider": "Ray-Ban",
+          "value": "£100",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-08-18",
+          "item": "4 x tickets to Andrew Lloyd Webber's Cinderella",
+          "provider": "Really Useful Group Ltd",
+          "value": "£280",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-08-14",
+          "item": "2 x tickets to The Hundred, Oval Invincibles v London Spirit",
+          "provider": "Surrey County Cricket Club (SCCC)",
+          "value": "£149 per person",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-08-14",
+          "item": "2 x tickets and hospitality to AFC Wimbledon v Bolton Wanderers",
+          "provider": "AFC Wimbledon",
+          "value": "£150 inc VAT per person",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-07-21",
+          "item": "Book: London in Silence",
+          "provider": "Hugo Berman",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-07-11",
+          "item": "4 x tickets to EURO 2020 (Italy vs. England)",
+          "provider": "UEFA",
+          "value": "Ticket value of €945 per person plus hospitality. UEFA do not provide a value for this hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-07-10",
+          "item": "2 x Royal Box tickets to Wimbledon Women's Singles Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "£488.40 per person",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-07-07",
+          "item": "4 x tickets to EURO 2020 (England vs. Denmark)",
+          "provider": "UEFA",
+          "value": "Ticket value of €945 per person plus hospitality. UEFA do not provide a value for this hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-06-29",
+          "item": "4 x tickets to EURO 2020 (England vs. Germany)",
+          "provider": "UEFA",
+          "value": "Ticket value of €945 per person plus hospitality. UEFA do not provide a value for this hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-06-22",
+          "item": "1 x ticket to EURO 2020 (Czech Republic vs. England)",
+          "provider": "UEFA",
+          "value": "€185",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-06-18",
+          "item": "3 x tickets to EURO 2020 (England vs. Scotland)",
+          "provider": "UEFA",
+          "value": "Ticket value of €945 per person plus hospitality. UEFA do not provide a value for this hospitality as it is not commercially available.",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2021-05-19",
+          "item": "Train to York for mayoral visit",
+          "provider": "Greater London Authority",
+          "value": "£196.20",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/sadiq_khan_expenses_1_april_2021_to_31_jan_2022.pdf#page=1"
+        },
+        {
+          "date": "2021-05-19",
+          "item": "Train for Liverpool mayoral visit on 26 May",
+          "provider": "Greater London Authority",
+          "value": "£104.10",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/sadiq_khan_expenses_1_april_2021_to_31_jan_2022.pdf#page=1"
+        },
+        {
+          "date": "2021-05-17",
+          "item": "Book: Mildreds the Cookbook and Mildreds Meal Kit",
+          "provider": "Mildreds",
+          "value": "£65.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-07-14",
+          "item": "Hamper",
+          "provider": "Ms Catherine Colonna, Ambassador of France to the UK",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-06-18",
+          "item": "General de Gaulle memoirs and a decorative plate",
+          "provider": "Emmanuel Macron, President of France",
+          "value": "£517.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-02-19",
+          "item": "Personalised Crystal Palace F.C home shirt",
+          "provider": "Crystal Palace F.C (Palace for Life Foundation)",
+          "value": "£42.99",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-02-18",
+          "item": "Inbound only upgrade - Brussels to London - as consequence of change to train times",
+          "provider": "Eurostar",
+          "value": "£32.50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-01-31",
+          "item": "Artwork",
+          "provider": "London Communications Agency",
+          "value": "£250.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-01-29",
+          "item": "West Ham v Liverpool",
+          "provider": "E20 Stadium LLP",
+          "value": "£380.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-01-22",
+          "item": "PLIQO bag",
+          "provider": "Patrick Tatham, Director, PLIQO London Ltd",
+          "value": "£160.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-01-22",
+          "item": "Swarovski Crystal portrait",
+          "provider": "Syed Azmutullah",
+          "value": "£2000.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-01-16",
+          "item": "London Government Dinner",
+          "provider": "City of London Corporation",
+          "value": "£72.50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2020-01-09",
+          "item": "Hamper",
+          "provider": "M. Jaafar Al-Sadr - Ambassador of the Republic of Iraq",
+          "value": "£45.20",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-12-24",
+          "item": "Howard and Miller mantel clock",
+          "provider": "Mohamed Alabbar",
+          "value": "£1049.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-12-24",
+          "item": "Hamper",
+          "provider": "Dr Idris Zainuddin, President, Anjuman-e Burhani",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-12-23",
+          "item": "Two bottles of Helan Mountain wine, donated to charity",
+          "provider": "HE Ambassador Liu Xiaoming, Ambassador of China to the UK and Northern Ireland.",
+          "value": "£200.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-11-29",
+          "item": "Books: The Extraordinary Lives series",
+          "provider": "Penguin Random House",
+          "value": "£60.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-10-06",
+          "item": "One ticket to Oakland Raiders v Chicago Bears",
+          "provider": "The National Football League (NFL)",
+          "value": "£779.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-09-21",
+          "item": "Accommodation at Labour Party conference",
+          "provider": "The Labour Party",
+          "value": "£600.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-09-21",
+          "item": "Conference pass",
+          "provider": "The Labour Party",
+          "value": "£175.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-09-01",
+          "item": "Overnight accommodation and breakfast - Mercure Warsaw Grand, WWII Commemoration event",
+          "provider": "Warsaw City Hall",
+          "value": "£82.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-08-31",
+          "item": "1 x night accommodation including breakfast - Radisson Hotel & Suites, Gdansk",
+          "provider": "Gdansk City Hall",
+          "value": "£132.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-07-14",
+          "item": "General admission tickets to ICC Cricket World Cup Final 2019 - New Zealand vs England 2 x tickets",
+          "provider": "International Cricket Council (ICC)",
+          "value": "£590.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-07-08",
+          "item": "Dinner",
+          "provider": "Middle Temple",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-29",
+          "item": "New York Yankees vs Boston Red Sox 2 x tickets",
+          "provider": "Major League Baseball (MLB)",
+          "value": "£990.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-28",
+          "item": "Decorative plate",
+          "provider": "Zoran Jankovi, Mayor of Ljubljana",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-19",
+          "item": "Personalised water bottle",
+          "provider": "Refill",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-11",
+          "item": "Football Top, Vase, Tie, Pin and Scarf",
+          "provider": "Mansur Yavas, Mayor of Ankara",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-09",
+          "item": "India vs. Australia hospitality",
+          "provider": "Surrey County Cricket Club",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-04",
+          "item": "Book: The New Londoners",
+          "provider": "The Migration Museum",
+          "value": "£35.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-01",
+          "item": "2 x one-way tickets from Madrid, Spain - London, UK",
+          "provider": "Liverpool F.C",
+          "value": "£200.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-06-01",
+          "item": "2019 UEFA Champions League Final - Tottenham Hotspur vs. Liverpool, 2 x tickets",
+          "provider": "UEFA",
+          "value": "£1200.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-05-02",
+          "item": "Yeon by Listen Communication",
+          "provider": "Won-Soon Park, Mayor of Seoul",
+          "value": "£140.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-04-14",
+          "item": "Artwork",
+          "provider": "Inkquisitive Illustration",
+          "value": "£200.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-04-03",
+          "item": "2 x tickets to football match - Tottenham Hotspurs vs. Crystal Palace",
+          "provider": "Tottenham Hotspur F.C",
+          "value": "£400.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-02-04",
+          "item": "2 x tickets to a football game; West Ham vs. Liverpool",
+          "provider": "West Ham F.C",
+          "value": "£400.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2019-01-10",
+          "item": "London Government Dinner",
+          "provider": "City of London Corporation",
+          "value": "£33.18",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-12-21",
+          "item": "2 x bottles of Louis Latour Pouilly-Fuisse",
+          "provider": "HE Ambassador Liu Xiaoming, Ambassador of China to the UK",
+          "value": "£45.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-12-21",
+          "item": "Hamper - The East India Company",
+          "provider": "HE Mr Yousef Ali Al-Khater, Ambassador of the State of Qatar to the United Kingdom, Ireland and Iceland",
+          "value": "£107.61",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-12-06",
+          "item": "Irish Vapodri SS Home Pro Jersey",
+          "provider": "Anne O'Leary, CEO of Vodafone Ireland",
+          "value": "£70.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-11-28",
+          "item": "Book: Islamic Art and Florence from the Medici to the 20th Century and a Marzocco sculpture",
+          "provider": "Dario Nardella, Mayor of Florence",
+          "value": "£60.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-11-16",
+          "item": "Book: Town Hall - Buildings, people and power: 1",
+          "provider": "Dawn Reeves/Shared Press",
+          "value": "£26.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-11-13",
+          "item": "England Vapodri SS Home Pro Jersey",
+          "provider": "O2",
+          "value": "£70.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-10-28",
+          "item": "1 ticket to Philadelphia Eagles v Jacksonville Jaguars and a personalised jersey",
+          "provider": "The National Football League (NFL)",
+          "value": "£768.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-09-22",
+          "item": "Liverpool v Southampton",
+          "provider": "Liverpool F.C.",
+          "value": "£1464.10",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-09-22",
+          "item": "Accommodation at Labour Party Conference",
+          "provider": "The Labour Party",
+          "value": "£600.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-09-22",
+          "item": "Conference pass",
+          "provider": "The Labour Party",
+          "value": "£175.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-09-14",
+          "item": "Book: The Indian Empire at War",
+          "provider": "George Morton-Jack",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-07-15",
+          "item": "2 x tickets to Wimbledon Men's Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "£2928.20",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-07-03",
+          "item": "Miguel Bustos serigraphy and ornament of a dove",
+          "provider": "Ada Colau, Mayor of Barcelona",
+          "value": "£125.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-06-06",
+          "item": "Porcelain Bear",
+          "provider": "Michael Muller, Governing Mayor of Berlin",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-05-16",
+          "item": "Leach's Big Ben Ultralite Vented Height Safety Helmet and a Parker pen",
+          "provider": "Russell Tennent - General Manager, Leach's",
+          "value": "£75.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-05-15",
+          "item": "Mother-of-pearl inlaid lacquer plate feauturing Western Hills after snow",
+          "provider": "Party Secretary Cai Qi",
+          "value": "£225.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-04-18",
+          "item": "Book:Ottawa II Canada by William P. McElligott",
+          "provider": "Justin Trudeau, Prime Minister of Canada",
+          "value": "£35.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-04-18",
+          "item": "Book: Marae Te Tatau Pounamu: A journey Around New Zealand's Meeting Houses by Muru, Robin and Sam Walters",
+          "provider": "Jacinda Arden - Prime Minister of New Zealand",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-03-30",
+          "item": "Engraved cufflinks",
+          "provider": "Ian Rush",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-03-10",
+          "item": "Two nights' accommodation in the Sheraton Hotel, Austin",
+          "provider": "South by Southwest (SXSW) Conference and Festivals",
+          "value": "£435.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-03-10",
+          "item": "Return flight (economy class) with British Airways from London to Austin, Texas",
+          "provider": "South by Southwest (SXSW) Conference and Festivals",
+          "value": "£880.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-03-08",
+          "item": "London Assembly paperweight and M&S chocolates",
+          "provider": "Jennette Arnold OBE AM",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-03-02",
+          "item": "Pepper mill and 2 Smiggle pencil cases",
+          "provider": "Rt Hon The Lord Mayor, Alderman Charles Bowman",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-02-21",
+          "item": "4 tickets to the BRIT Awards",
+          "provider": "BRIT Awards Ltd",
+          "value": "£2326.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-01-11",
+          "item": "London Government Dinner",
+          "provider": "City of London Corporation",
+          "value": "£65.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2018-01-03",
+          "item": "Venlo Company Grand Dresser Valet",
+          "provider": "Mohamed Alabbar",
+          "value": "£250.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-28",
+          "item": "Hamper",
+          "provider": "HE Dr Salih Hussain Ali - Ambassador of the Republic of Iraq to the UK",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-28",
+          "item": "Book: Art of the Middle East - Modern and contemporary art of the Arab world and Iran",
+          "provider": "Saeb Eigner",
+          "value": "£34.95",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-21",
+          "item": "2 tickets to Hamilton Opening Night Performance",
+          "provider": "Cameron Mackintosh Limited",
+          "value": "£400.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-20",
+          "item": "2 bottles of Puligny-Montrachet 2014 Doudet-Naudin",
+          "provider": "HE Ambassador Liu Xiaoming, Ambassador of China to the UK",
+          "value": "£97.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-20",
+          "item": "Ravissant silver plated box",
+          "provider": "Karan Virwani, Director WeWork India",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-19",
+          "item": "Hamper - The East India Company",
+          "provider": "HE Mr Yousef Ali Al-Khater, Ambassador of the State of Qatar to the United Kingdom",
+          "value": "£55.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-18",
+          "item": "Satya Paul tie, handkerchief and Moet & Chandon Champagne",
+          "provider": "HE Mr Y K Sinha, High Commissioner of India",
+          "value": "£70.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-10",
+          "item": "Set of four Hidden London mugs",
+          "provider": "Sam Mullins - Director, London Transport Musuem",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-08",
+          "item": "Dinner",
+          "provider": "Chief Minister of Sindh",
+          "value": "£35.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-08",
+          "item": "Signed English Willow cricket bat Malik Tiger",
+          "provider": "British Council's DOSTI Cricket project",
+          "value": "£115.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-07",
+          "item": "One night's accommodation and breakfast at the British Deputy High Commissioner's residence in Karachi",
+          "provider": "British Deputy High Commissioner Karachi",
+          "value": "£79.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-06",
+          "item": "Dinner",
+          "provider": "Mayor of Lahore",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-06",
+          "item": "One night's accommodation and breakfast at Serena hotel in Islamabad",
+          "provider": "Government of Pakistan",
+          "value": "£206.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-12-05",
+          "item": "Dinner",
+          "provider": "Chief Minister of the State of Punjab (India)",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-11-12",
+          "item": "6 tickets to MTV Europe Music Awards",
+          "provider": "MTV",
+          "value": "£360.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-11-10",
+          "item": "Complimentary Indian Visa",
+          "provider": "Indian High Commission",
+          "value": "£167.52",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-11-09",
+          "item": "Dinner",
+          "provider": "Ruth and Richard Rogers",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-11-06",
+          "item": "2 tickets to Dua Lipa concert",
+          "provider": "Live Nation UK",
+          "value": "£80.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-10-29",
+          "item": "2 tickets to Minnesota Vikings v Cleveland Browns",
+          "provider": "The National Football League (NFL)",
+          "value": "£280.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-10-23",
+          "item": "Inbound journey upgrade",
+          "provider": "Eurostar",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-10-23",
+          "item": "Skateboard",
+          "provider": "Eric Garcetti, Mayor of LA",
+          "value": "£55.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-10-02",
+          "item": "Lunch",
+          "provider": "Community Security Trust",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-09-18",
+          "item": "Dinner",
+          "provider": "London Design Festival",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-09-05",
+          "item": "Suit and accessories",
+          "provider": "Hugo Boss UK",
+          "value": "£1400.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-09-05",
+          "item": "Dinner and hamper",
+          "provider": "GQ",
+          "value": "£1500.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-08-19",
+          "item": "Personalised Verona home jersey",
+          "provider": "Hellas Verona F.C",
+          "value": "£31.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-08-14",
+          "item": "3 boxes of mangoes",
+          "provider": "Muhammad Shahbaz Sharif, Chief Minister Punjab Pakistan",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-08-12",
+          "item": "Watford v Liverpool",
+          "provider": "Liverpool FC",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-08-01",
+          "item": "Framed model of MBPJ building, pen and notes holder and a book of awards and recognitions.",
+          "provider": "Datuk Bandar Majlis Bandaraya Petaling Jaya, Mayor Petaling Jaya City Council, Malaysia",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-07-17",
+          "item": "Chicago cubs hooded jacket and cap",
+          "provider": "Rahm Emanuel, Mayor of Chicago",
+          "value": "£130.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-07-16",
+          "item": "2 tickets to Wimbledon Men's Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "£8500.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-07-14",
+          "item": "Tie, Fairtrade chocolate and Nordic honey",
+          "provider": "Mr Lauri Bambus, Ambassador of Estonia",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-07-10",
+          "item": "Framed artwork",
+          "provider": "Mayor of Shanghai",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-07-04",
+          "item": "Personalised Adidas football boots",
+          "provider": "TUFF Football Community (TUFF FC)",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-06-30",
+          "item": "Lego Creator Expert London Bus",
+          "provider": "The LEGO Group, UK London Leicester Square store",
+          "value": "£109.99",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-04-29",
+          "item": "2 tickets to Anthony Joshua vs. Wladimir Klitschko",
+          "provider": "The FA",
+          "value": "£2000.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-04-20",
+          "item": "Dinner",
+          "provider": "Fortnum and Mason",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-04-03",
+          "item": "Ceramic map",
+          "provider": "Mr Won Soon Park, Mayor of Seoul",
+          "value": "£106.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-03-09",
+          "item": "Lunch and complimentary merchandise",
+          "provider": "The Lalit Hotel",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-03-08",
+          "item": "Dinner",
+          "provider": "The Outbound Trust",
+          "value": "£200.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-03-03",
+          "item": "Book: National Geographic Greatest Landscapes",
+          "provider": "Marc Benioff - Chairman and CEO Salesforce",
+          "value": "£35.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-23",
+          "item": "Book: Being Mankind Volume 1",
+          "provider": "Darshan Sanghrajka - Founder and CEO of Super Being Labs",
+          "value": "£35.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-22",
+          "item": "5 tickets to the BRIT Awards",
+          "provider": "BRIT Awards Ltd",
+          "value": "£2490.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-16",
+          "item": "Hamper",
+          "provider": "Dr Idris Zainuddin, President, Anjuman-e Burhani",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-15",
+          "item": "NME Awards",
+          "provider": "NME",
+          "value": "£70.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-13",
+          "item": "Book: The Children of London",
+          "provider": "Richard Bradbury",
+          "value": "£149.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-10",
+          "item": "Hamper",
+          "provider": "Mohamed Alabbar",
+          "value": "£150.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-09",
+          "item": "Inaugural Brexit Expert Advisory Panel Lunch",
+          "provider": "Canary Wharf Group",
+          "value": "£70.35",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-02-02",
+          "item": "Book: Calatrava",
+          "provider": "Santiago Calatrava",
+          "value": "£500.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-25",
+          "item": "Framed and signed photograph of Muhammad Ali",
+          "provider": "Muhammad Ali Center/Mayor of Louisville",
+          "value": "£1500.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-19",
+          "item": "Lunch",
+          "provider": "Salesforce",
+          "value": "£77.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-18",
+          "item": "Dinner",
+          "provider": "Morgan Stanley",
+          "value": "£77.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-13",
+          "item": "Manuka Premium Honey Pot",
+          "provider": "Rt Hon Bill English - Prime Minister of New Zealand",
+          "value": "£35.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-12",
+          "item": "London Government Dinner",
+          "provider": "City of London Corporation",
+          "value": "£65.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-06",
+          "item": "Book - The Shahanameh, Jacksonville Jaguars personalised jersey and helmet",
+          "provider": "Shahid Khan",
+          "value": "£510.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2017-01-06",
+          "item": "Guitar signed by Buddy Guy",
+          "provider": "Mayor of Chicago",
+          "value": "£650.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-12-21",
+          "item": "Vax Air Pure 300",
+          "provider": "Vax UK",
+          "value": "£250.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-12-10",
+          "item": "6 tickets to Polka Theatre's Winter production",
+          "provider": "Polka Theatre",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-12-08",
+          "item": "2 tickets to ES Film Awards Dinner",
+          "provider": "Evening Standard",
+          "value": "£70.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-11-17",
+          "item": "Lego Mosaic Maker",
+          "provider": "Lego Group",
+          "value": "£99.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-11-13",
+          "item": "2 tickets to ES Theatre Awards Dinner",
+          "provider": "Evening Standard",
+          "value": "£70.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-11-11",
+          "item": "2 tickets to England vs Scotland",
+          "provider": "The Football Association (FA)",
+          "value": "£370.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-11-04",
+          "item": "Converse trainers",
+          "provider": "The 100 Club",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-10-27",
+          "item": "City of London Policy Dinner",
+          "provider": "City of London Corporation",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-10-26",
+          "item": "Dinner",
+          "provider": "Chief Rabbi - Ephraim Mirvis",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-10-23",
+          "item": "2 tickets to NY Giants v LA Rams",
+          "provider": "The National Football League (NFL)",
+          "value": "£398.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-29",
+          "item": "Be Open merchandise",
+          "provider": "Be Open",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-21",
+          "item": "Acrylic plaque and flag",
+          "provider": "UEFA",
+          "value": "£60.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-19",
+          "item": "Cufflinks and commemorative medal",
+          "provider": "Thomas Farley, NYSE",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-18",
+          "item": "Personalised Mets baseball jersey, caps and baseball",
+          "provider": "Commissioner Manfred (MLB)",
+          "value": "£180.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-18",
+          "item": "Dinner",
+          "provider": "Mayor of New York",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-16",
+          "item": "Dinner and record signed by Buddy Guy",
+          "provider": "Mayor of Chicago",
+          "value": "£80.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-16",
+          "item": "Book- Boxed: A visual history and the art of boxing",
+          "provider": "Mo Khan",
+          "value": "£39.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-15",
+          "item": "Model plane",
+          "provider": "Bombardier",
+          "value": "£100.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-15",
+          "item": "Dinner",
+          "provider": "Chicago Council on Global Affairs",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-14",
+          "item": "One nights accommodation",
+          "provider": "The Canadian Government",
+          "value": "£148.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-14",
+          "item": "Scarf",
+          "provider": "Mayor of Montreal",
+          "value": "£25.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-09",
+          "item": "A book and Jimu Robot",
+          "provider": "Mayor of Shenzen",
+          "value": "£180.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-07",
+          "item": "Framed front page and hospitality",
+          "provider": "Evening Standard",
+          "value": "£55.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-06",
+          "item": "Suit and accessories",
+          "provider": "Hugo Boss UK",
+          "value": "£1103.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-05",
+          "item": "Dinner",
+          "provider": "Lloyds",
+          "value": "£80.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-05",
+          "item": "Hamper and Dinner",
+          "provider": "GQ",
+          "value": "£2000.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-02",
+          "item": "Framed Artwork",
+          "provider": "London Communications",
+          "value": "£250.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-09-02",
+          "item": "2 books and a framed photo",
+          "provider": "Office of Mayor Hidalgo, Mayor of Paris",
+          "value": "£400.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-08-31",
+          "item": "Lunch",
+          "provider": "News UK",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-08-30",
+          "item": "Return travel to Birmingham",
+          "provider": "BBC",
+          "value": "£52.50",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-08-29",
+          "item": "3 boxes of mangoes",
+          "provider": "Muhammad Shahbaz Sharif, Chief Minister Punjab Pakistan",
+          "value": "£30.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-08-17",
+          "item": "13 Books",
+          "provider": "Four Colman Getty on behalf of the Booker Prize Foundation",
+          "value": "£182.87",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-08-15",
+          "item": "2 tickets to The Deep Blue Sea",
+          "provider": "The National Theatre",
+          "value": "£104.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-08-02",
+          "item": "Glass crystal of The Rock of Gibraltar",
+          "provider": "Chief Minister of Gibraltar, Fabian Picardo",
+          "value": "£40.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-07-30",
+          "item": "4 tickets to Harry Potter and the Cursed Child",
+          "provider": "Warner Bros UK",
+          "value": "£500.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-07-29",
+          "item": "2 tickets to BBC Proms",
+          "provider": "BBC",
+          "value": "£120.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-07-10",
+          "item": "2 tickets to Wimbledon Men's Final",
+          "provider": "All England Lawn Tennis and Croquet Club (AELTC)",
+          "value": "£1000.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-07-10",
+          "item": "2 tickets to Stevie Wonder",
+          "provider": "AEG Europe",
+          "value": "£250.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-07-02",
+          "item": "4 tickets to Florence and the Machine",
+          "provider": "The Royal Parks",
+          "value": "£400.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-07-01",
+          "item": "Quran stand",
+          "provider": "Tan Sri Dato' AZman Mokthar",
+          "value": "£150.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-06-17",
+          "item": "Dinner",
+          "provider": "George Soros",
+          "value": "£50.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-06-11",
+          "item": "5 tickets to the Capital FM Summertime Ball",
+          "provider": "Global Radio",
+          "value": "£250.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-06-03",
+          "item": "Clothing accessories",
+          "provider": "Giorgio Armani S.p.A",
+          "value": "£1200.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        },
+        {
+          "date": "2016-05-11",
+          "item": "Pen and ornament from Paris",
+          "provider": "Office of Mayor Hidalgo, Mayor of Paris",
+          "value": "£286.00",
+          "source": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/gifts-hospitality",
+          "kind": "Declared gift, hospitality or travel",
+          "status": "Value as declared; check source reason and acceptance"
+        }
+      ],
+      "coverage": "269 dated gift and hospitality lines visible in the official City Hall register from May 2016 to November 2026. Values retain their published basis (including estimates and per-ticket values); see source for reasons. The separate expenses archive is linked, not summed. Seven separately reviewed approved GLA expense lines from 2021–23 are shown alongside them, clearly distinguished."
+    },
+    "burnham": {
+      "name": "Andy Burnham",
+      "office": "Former Mayor of Greater Manchester (2017–2026)",
+      "memberId": "1427",
+      "sources": [
+        [
+          "Mayor’s gifts, hospitality and campaign declarations",
+          "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        ],
+        [
+          "Annual accounts archive",
+          "https://www.greatermanchester-ca.gov.uk/who-we-are/accounts-transparency-and-governance/gmca-accounts-archive/"
+        ],
+        [
+          "Official parliamentary interests",
+          "https://members.parliament.uk/member/1427/registeredinterests"
+        ],
+        [
+          "No. 10 gifts disclosure",
+          "https://www.gov.uk/csv-preview/6b0809811467fac8f01bd74f/Gifts_Split_by_No10.csv"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2026-06-18",
+          "item": "Mayoral campaign donation",
+          "provider": "David Blunkett",
+          "value": "£2,000",
+          "kind": "Campaign funding",
+          "status": "Declared in mayoral register; not a public expense",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2026-06-18",
+          "item": "Mayoral campaign donation",
+          "provider": "Shalina Arora",
+          "value": "£10,000",
+          "kind": "Campaign funding",
+          "status": "Declared in mayoral register; not a public expense",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2026-06-18",
+          "item": "Mayoral campaign donation",
+          "provider": "Fire Brigades Union (National)",
+          "value": "£5,000",
+          "kind": "Campaign funding",
+          "status": "Declared in mayoral register; not a public expense",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2026-06-18",
+          "item": "Mayoral campaign donation",
+          "provider": "Fire Brigades Union (Regional)",
+          "value": "£5,000",
+          "kind": "Campaign funding",
+          "status": "Declared in mayoral register; not a public expense",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2026-06-18",
+          "item": "Mayoral campaign donation",
+          "provider": "Communication Workers Union",
+          "value": "£5,000",
+          "kind": "Campaign funding",
+          "status": "Declared in mayoral register; not a public expense",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2026-03-14",
+          "item": "Conference speaker travel and lodging",
+          "provider": "Alliance Party of Northern Ireland",
+          "value": "£431",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Travel and accommodation funded by organiser",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2026-02-28",
+          "item": "Two BRIT Awards table tickets",
+          "provider": "Sony Music Entertainment UK",
+          "value": "£3,800",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Declared for mayor and spouse",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-10-31",
+          "item": "Theos lecture speaker fee",
+          "provider": "British and Foreign Bible Society",
+          "value": "£1,000",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Donated to GM Mayor’s Charity",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-10-22",
+          "item": "Hamper and tea set",
+          "provider": "Ambassador of Qatar",
+          "value": "£340",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "For charity raffle",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-09-20",
+          "item": "Liverpool v Everton ticket with hospitality",
+          "provider": "The Sovini Group",
+          "value": "£228",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-08-04",
+          "item": "Two Hundred cricket tickets",
+          "provider": "Old Trafford Cricket",
+          "value": "£458",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-06-28",
+          "item": "Glastonbury accommodation for two",
+          "provider": "PRS for Music Ltd",
+          "value": "£1,000",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-06-28",
+          "item": "Four Glastonbury tickets",
+          "provider": "Leftfield, Glastonbury",
+          "value": "£1,520",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted; speaking at event",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2025-06-05",
+          "item": "Two Massive Attack tickets",
+          "provider": "SJM Concerts",
+          "value": "£105",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-11-15",
+          "item": "Four Courteeners tickets",
+          "provider": "Chris Oglesby, Bruntwood",
+          "value": "£440",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-11-11",
+          "item": "Four MTV EMA tickets",
+          "provider": "Two from Bev Craig’s office; two family tickets/hospitality",
+          "value": "£800",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-09-15",
+          "item": "Four Davis Cup tickets",
+          "provider": "Lawn Tennis Association",
+          "value": "£1,080",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-07-14",
+          "item": "Euro football final ticket",
+          "provider": "Brian Kennedy",
+          "value": "£5,000",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-07-04",
+          "item": "Election night appearance fee",
+          "provider": "Sky News",
+          "value": "£10,000",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Donated to GM Mayor’s Charity",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-06-28",
+          "item": "Two Glastonbury tickets",
+          "provider": "Leftfield, Glastonbury",
+          "value": "£720",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted; speaking at event",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-06-25",
+          "item": "Gardening outerwear and book",
+          "provider": "Mad About Land",
+          "value": "£137.87",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-05-12",
+          "item": "Manchester United v Arsenal ticket",
+          "provider": "Manchester United",
+          "value": "£315",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2024-03-09",
+          "item": "Manchester United v Everton ticket",
+          "provider": "Paul Dennett, Salford City Mayor",
+          "value": "£315",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2023-07-21",
+          "item": "Ashes cricket ticket",
+          "provider": "Chair and President, Old Trafford Cricket Ground",
+          "value": "£599",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2023-06-03",
+          "item": "Two FA Cup Final tickets",
+          "provider": "Football Association",
+          "value": "£800",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Acceptance not stated",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2023-01-16",
+          "item": "Three pairs of trainers",
+          "provider": "Adidas",
+          "value": "£150",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2022-08-17",
+          "item": "Two England v South Africa cricket tickets",
+          "provider": "England and Wales Cricket Board",
+          "value": "£500",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Declined; not received",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2022-07-22",
+          "item": "Two Women’s Euro quarter-final tickets",
+          "provider": "UEFA (as described in register)",
+          "value": "£500",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        },
+        {
+          "date": "2022-07-06",
+          "item": "Two Women’s Euro opening match tickets",
+          "provider": "The FA",
+          "value": "£500",
+          "kind": "Declared remuneration, gift, hospitality or travel",
+          "status": "Accepted",
+          "source": "https://democracy.greatermanchester-ca.gov.uk/mgListGifts.aspx?ACT=Find&DR=02%2F10%2F2011-01%2F10%2F2027&RPID=0&UID=120&XXR=0"
+        }
+      ],
+      "coverage": "29 reviewed GMCA register rows, from July 2022 to June 2026; the full original register is linked. Annual mayoral remuneration and rounded expenses are separate from declarations and parliamentary costs."
+    },
+    "boris": {
+      "name": "Boris Johnson",
+      "office": "Former Mayor of London (2008–2016)",
+      "memberId": "1423",
+      "sources": [
+        [
+          "Published mayoral expenses archive",
+          "https://www.london.gov.uk/boris-johnson/register-of-interests/boris-johnson-mp-past-staff-expenses"
+        ],
+        [
+          "Former mayor’s profile and registers",
+          "https://www.london.gov.uk/boris-johnson"
+        ],
+        [
+          "Commons interests register, 30 May 2023",
+          "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        ],
+        [
+          "Official IPSA profile",
+          "https://www.theipsa.org.uk/mp-staffing-business-costs/your-mp/boris-johnson/1423"
+        ]
+      ],
+      "rows": [
+        {
+          "date": "2023-04-05",
+          "item": "Book royalties",
+          "provider": "Hodder and Stoughton UK",
+          "value": "£2,590.85",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2023-03-14",
+          "item": "Book royalties",
+          "provider": "Hodder and Stoughton UK",
+          "value": "£673.11",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2023-03-13",
+          "item": "Speaking engagement",
+          "provider": "Kessler Topaz Meltzer & Check LLP",
+          "value": "£266,031.60",
+          "kind": "Parliamentary outside earnings",
+          "status": "£186,359.03 deducted against previously declared advance; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2023-03-06",
+          "item": "Speaking engagement",
+          "provider": "Brand Finance PLC",
+          "value": "£261,596",
+          "kind": "Parliamentary outside earnings",
+          "status": "£183,246 deducted against previously declared advance; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2023-01-13",
+          "item": "Speaking engagement in Singapore",
+          "provider": "Bloomberg Singapore",
+          "value": "£246,406.57",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received; transport and lodging also supplied for speaker and two staff; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2023-01-03",
+          "item": "Advance for speaking engagements",
+          "provider": "Harry Walker Agency",
+          "value": "£2,488,387.53",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received advance; later speaking payments can offset it; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2022-10-05",
+          "item": "Book royalties",
+          "provider": "Hodder and Stoughton UK",
+          "value": "£1,771.82",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2022-08-10",
+          "item": "Book royalties",
+          "provider": "Hodder and Stoughton UK",
+          "value": "£519.69",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2022-07-12",
+          "item": "Book royalties",
+          "provider": "Hodder and Stoughton UK",
+          "value": "£439.82",
+          "kind": "Parliamentary outside earnings",
+          "status": "Received; not a public expense",
+          "source": "https://publications.parliament.uk/pa/cm/cmregmem/230530/johnson_boris.htm"
+        },
+        {
+          "date": "2015-11-08",
+          "item": "Flight to Tel Aviv",
+          "provider": "Greater London Authority",
+          "value": "£2,566.46",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_23_feb_16.pdf#page=1"
+        },
+        {
+          "date": "2015-10-15",
+          "item": "Eurostar to Paris for climate programme",
+          "provider": "Greater London Authority",
+          "value": "£105.00",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_23_feb_16.pdf#page=1"
+        },
+        {
+          "date": "2015-10-15",
+          "item": "Tokyo accommodation",
+          "provider": "Greater London Authority",
+          "value": "£437.10",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_23_feb_16.pdf#page=1"
+        },
+        {
+          "date": "2015-10-15",
+          "item": "International telephone call for media interviews",
+          "provider": "Greater London Authority",
+          "value": "£31.10",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_23_feb_16.pdf#page=1"
+        },
+        {
+          "date": "2015-10-11",
+          "item": "Flight to Tokyo for trade and investment visit",
+          "provider": "Greater London Authority",
+          "value": "£3,651.00",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_23_feb_16.pdf#page=1"
+        },
+        {
+          "date": "2015-02-17",
+          "item": "Bus hire for US delegation",
+          "provider": "Greater London Authority",
+          "value": "£631.32",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2015-02-13",
+          "item": "Washington DC accommodation",
+          "provider": "Greater London Authority",
+          "value": "£176.03",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2015-02-10",
+          "item": "New York accommodation, 10–12 February",
+          "provider": "Greater London Authority",
+          "value": "£241.00",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2015-02-08",
+          "item": "London to Boston flight for mayoral US visit",
+          "provider": "Greater London Authority",
+          "value": "£357.16",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2015-02-08",
+          "item": "Return flight from New York",
+          "provider": "Greater London Authority",
+          "value": "£283.40",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2015-01-22",
+          "item": "Boston hotel for mayoral visit",
+          "provider": "Greater London Authority",
+          "value": "£211.38",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2014-12-09",
+          "item": "Lunch with Environment Secretary on air quality",
+          "provider": "Greater London Authority",
+          "value": "£52.09",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2014-11-26",
+          "item": "Flight to Singapore for mayoral trade visit",
+          "provider": "Greater London Authority",
+          "value": "£6,441.16",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2014-07-31",
+          "item": "Flight to Warsaw for uprising anniversary events",
+          "provider": "Greater London Authority",
+          "value": "£248.96",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        },
+        {
+          "date": "2014-07-31",
+          "item": "Hotel in Warsaw",
+          "provider": "Greater London Authority",
+          "value": "£165.50",
+          "kind": "Approved GLA expense",
+          "status": "Published approved expense; date as shown in source",
+          "source": "https://www.london.gov.uk/sites/default/files/b_johnson_expenses_to_31_march_15.pdf#page=1"
+        }
+      ],
+      "coverage": "15 itemised GLA expenses from the reviewed 2014–15 and 2015–16 returns, and nine outside earnings entries from the 30 May 2023 Commons register. These are selected rows: the linked GLA archive covers eight years (2008–16). Do not add gross speaking advances and subsequent offsets."
+    }
+  }
+}

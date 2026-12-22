@@ -1,4 +1,4 @@
-import {siteConfig,donationLink,donationWidgetLink,correctionLink} from './site-config.mjs?v=2.2.4&ui=10';
+import {siteConfig,donationLink,donationWidgetLink,correctionLink} from './site-config.mjs?v=2.2.5&ui=11';
 const url=donationLink(siteConfig.donationUrl);
 const widgetUrl=donationWidgetLink(siteConfig.donationUrl);
 let dialog,frame;

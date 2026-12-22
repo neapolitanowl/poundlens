@@ -1,12 +1,12 @@
 import {humanDate} from './reading-format.mjs';
-import {historyEntries,readHistory,yearOfDate} from './public-history.mjs?v=2.2.4&ui=10';
-import {shareMarkup} from './share.mjs?v=2.2.4&ui=10';
-import {spendingUnit} from './reader-model.mjs?v=2.2.4&ui=10';
-import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.2.4&ui=10';
-import './support.mjs?v=2.2.4&ui=10';
-import {evidence,officialCaseUrl} from './evidence.mjs?v=2.2.4&ui=10';
-import {sharedCases,statements} from './editorial.mjs?v=2.2.4&ui=10';
-import {csv} from './model.mjs?v=2.2.4&ui=10';
+import {historyEntries,readHistory,yearOfDate} from './public-history.mjs?v=2.2.5&ui=11';
+import {shareMarkup} from './share.mjs?v=2.2.5&ui=11';
+import {spendingUnit} from './reader-model.mjs?v=2.2.5&ui=11';
+import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.2.5&ui=11';
+import './support.mjs?v=2.2.5&ui=11';
+import {evidence,officialCaseUrl} from './evidence.mjs?v=2.2.5&ui=11';
+import {sharedCases,statements} from './editorial.mjs?v=2.2.5&ui=11';
+import {csv} from './model.mjs?v=2.2.5&ui=11';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const linkContractSearch=n=>'<a href="records.html?'+esc(new URLSearchParams({view:'contracts',q:n}))+'">Search contract notices (not proof of identity)</a>';
@@ -33,7 +33,7 @@ const donorBackgroundSource={'Lord David Sainsbury':['https://members.parliament
 const nameKey=n=>String(n).trim().toLocaleLowerCase('en-GB');
 const sameNameAwards=n=>contracts?.rows.filter(r=>r.suppliers.some(s=>nameKey(s)===nameKey(n)))??[];
 const cache=new Map();
-async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=2.2.4');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
+async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=2.2.5');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
 const sources={
  departments:'Public spending · financial-year totals, not individual payments or dates. Departmental totals use HM Treasury’s Total Managed Expenditure accounting framework. They include accounting changes, not just cash paid out. Other expenditure is separate; do not add these figures to the government functions or MPs’ expenses.',
  councils:'Public spending · English local authorities only. Net revenue service spending after certain income offsets, not capital expenditure or all council spending. Compare authorities of the same type. Some authorities did not return data; missing is not zero. A negative figure may reflect net income.',
@@ -84,7 +84,7 @@ function render(){
   items=set.filter(r=>match(r.name+' '+authorityType(r.type)+' '+r.ons)).map(r=>({v:r.values[i],cells:[(/^E\d{8}$/.test(r.ons)?'<a href="councils.html?'+esc(new URLSearchParams({council:r.ons,year:y}))+'">'+esc(r.name)+'</a>':esc(r.name)),esc(authorityType(r.type)),compactPounds(r.values[i]),r.certification==='Y'?'Yes':r.certification==='N'?'No':'Not stated'],csv:[r.name,authorityType(r.type),r.values[i],r.certification,r.ons,y,data.labels[i],data.years[y].source]}));
  }else if(kind==='contracts'){
   columns=['Award notice / buyer','Recipient(s)','Reported award value (not payment)','Notice date / status'];
-  items=data.rows.filter(r=>(!y||yearOfDate(r.noticeDate)===y)&&(!m||r.source===m)&&match([r.title,r.buyer,...r.suppliers,r.ocid].join(' '))).map(r=>({v:r.noticeDate,cells:[ext(r.url,r.title)+'<span class="member-seat">'+esc(r.buyer)+' · '+esc(r.source)+'</span>',r.suppliers.map(esc).join('<br>'),amount(r.amount,r.currency),esc(r.noticeDate)+'<span class="member-seat">'+esc(r.status)+'</span>'],csv:[r.title,r.buyer,r.suppliers.join('; '),r.amount,r.currency,r.noticeDate,r.status,r.url]}));
+  items=data.rows.filter(r=>(!y||yearOfDate(r.noticeDate)===y)&&(!m||r.source===m)&&match([r.title,r.buyer,...r.suppliers,r.ocid].join(' '))).map(r=>({v:r.noticeDate,cells:[ext(r.url,r.title)+'<span class="member-seat">'+esc(r.buyer)+' · '+esc(r.source)+'</span>',r.suppliers.map(n=>esc(n)+' · <a href="connections.html?'+esc(new URLSearchParams({q:n}))+'#supplier-links">Check connections →</a>').join('<br>'),amount(r.amount,r.currency),esc(r.noticeDate)+'<span class="member-seat">'+esc(r.status)+'</span>'],csv:[r.title,r.buyer,r.suppliers.join('; '),r.amount,r.currency,r.noticeDate,r.status,r.url]}));
  }else if(kind==='donations'){
   columns=['Party','Donations accepted','Public funding','Total reported','Total accepted'];
   items=data.rows.filter(r=>match(r.name)).map(r=>({v:r[m],cells:[esc(r.name)+'<br><a href="'+esc(donorPage({party:r.name}))+'">Named donors →</a>'+partyCostsLink(r.name),pounds(r.donations),pounds(r.publicFunds),pounds(r.reported),pounds(r.accepted)],csv:[r.name,r.donations,r.publicFunds,r.reported,r.accepted,data.quarter,data.source]}));
