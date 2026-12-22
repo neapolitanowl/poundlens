@@ -1,6 +1,8 @@
-# PoundLens v1.5.0
+# PoundLens v2.2.5
 
 **Public money. Public information.**
+
+[Release 2.2.5: profiles, regional records, procurement connections and installation](docs/RELEASE-2.2.5.md). Previous social studio and deployment instructions: [2.2.4](docs/RELEASE-2.2.4.md).
 
 Independent UK parliamentary spending explorer. This independent public information release combines official Independent Parliamentary Standards Authority (IPSA) annual spending and published claims with UK Parliament's historical member, constituency and party records.
 
@@ -508,3 +510,178 @@ context. Ordering can place either type first, then newest within that type.
 The departure label reads `London (assumed)`, with the explanation that this
 is an illustrative reference point retained in the payment guide. No source
 amounts or records change.
+
+### v2.1.1 — historical public records and permanent editions
+
+The new Historical records page distinguishes the financial year of spending,
+the accepted donation quarter, the date of a published disclosure and the date
+a register was captured. MP expenses and government function spending already
+have multi-year data. Departments and council outturns retain their own year
+selectors. Contracts add notice financial-year filtering; reviewed official
+cases add publication-year filtering. Ministerial records have a financial-year
+filter. Named donor and party-funding tabs and the MP register of interests
+can reopen a saved edition. Do not sum overlapping notice/register snapshots.
+
+**Before this release and whenever reviewed transparency data changes:**
+
+```bash
+python3 scripts/archive-public-records.py
+python3 scripts/archive-public-records.py --verify-current
+python3 scripts/check-public.py
+git add apps/web/transparency/history
+```
+
+The capture command archives the currently reviewed public JSON files and
+curated ministerial/evidence modules, using canonical JSON and SHA-256.
+Identical editions are stored once. Source totals and record amounts are not
+changed. The publication verifier requires every current edition to have a
+saved copy and refuses unexpected files or checksum mismatches. This prevents
+a replacement from silently discarding the only published copy. Commit the
+archive as part of the reviewed release. Existing IPSA year archives and data
+manifests remain separate. Only use publication-ready reviewed data; for
+corrections or personal-information removal explicitly update the catalogue
+and every affected edition. Site size limits still apply.
+
+To bring back an older, previously reviewed published Git version (select the
+actual reviewed tag/commit, not an unreviewed candidate):
+
+```bash
+git log --all -- apps/web/transparency/donors.json
+python3 scripts/archive-public-records.py --from-ref donors <reviewed-commit>
+```
+
+For historical procurement, capture short, bounded UTC windows. The start/end
+refer to notice publication/update windows, not a claim that all awards in
+that financial year are covered. The current interests register is deliberately
+not copied as if it described an earlier date.
+
+```bash
+python3 scripts/refresh-transparency.py --contracts-only --days 7 --end-date 2025-01-08 --output data/processed/contracts-2025-01-01
+# Inspect against official notices and review names and values first:
+python3 scripts/archive-public-records.py --import-reviewed contracts data/processed/contracts-2025-01-01/contracts.json
+python3 scripts/archive-public-records.py --verify-current
+```
+
+Other older official releases must be normalised to the existing reviewed schema,
+reconciled and independently reviewed before using
+`--import-reviewed DATASET JSON_FILE`. The history page links to official
+Treasury, council, Electoral Commission, ministerial and Parliament archives.
+A quarterly donor snapshot is not a complete lifetime donor total.
+Earlier ministerial disclosures can be imported as reviewed ministerial
+snapshots with original rows and source dates; their archive entries can be
+searched and filtered separately. Older historical figures have not been
+invented or filled with zeroes. A historical register is not reconstructed by
+filtering today's unexpired entries. Analytics cannot be recreated for periods
+where no consenting traffic was measured.
+
+### v2.2.0 — historical coverage, council discovery and record citations
+
+The historical explorer links source editions, preserves reviewed snapshots, and
+contains the accepted-date Electoral Commission party-funding export for
+2001–2026 plus parsed ministerial travel, hospitality, meeting and gift returns.
+It separates amounts, benefits and meetings, and preserves the source URL and
+row number. Funding rows do not represent all political loans or all historic
+public funding; Northern Ireland's publication coverage differs. Original
+documents with unsupported layouts remain source links. Coverage is not
+exhaustive.
+
+The council directory uses official administrative area codes and Postcodes.io.
+Compatible English revenue outturn figures include the additional 2017–18 to
+2023–24 series; historic codes are retained. Council-level service budgets and
+outturns are not individual councillor allowances or transactions. The site
+links to each nation's official publications and discovery links for local
+allowances and expenditure; the links are not a claim that every council's
+records have been parsed. Earlier Treasury releases, historic interest
+registers and unsupported ministerial files remain accessible as source links.
+
+`daily-data.yml` checks the official linked sources at 05:00 UTC, uses
+conditional HTTP validation where supplied and verifies changed source editions.
+If records and coverage are unchanged it does not commit. The timestamp is
+preserved in a workflow report; scheduled publication consumes the latest
+completed report without creating daily timestamp-only commits. The IPSA
+refresh runs daily and checksums are verified before publication. Previously
+reviewed history and transparency candidates continue to require review where
+new schemas or personal-information controls are involved. A failed source
+check retains its previous verified slice and is reported as incomplete.
+
+Use a clean staging directory for web builds:
+
+```bash
+python3 scripts/archive-public-records.py
+python3 scripts/verify-expanded.py
+python3 scripts/check-public.py
+STAGE=$(mktemp -d)
+cp -R apps/web/. "$STAGE/"
+node scripts/publication-build.mjs apps/web "$STAGE"
+node scripts/build-seo.mjs apps/web "$STAGE"
+python3 -m pip install 'Pillow>=11,<14'
+python3 scripts/build-share.py --site "$STAGE"
+python3 scripts/check-stage.py "$STAGE"
+python3 -m http.server 8010 --bind 127.0.0.1 --directory "$STAGE"
+```
+
+The share build produces crawler-readable metadata and compact 1200×630 cards
+for matched MP/year profiles and included ministerial disclosures; Parliament
+portraits appear where an identity and credit are known. Cached cards are
+keyed by preview content, renderer and photo. Individual IPSA claim citations
+link to source-bound rows through the interactive profile, not a unique picture
+for every claim line. External platforms control their own preview caches.
+The site-size guard enforces 1 GB and a 25 MiB per-file limit on the staged site.
+Public links omit version parameters; asset cache-busting remains separate.
+
+#### v2.2.0 — final navigation and expense explanation polish (22 December 2026)
+
+This is a presentation-only overlay for the v2.2.0 historical release, not a
+replacement for the repository or its published snapshots. All eleven primary
+pages use the same navigation and breadcrumbs. The home page exposes MP,
+government and council searches together. Council searches accept the home
+query, display reviewed net revenue outturn figures, and retain source links
+when figures are unavailable. Existing council history remains unchanged.
+
+Every individual IPSA claim now explains the payment, published purpose, date
+interpretation and applicable rules, without treating a year-end aggregate or
+supplier processing date as an incurred date. Where supported, standard
+accommodation budgets are shown alongside annual rent, but a line amount is
+not a compliance decision or the remaining annual budget. For 2025–26 the
+official Scheme's Schedule 1 identifies London-area constituencies (including
+some outside Greater London). Year-specific benchmark values are verified for
+2024–25, 2025–26 and 2026–27; earlier periods use the applicable official scheme
+and individual budget figures when present.
+
+Ministerial records show actual entered dates and publication dates separately,
+explain the cost scope and calculate the arithmetic on exact integer pence.
+Unreconciled or malformed rows retain their original amounts and are excluded
+from exact totals; nil/unknown components are not silently converted to zero.
+A London departure is no longer displayed as an assumed actual itinerary.
+Separate reporting on the Atlanta delegation is explicitly attributed and does
+not enter official totals; the underlying FOI response has not been obtained.
+Historical declarations distinguish travel, hospitality, gifts, meetings and
+political funding. Council, department and procurement summary records explain
+annual reporting periods and award-notice versus payment distinctions.
+
+Use the final overlay on top of your installed v2.2.0 release. Unzip at the
+repository root (preserving directories); do not remove the existing data,
+archive, source history or generated data. Asset cache keys advance to UI 7;
+the release version and data schema stay at 2.2.0. Run the usual publication
+pipeline and tests before deploying.
+
+```bash
+node --test tests/web/*.test.mjs
+python3 -m unittest discover -s tests/unit
+python3 scripts/verify-expanded.py
+python3 scripts/archive-public-records.py --verify-current
+python3 scripts/check-public.py
+```
+
+The final overlay adds tests for common navigation, the real council lookup
+fallback, IPSA date/funding/cap interpretation and ministerial arithmetic.
+No archived official data values or source catalogue entries have been changed.
+
+### Release 2.2.2: accessible spending review and release checklist
+
+See [the release and publishing runbook](docs/RELEASE-2.2.2.md). Rebuild
+source-linked review indexes using `node scripts/build-review-index.mjs` after
+refreshing official data. The independently captured Commons roster allows
+members with no selected-year expense record to remain searchable. Name matches
+between official event and donor records are research leads, not findings of
+misconduct; the sources and dates are preserved.

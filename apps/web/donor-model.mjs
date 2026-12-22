@@ -18,7 +18,7 @@ export const partyAliases=Object.freeze({
 });
 export const officialPartyName=name=>Object.hasOwn(partyAliases,name)?partyAliases[name]:String(name||'');
 export function donorPage({party='',q='',type=''}={}){
- const p=new URLSearchParams({v:'2.1.1',view:'donors'});
+ const p=new URLSearchParams({view:'donors'});
  if(party)p.set('party',officialPartyName(party));
  if(q)p.set('q',q);
  if(type&&(Object.hasOwn(types,type)||type==='same-name'))p.set('type',type);

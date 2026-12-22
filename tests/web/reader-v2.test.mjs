@@ -56,6 +56,6 @@ test('SEO generation includes actual content, year links and canonical IDs; unve
   const paths=build({site,output:out});
   assert.ok(paths.includes('mp/a-b-123/'));assert.ok(!paths.some(x=>x.includes('456/')));
   const content=readFileSync(join(out,'mp/a-b-123/index.html'),'utf8');assert.match(content,/A &amp; B/);assert.match(content,/£100\.00/);assert.match(content,/rel="canonical"/);assert.doesNotMatch(content,/http-equiv="refresh"/);
-  assert.match(shareMarkup('mps.html?mp=123','<script>'),/Copy citation HTML/);assert.equal(shareMarkup('https://evil.example/'), '');
+  assert.match(shareMarkup('mps.html?mp=123','<script>'),/Copy citation \+ link/);assert.equal(shareMarkup('https://evil.example/'), '');
  }finally{rmSync(folder,{recursive:true,force:true})}
 });

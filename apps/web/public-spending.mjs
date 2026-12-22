@@ -1,4 +1,4 @@
-import {value,labels} from './model.mjs?v=2.1.1';
+import {value,labels} from './model.mjs?v=2.2.5&ui=11';
 export function byParty(members,metric){
  if(!Object.hasOwn(labels,metric))throw Error('Unsupported party measure');
  const grouped=new Map();

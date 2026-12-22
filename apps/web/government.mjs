@@ -1,7 +1,7 @@
-import {spendingUnit,denominator,populationSource,householdSource} from './reader-model.mjs?v=2.1.1';
-import {realAmount} from './inflation.mjs?v=2.1.1';
-import {governmentRows,governmentTotal,billions} from './public-spending.mjs?v=2.1.1';
-import {csv} from './model.mjs?v=2.1.1';
+import {spendingUnit,denominator,populationSource,householdSource} from './reader-model.mjs?v=2.2.5&ui=11';
+import {realAmount} from './inflation.mjs?v=2.2.5&ui=11';
+import {governmentRows,governmentTotal,billions} from './public-spending.mjs?v=2.2.5&ui=11';
+import {csv} from './model.mjs?v=2.2.5&ui=11';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtYear=y=>y.replace('-','–');
@@ -16,7 +16,7 @@ function render(){
  const total=key=>governmentTotal(data,year,key),tes=total('tes'),tme=total('tme');
  $('gov-overview').innerHTML=[['Total government spending',tme,'Treasury total managed expenditure'],['Spending on public services',tes,'Treasury expenditure on services'],['Non-service accounting adjustments',total('adjustments'),'Different accounting treatment; not another spending programme']].map(([label,note,subtitle])=>'<div class="stat"><span>'+label+'</span><strong class="value">'+display(note)+'</strong><span>'+subtitle+'</span></div>').join('');
  const mode=$('gov-unit').value,di=detail?.years.indexOf(year)??-1,d=denominator(year,mode);
- $('gov-denominator').innerHTML=mode==='person'||mode==='household'?(d?'Illustrative average: '+d.toLocaleString('en-GB')+' '+(mode==='person'?'UK residents':'UK households')+' in '+year.slice(0,4)+'. Not your personal tax bill. <a href="'+(mode==='person'?populationSource:householdSource)+'">ONS source ↗</a>':'No matching population or household denominator is available for this year. Select totals.'):'Amounts are rounded for display. Download exact published source figures.';
+ $('gov-denominator').innerHTML=mode==='person'||mode==='household'?(d?'Illustrative average: '+d.toLocaleString('en-GB')+' '+(mode==='person'?'UK residents':'UK households')+' in '+year.slice(0,4)+'. Not your personal tax bill. <a href="'+(mode==='person'?populationSource:householdSource)+'">ONS source ↗</a>':'No matching population or household denominator is available for this year. Select totals.'):'Public spending · financial-year aggregate, not individual payments or payment dates. Amounts are rounded for display. Download exact published source figures.';
  const detailRows=di<0?[]:detail.rows.filter(r=>r.values[di]!==null&&(!query||query.toLowerCase().split(/\s+/).filter(Boolean).every(t=>(r.label+' '+plainLabel(r.label)).toLowerCase().includes(t))));
  const queryParents=new Set(detailRows.map(r=>r.parent));
  const rows=governmentRows(data,year,query).concat(query?governmentRows(data,year).filter(r=>!r.parent&&queryParents.has(r.id)&&!governmentRows(data,year,query).some(x=>x.id===r.id)):[]);
@@ -37,7 +37,7 @@ function drill(r,year,di,detailRows,rows,tes,query){
 }
 function renderHistory(){const s=data.series.find(r=>r.id===$('gov-trend').value);if(!s)return;const values=s.values.map((v,i)=>$('gov-real').checked?realAmount(v,data.years[i]):v);const max=Math.max(1,...values.map(Math.abs));$('gov-history').innerHTML=data.years.map((y,i)=>'<div class="timeline-row gov-timeline"><button type="button" data-gov-year="'+esc(y)+'">'+fmtYear(y)+'</button><div class="bartrack"><div class="bar'+(values[i]<0?' signed':'')+'" style="width:'+(data.qaNotes?.[y]&&s.parent!=='total'?0:Math.abs(values[i])/max*100)+'%"></div></div><strong>'+(data.qaNotes?.[y]&&s.parent!=='total'?'Under review':values[i]===null?'Unavailable':billions(values[i]))+'</strong></div>').join('')}
 async function init(){
- const r=await fetch('government-data.json?v=2.1.1');if(!r.ok)throw Error('Government data could not be loaded');data=await r.json();try{const a=await fetch('transparency/government-detail.json?v=2.1.1');if(a.ok)detail=await a.json()}catch{}if(data.schema!==1)throw Error('Unknown data version');
+ const r=await fetch('government-data.json?v=2.2.5');if(!r.ok)throw Error('Government data could not be loaded');data=await r.json();try{const a=await fetch('transparency/government-detail.json?v=2.2.5');if(a.ok)detail=await a.json()}catch{}if(data.schema!==1)throw Error('Unknown data version');
  const params=new URLSearchParams(location.search);for(const y of [...data.years].reverse())$('gov-year').append(option(y,fmtYear(y)));$('gov-year').value=data.years.includes(params.get('year'))?params.get('year'):data.years.at(-1);
  $('gov-query').value=(params.get('q')||'').slice(0,120);
  for(const s of data.series)$('gov-trend').append(option(s.id,s.label));$('gov-trend').value='tme';

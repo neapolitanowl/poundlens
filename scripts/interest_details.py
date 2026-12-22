@@ -146,11 +146,11 @@ def validate_money(values, schema):
         if schema == 2:
             assert re.fullmatch("[A-Z]{3}", v["currency"]) and public_text(v["label"]) == v["label"]
 
-def validate_snapshot(d):
+def validate_snapshot(d, *, include_expired=False):
     schema = d["schema"]
     assert schema in (1, 2)
     assert date_value(d["date"]) == d["date"]
-    assert d["source"] == "https://interests-api.parliament.uk/api/v2/Interests?Type=Commons&ExcludeExpired=True"
+    assert d["source"] == "https://interests-api.parliament.uk/api/v2/Interests?Type=Commons&ExcludeExpired=" + ("False" if include_expired else "True")
     ids = {}
     for member, rows in d["members"].items():
         assert member.isdigit() and isinstance(rows, list)

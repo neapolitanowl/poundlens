@@ -1,23 +1,26 @@
-import './site-stats.mjs?v=2.1.1';
-import {types,donorTotals} from './donor-model.mjs?v=2.1.1';
-import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.1.1&ui=5';
-import {byParty} from './public-spending.mjs?v=2.1.1';
-import {money,number} from './model.mjs?v=2.1.1';
+import './site-stats.mjs?v=2.2.5&ui=11';
+import {types,donorTotals} from './donor-model.mjs?v=2.2.5&ui=11';
+import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.2.5&ui=11';
+import {byParty} from './public-spending.mjs?v=2.2.5&ui=11';
+import {money,number} from './model.mjs?v=2.2.5&ui=11';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const href=(page,p={},hash='')=>page+'.html?'+new URLSearchParams({v:'2.1.1',...p})+hash;
+const href=(page,p={},hash='')=>page+'.html?'+new URLSearchParams({...p})+hash;
 const a=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
 const stat=(label,val,note)=>'<div class="stat"><span>'+esc(label)+'</span><strong class="value">'+esc(val)+'</strong><span>'+esc(note)+'</span></div>';
 const sum=(xs,k)=>xs.reduce((n,x)=>n+(Number.isSafeInteger(x[k])?x[k]:0),0);
-const get=async path=>{const r=await fetch(path+'?release=2.1.1',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
+const get=async path=>{const r=await fetch(path+'?release=2.2.5',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
 function ministerStats(){
- const t=totals(records);
- $('minister-stats-coverage').innerHTML=stat('Source tables',number(Object.keys(sources).length),'April–September 2026')+stat('Source rows',number(records.length),'Includes nil and N/A')+stat('Reported travel entry sum',money(t.travel),t.travelCount+' reported trip totals')+stat('Benefits received · declared value',money(t.hospitality),t.hospitalityCount+' benefits received · separate from public travel');
- const groups=breakdown(records,r=>sources[r.sourceId].department);
- $('minister-stats-table').innerHTML='<div class="table-scroll"><table><thead><tr><th>Department</th><th>Rows</th><th>Public travel</th><th>Benefits received · declared value</th><th>Review / pending</th></tr></thead><tbody>'+groups.map(g=>'<tr><th scope="row">'+a(href('ministerial',{department:g.label}),g.label)+'</th><td>'+g.rows+'</td><td class="numeric">'+(g.travelCount?money(g.travel):'—')+'</td><td class="numeric">'+(g.hospitalityCount?money(g.hospitality):'—')+'</td><td>'+(g.pending+g.formatReview+g.arithmeticReview)+'</td></tr>').join('')+'</tbody></table></div>';
+ const year=$('minister-stats-year').value;
+ const rows=year?records.filter(r=>r.year===year):records;
+ const t=totals(rows);
+ $('minister-stats-coverage').innerHTML=stat('Source tables',number(new Set(rows.map(r=>r.sourceId)).size),year||'All reviewed years')+stat('Source rows',number(rows.length),'Includes nil and N/A')+stat('Reported travel entry sum',money(t.travel),t.travelCount+' reported trip totals')+stat('Benefits received · declared value',money(t.hospitality),t.hospitalityCount+' benefits received · separate from public travel');
+ const groups=breakdown(rows,r=>sources[r.sourceId].department);
+ $('minister-stats-table').innerHTML='<div class="table-scroll"><table><thead><tr><th>Department</th><th>Rows</th><th>Public travel</th><th>Benefits received · declared value</th><th>Review / pending</th></tr></thead><tbody>'+groups.map(g=>'<tr><th scope="row">'+a(href('ministerial',{department:g.label,year}),g.label)+'</th><td>'+g.rows+'</td><td class="numeric">'+(g.travelCount?money(g.travel):'—')+'</td><td class="numeric">'+(g.hospitalityCount?money(g.hospitality):'—')+'</td><td>'+(g.pending+g.formatReview+g.arithmeticReview)+'</td></tr>').join('')+'</tbody></table></div>';
 }
 async function init(){
- ministerStats();
+ for(const year of [...new Set(records.map(r=>r.year))].sort().reverse())$('minister-stats-year').append(new Option(year.replace('-','–'),year));
+ $('minister-stats-year').onchange=ministerStats;ministerStats();
  const [history,modern]=await Promise.all([get('archive/catalog.json'),get('data/index.json')]);
  const allSources=[...history.sources,...modern.sources];
  const summary=[...history.summary,...modern.years.map(year=>{
@@ -47,3 +50,18 @@ async function init(){
 init().catch(()=>{$('coverage-stats').textContent='IPSA source summary unavailable. Ministerial statistics are still available.'});
 
 get('transparency/donors.json').then(d=>{$('donor-stats').innerHTML=Object.entries(donorTotals(d.rows)).map(([k,t])=>stat(types[k],money(t.pence),number(t.count)+' source entries')).join('')}).catch(()=>{$('donor-stats').textContent='Funding snapshot unavailable.'});
+
+
+// Consenting-visitor aggregate by calendar year; no annual distinct-user sums.
+get('transparency/site-traffic-history.json').then(d=>{
+ if(d.schema!==1||!Array.isArray(d.days))throw Error('Invalid traffic history');
+ const days=d.days.filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.date)&&Number.isSafeInteger(r.pageViews)&&r.pageViews>=0&&Number.isSafeInteger(r.activeUsers)&&r.activeUsers>=10);
+ if(!days.length)return;
+ const sel=$('traffic-year');$('traffic-year-label').hidden=false;
+ for(const year of [...new Set(days.map(r=>r.date.slice(0,4)))].sort().reverse())sel.append(new Option(year,year));
+ const render=()=>{
+  const rows=days.filter(r=>r.date.startsWith(sel.value+'-')).sort((a,b)=>b.date.localeCompare(a.date));
+  $('traffic-history').innerHTML='<p>'+esc(number(rows.length))+' reported days · '+esc(number(sum(rows,'pageViews')))+' page views on those days</p><div class="table-scroll"><table><thead><tr><th>Date</th><th>Page views</th><th>Daily active users</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.date)+'</td><td>'+number(r.pageViews)+'</td><td>'+number(r.activeUsers)+'</td></tr>').join('')+'</tbody></table></div>';
+ };
+ sel.onchange=render;render();
+}).catch(()=>{});

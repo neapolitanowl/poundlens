@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      last_checked_utc:
+        description: Successful source check UTC timestamp, if supplied
+        required: false
+        type: string
   schedule:
     - cron: "30 7 * * *"
     - cron: "30 8 * * *"
@@ -31,7 +36,8 @@ jobs:
     permissions:
       contents: read
       pages: read
-    timeout-minutes: 15
+      actions: read
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -51,6 +57,7 @@ jobs:
       - name: Update consented aggregate statistics if configured
         env:
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_HISTORY_START_DATE: ${{ vars.GA4_HISTORY_START_DATE || '2026-01-01' }}
           GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
         run: |
           if [ -z "$GA4_PROPERTY_ID" ] || [ -z "$GA4_SERVICE_ACCOUNT_JSON" ]; then
@@ -65,8 +72,45 @@ jobs:
             python scripts/analytics-snapshot.py || echo 'GA4 report unavailable; previous snapshot retained.'
             python scripts/check-public.py
           fi
-      - name: Generate indexable profiles and sitemap
-        run: node scripts/build-seo.mjs
+      - name: Read latest completed source-check report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_INPUT: ${{ inputs.last_checked_utc }}
+        run: |
+          if [ -z "$CHECK_INPUT" ]; then
+            id=$(gh run list --workflow daily-data.yml --branch "${{ github.event.repository.default_branch }}" --status completed --limit 1 --json databaseId --jq '.[0].databaseId // empty' || true)
+            if [ -n "$id" ] && gh run download "$id" -n historical-coverage-check -D "$RUNNER_TEMP/poundlens-check"; then
+              python - <<'PYCODE'
+          import json,os,re
+          from pathlib import Path
+          files=list((Path(os.environ['RUNNER_TEMP'])/'poundlens-check').rglob('daily-check.json'))
+          if files:
+              value=json.loads(files[0].read_text()).get('last_checked_utc','')
+              if re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?\+00:00',value):
+                  with open(os.environ['GITHUB_ENV'],'a') as env:env.write('POUNDLENS_LAST_COMPLETED_CHECK='+value+'\n')
+          PYCODE
+            fi
+          fi
+      - name: Build verified static output, council and record shards
+        env:
+          POUNDLENS_LAST_CHECKED: ${{ inputs.last_checked_utc }}
+        run: |
+          export POUNDLENS_LAST_CHECKED="${POUNDLENS_LAST_CHECKED:-${POUNDLENS_LAST_COMPLETED_CHECK:-}}"
+          mkdir -p "$RUNNER_TEMP/poundlens-public"
+          cp -a apps/web/. "$RUNNER_TEMP/poundlens-public/"
+          node scripts/publication-build.mjs apps/web "$RUNNER_TEMP/poundlens-public"
+          node scripts/build-seo.mjs apps/web "$RUNNER_TEMP/poundlens-public"
+      - uses: actions/cache@v4
+        with:
+          path: data/processed/share-cache
+          key: poundlens-share-${{ runner.os }}-${{ github.sha }}
+          restore-keys: poundlens-share-${{ runner.os }}-
+      - name: Generate record-specific Open Graph cards
+        run: |
+          python -m pip install 'Pillow>=11,<14'
+          python scripts/build-share.py --site "$RUNNER_TEMP/poundlens-public"
+          python scripts/check-stage.py "$RUNNER_TEMP/poundlens-public"
+
       - name: Produce daily social drafts
         if: needs.schedule.outputs.slot == 'morning' || github.event_name == 'workflow_dispatch'
         run: |
@@ -84,7 +128,7 @@ jobs:
       - name: Package the static site only
         uses: actions/upload-pages-artifact@v4
         with:
-          path: apps/web
+          path: ${{ runner.temp }}/poundlens-public
   deploy:
     needs: build
     runs-on: ubuntu-latest

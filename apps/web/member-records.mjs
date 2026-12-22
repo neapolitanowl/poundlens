@@ -1,4 +1,5 @@
-import {money} from './model.mjs?v=2.1.1';
+import {historyEntries,readHistory} from './public-history.mjs?v=2.2.5&ui=11';
+import {money} from './model.mjs?v=2.2.5&ui=11';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?String(v).slice(0,10):'Date not supplied';
@@ -101,13 +102,13 @@ export function interestCard(r,byId=new Map()){
 export function interestRegisterMarkup(d,member,selected='all'){
  const rows=d.members?.[member]||[],byId=new Map(rows.map(r=>[r.id,r])),listed=rows.filter(r=>selected==='all'||interestKind(r)===selected);
  const groups=[['all','All declarations'],['earnings','Outside earnings'],['agreement','Work arrangements'],['gift','Gifts & hospitality'],['visit','Overseas visits'],['support','Donations & support'],['shareholding','Shareholdings'],['property','Property'],['other','Other interests']];
- return '<h4>Registered financial interests</h4><p>See outside work, payments, gifts, sponsored trips and other interests declared to Parliament. These are register disclosures, not IPSA expense payments. The named payer or donor is shown as declared; this register alone does not establish where their funds originally came from. A declaration is not a finding of wrongdoing.</p><p class="muted">Register snapshot: '+esc(humanDate(d.date)||d.date)+' · Current, unexpired entries. Payment received, expected payments, ongoing agreements and benefits are different measures. Do not add them together.</p>'+
+ return '<h4>Registered financial interests</h4><p>See outside work, payments, gifts, sponsored trips and other interests declared to Parliament. These are register disclosures, not IPSA expense payments. The named payer or donor is shown as declared; this register alone does not establish where their funds originally came from. A declaration is not a finding of wrongdoing.</p><p class="muted">Register snapshot: '+esc(humanDate(d.date)||d.date)+' · Entries captured at that date, not lifetime totals. Payment received, expected payments, ongoing agreements and benefits are different measures. Do not add them together.</p>'+
  (d.schema===1?'<p class="warning">This snapshot predates detailed interest records. Refresh the register to see payer, purpose and funding details.</p>':'')+
  '<p>'+ext('https://members.parliament.uk/member/'+member+'/registeredinterests','Full official register and historic records')+'</p>'+
  (rows.length?'<div class="interest-tools"><label>Show declarations<select id="interest-filter">'+groups.map(([key,label])=>{const count=key==='all'?rows.length:rows.filter(r=>interestKind(r)===key).length;return count?'<option value="'+key+'"'+(key===selected?' selected':'')+'>'+esc(label)+' ('+count+')</option>':''}).join('')+'</select></label></div><div class="record-list interest-list">'+listed.map(r=>interestCard(r,byId)).join('')+'</div>':'<p>No entries in this snapshot; check the official register for historic records.</p>');
 }
 
-let interestsPromise;
+let interestsPromise, historicInterestsPromise;
 export function wireMemberRecords(root,m){
  if(!root||!/^\d+$/.test(m.id))return;
  const output=root.querySelector('#member-record-output'),tabs=[...root.querySelectorAll('[data-record]')];let sequence=0,controller=null,kind='',page=0;
@@ -122,12 +123,31 @@ export function wireMemberRecords(root,m){
     output.querySelectorAll('select').forEach(s=>s.onchange=update);update();return;
    }
    if(kind==='interests'){
-    interestsPromise??=fetch('transparency/interests.json?v=2.1.1&ui=6',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
-    const d=await interestsPromise;if(token!==sequence||!root.isConnected)return;
+    interestsPromise??=fetch('transparency/interests.json?v=2.2.5&ui=11',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
+    const latest=await interestsPromise;
+    const editions=await historyEntries('interests').catch(()=>[]);
+    historicInterestsPromise??=fetch('transparency/commons-interests-history.json?v=2.2.5',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json()}).catch(()=>null);
+    const historic=await historicInterestsPromise;
+    if(token!==sequence||!root.isConnected)return;
+    const bar=document.createElement('div');bar.className='interest-tools';
+    const label=document.createElement('label');label.textContent='Register edition';
+    const edition=document.createElement('select');edition.id='interest-edition';edition.append(new Option('Latest · '+latest.date,''));
+    if(historic)edition.append(new Option('API archive · includes expired interests ('+(historic.members[m.id]?.length||0)+')','historic'));
+    for(const e of editions)edition.append(new Option(e.label,e.sha256));
+    label.append(edition);bar.append(label);
+    const content=document.createElement('div');output.replaceChildren(bar,content);
+    let d=latest,selection=0;
+    if(!latest.members[m.id]?.length&&historic?.members[m.id]?.length){d=historic;edition.value='historic'}
     const renderInterests=(selected='all')=>{
-     output.innerHTML=interestRegisterMarkup(d,m.id,selected);
-     const filter=output.querySelector('#interest-filter');if(filter)filter.onchange=()=>{renderInterests(filter.value);output.querySelector('#interest-filter')?.focus()};
+     content.innerHTML=(d===historic?'<p class="muted">Includes expired API v2 entries; not all older paper/HTML editions. Do not add this edition to the latest register.</p>':'')+interestRegisterMarkup(d,m.id,selected);
+     const filter=content.querySelector('#interest-filter');if(filter)filter.onchange=()=>{renderInterests(filter.value);content.querySelector('#interest-filter')?.focus()};
     };
+    edition.onchange=async()=>{
+     const requested=++selection,entry=editions.find(e=>e.sha256===edition.value);
+     content.textContent='Loading selected register…';
+     try{const next=edition.value==='historic'?historic:entry?await readHistory(entry):latest;if(token!==sequence||requested!==selection||!root.isConnected)return;d=next;renderInterests()}catch(e){if(token===sequence&&requested===selection)content.textContent='This historical register could not be loaded. Choose another edition.'}
+    };
+    const history=document.createElement('a');history.href='history.html?dataset=interests';history.textContent='Previous registers and original sources →';bar.append(history);const older=document.createElement('a');older.href='https://publications.parliament.uk/pa/cm/cmregmem.htm';older.textContent='Older Commons register editions ↗';bar.append(older);
     renderInterests();return;
    }
    const endpoint=kind==='votes'?'Voting':'ContributionSummary';
@@ -136,6 +156,7 @@ export function wireMemberRecords(root,m){
    if(token!==sequence||!root.isConnected)return;
    const rows=(d.items||[]).map(r=>r.value).filter(Boolean),total=Number(d.totalResults)||0;
    output.innerHTML='<h4>'+(kind==='votes'?'Commons recorded divisions':'Original Commons contributions')+'</h4><p class="muted">'+(kind==='votes'?'A recorded vote is a position in that particular division. Absence or abstention is not inferred.':'Original speeches, questions and interventions are linked to the official Hansard transcript. A speech summary is not a verbatim quotation.')+'</p>'+
+     '<p>'+ext(kind==='votes'?'https://hansard.parliament.uk/search/Divisions':'https://hansard.parliament.uk/search','Search official records by date')+'</p>'+
      (rows.length?'<div class="record-list">'+rows.map(v=>{
       if(kind==='votes')return '<article><h4>'+esc(v.title)+'</h4><p>'+date(v.date)+' · <strong>'+voteLabel(v)+'</strong> · Division '+esc(v.divisionNumber)+' · '+esc(v.numberInFavour)+' Ayes / '+esc(v.numberAgainst)+' Noes</p>'+(/^\d+$/.test(v.id)?ext('https://commonsvotes-api.parliament.uk/data/division/'+v.id+'.json','Official division record'):'')+'</article>';
       const id=String(v.debateWebsiteId||'');return '<article><h4>'+esc(v.debateTitle)+'</h4><p>'+date(v.sittingDate)+' · '+esc(v.section)+' · '+esc(v.totalContributions)+' contribution(s)</p>'+(/^[0-9a-f-]{36}$/i.test(id)?ext('https://hansard.parliament.uk/Commons/'+date(v.sittingDate)+'/debates/'+id,'Read original Hansard debate'):'')+'</article>';

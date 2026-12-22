@@ -2,29 +2,15 @@ name: Refresh data candidate
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 7 * * *'
-    - cron: '30 8 * * *'
-    - cron: '30 16 * * *'
-    - cron: '30 17 * * *' 
+    - cron: '0 5 * * *'
 permissions:
   contents: read
 concurrency:
   group: poundlens-data-refresh
   cancel-in-progress: false
 jobs:
-  schedule:
-    runs-on: ubuntu-latest
-    outputs:
-      slot: ${{ steps.slot.outputs.slot }}
-    steps:
-      - uses: actions/checkout@v7
-      - id: slot
-        env:
-          SCHEDULE: ${{ github.event.schedule }}
-        run: python3 scripts/schedule-london.py
   refresh:
-    needs: schedule
-    if: github.ref_name == github.event.repository.default_branch && needs.schedule.outputs.slot != 'skip'
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 35
     outputs:
@@ -57,12 +43,13 @@ jobs:
           retention-days: 7
   propose:
     needs: refresh
-    if: needs.refresh.outputs.changed == 'true' && vars.POUNDLENS_AUTO_PR == 'true'
+    if: needs.refresh.outputs.changed == 'true' && (vars.POUNDLENS_PUBLISH == 'true' || vars.POUNDLENS_AUTO_PR == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -72,8 +59,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - name: Reverify candidate and prepare review branch
+      - name: Reverify candidate and prepare release
         run: |
+          python -m pip install --only-binary=:all: -r requirements/warehouse.txt
           PYTHONPATH=backend/src python -m poundlens.release.verify data/processed/review-candidate/data
           PYTHONPATH=backend/src python -m poundlens.reports.build verify --data data/processed/review-candidate/data --reports data/processed/review-candidate/reports --scope modern
           cp -R data/processed/review-candidate/data/. apps/web/data/
@@ -90,12 +78,25 @@ jobs:
           PY
           python scripts/check-public.py
           node --test tests/web/*.test.mjs
-      - name: Open a review pull request (never merge automatically)
+      - name: Publish verified data or open opted-in review pull request
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
+          AUTO_PR: ${{ vars.POUNDLENS_AUTO_PR }}
         run: |
           set -euo pipefail
+          if [ "$AUTO_PR" != 'true' ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add apps/web/data apps/web/reports
+            if [ -d apps/web/journeys ] || git ls-files apps/web/journeys | grep -q .; then git add -A apps/web/journeys; fi
+            git diff --cached --quiet && exit 0
+            git commit -m 'chore(data): refresh verified IPSA records'
+            git pull --rebase origin "$BASE_BRANCH"
+            git push origin "HEAD:$BASE_BRANCH"
+            gh workflow run deploy.yml --ref "$BASE_BRANCH"
+            exit 0
+          fi
           pending=$(gh pr list --state open --limit 100 --json headRefName --jq '[.[] | select(.headRefName | startswith("automation/ipsa-"))] | length')
           if [ "$pending" -gt 0 ]; then
             echo 'A data-review PR is already open; the new verified candidate is available as an artifact.'

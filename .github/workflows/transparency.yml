@@ -1,8 +1,18 @@
 name: Refresh public records candidate
 on:
   workflow_dispatch:
+    inputs:
+      contract_end_date:
+        description: 'Optional historical procurement window end (exclusive UTC YYYY-MM-DD)'
+        required: false
+        type: string
+      contract_days:
+        description: 'Historical procurement window length (1–14 days)'
+        required: false
+        default: '7'
+        type: string
   schedule:
-    - cron: "43 6 * * 1"
+    - cron: "0 5 * * *"
 permissions:
   contents: read
 jobs:
@@ -15,7 +25,15 @@ jobs:
         with:
           python-version: "3.12"
       - name: Capture procurement awards and current MPs' interests
-        run: python scripts/refresh-transparency.py --output data/processed/transparency-candidate --days 7
+        env:
+          CONTRACT_END_DATE: ${{ inputs.contract_end_date }}
+          CONTRACT_DAYS: ${{ inputs.contract_days }}
+        run: |
+          if [ -n "$CONTRACT_END_DATE" ]; then
+            python scripts/refresh-transparency.py --contracts-only --end-date "$CONTRACT_END_DATE" --days "${CONTRACT_DAYS:-7}" --output data/processed/transparency-candidate
+          else
+            python scripts/refresh-transparency.py --output data/processed/transparency-candidate --days 7
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: transparency-review-candidate

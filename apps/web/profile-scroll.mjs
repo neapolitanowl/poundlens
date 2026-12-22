@@ -24,7 +24,9 @@ export function profileScrollLock(win,doc){
 export function scrollProfileTo(container,target){
  if(!container||!target||!container.contains(target))return false;
  const offset=target.getBoundingClientRect().top-container.getBoundingClientRect().top+container.scrollTop;
- const sticky=container.querySelector?.('.profile-shortcuts')?.getBoundingClientRect().height||0;
+ const shortcuts=container.querySelector?.('.profile-shortcuts');
+ const pinned=shortcuts&&container.ownerDocument?.defaultView?.getComputedStyle(shortcuts)?.position;
+ const sticky=(pinned&&pinned!=='sticky'&&pinned!=='fixed')?0:shortcuts?.getBoundingClientRect().height||0;
  container.scrollTo({top:Math.max(0,offset-12-sticky),behavior:'auto'});
  return true;
 }
