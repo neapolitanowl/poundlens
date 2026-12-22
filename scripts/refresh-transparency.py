@@ -3,7 +3,7 @@
 No credentials or publishing. Selected declared context only; no contact/address fields.
 """
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
@@ -91,10 +91,20 @@ def interests(packages,date):
     validate_snapshot(register)
     return register
 
+def capture_window(days, end_date=None):
+    today=datetime.now(timezone.utc).date()
+    chosen=date.fromisoformat(end_date) if end_date else today
+    if chosen>today:
+        raise ValueError('Historical end date cannot be in the future')
+    end=datetime(chosen.year,chosen.month,chosen.day,tzinfo=timezone.utc)
+    return end-timedelta(days=days),end
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--days',default=7,type=int,choices=range(1,15));parser.add_argument('--interests-only',action='store_true',help='Refresh only the current register, leaving contract data untouched');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',required=True,type=Path);parser.add_argument('--days',default=7,type=int,choices=range(1,15));parser.add_argument('--interests-only',action='store_true',help='Refresh only the current register, leaving contract data untouched');parser.add_argument('--end-date',help='End of historical procurement window, exclusive UTC YYYY-MM-DD (maximum 14 days)');parser.add_argument('--contracts-only',action='store_true',help='Capture procurement only, without querying the current register');args=parser.parse_args()
+    if args.interests_only and (args.contracts_only or args.end_date):parser.error('Historical contract windows cannot be combined with --interests-only')
+    if args.end_date and not args.contracts_only:parser.error('Historical contract windows require --contracts-only; a current register is not a historical register')
     if args.output.exists():raise SystemExit('Use a new candidate directory, never the public tree')
-    end=datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0);start=end-timedelta(days=args.days)
+    start,end=capture_window(args.days,args.end_date);captured_date=datetime.now(timezone.utc).date().isoformat()
     periods={};records=[];hashes={}
     for source,prefix in ([] if args.interests_only else [('Find a Tender','updated'),('Contracts Finder','published')]):
         host,path=SOURCES[source];dates={prefix+'From':start.strftime('%Y-%m-%dT%H:%M:%SZ'),prefix+'To':end.strftime('%Y-%m-%dT%H:%M:%SZ'),'limit':100}
@@ -103,12 +113,14 @@ def main():
         captured=list(pages(url,source));hashes[source]=[h for _,h in captured]
         periods[source]={'from':dates[prefix+'From'],'to':dates[prefix+'To'],'pages':len(captured),'query':url}
         records+=awards([d for d,_ in captured],source)
-    host,path=SOURCES['Commons interests'];url='https://'+host+path+'?Type=Commons&ExcludeExpired=True&Take=250&ExpandChildInterests=False&SortOrder=PublishingDateDescending&Skip=0'
-    captured=list(pages(url,'Commons interests'));hashes['Commons interests']=[h for _,h in captured]
-    register=interests([d for d,_ in captured],end.date().isoformat())
-    contracts={'schema':1,'date':end.date().isoformat(),'periods':periods,'rows':sorted(records,key=lambda r:(r['noticeDate'],r['source'],r['awardId']),reverse=True)}
+    register=None
+    if not args.contracts_only:
+        host,path=SOURCES['Commons interests'];url='https://'+host+path+'?Type=Commons&ExcludeExpired=True&Take=250&ExpandChildInterests=False&SortOrder=PublishingDateDescending&Skip=0'
+        captured=list(pages(url,'Commons interests'));hashes['Commons interests']=[h for _,h in captured]
+        register=interests([d for d,_ in captured],captured_date)
+    contracts={'schema':1,'date':captured_date,'periods':periods,'rows':sorted(records,key=lambda r:(r['noticeDate'],r['source'],r['awardId']),reverse=True)}
     args.output.mkdir(parents=True)
-    for name,data in ([('contracts.json',contracts)] if not args.interests_only else [])+[('interests.json',register),('source-checksums.json',hashes)]:
+    for name,data in ([('contracts.json',contracts)] if not args.interests_only else [])+([('interests.json',register)] if register is not None else [])+[('source-checksums.json',hashes)]:
         (args.output/name).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
-    print(f'Review candidate: {len(records)} awards, {register["count"]} current register entries. Not published. Review selected narrative fields and linked parent entries before copying.')
+    print(f"Review candidate: {len(records)} awards, {register['count'] if register is not None else 'not requested'} current register entries. Not published. Review selected narrative fields and linked parent entries before copying.")
 if __name__=='__main__':main()

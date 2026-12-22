@@ -37,6 +37,19 @@ def public_lookups(rows, members):
             result.append({'kind':'mp','key':key,'count':count,**members[key]})
     return sorted(result,key=lambda x:(-x['count'],x['kind'],x['key']))[:5]
 
+def history_snapshot(start,end,rows):
+    if start>end:raise ValueError("Invalid analytics report period")
+    selected=[]
+    seen=set()
+    for raw,views,users in rows:
+        day=dt.datetime.strptime(raw,"%Y%m%d").date()
+        if not start<=day<=end or day in seen or not all(type(n) is int and 0<=n<=2**53-1 for n in (views,users)):
+            raise ValueError("Invalid daily aggregate")
+        seen.add(day)
+        # Avoid publishing daily breakdowns for tiny audiences.
+        if users>=10:selected.append({"date":day.isoformat(),"pageViews":views,"activeUsers":users})
+    return {"schema":1,"from":start.isoformat(),"to":end.isoformat(),"days":sorted(selected,key=lambda r:r["date"])}
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',default='apps/web/transparency/site-stats.json')
@@ -66,5 +79,17 @@ def main():
     out=Path(args.output);out.parent.mkdir(parents=True,exist_ok=True)
     tmp=out.with_suffix('.tmp');tmp.write_text(json.dumps(snapshot,indent=2)+'\n');tmp.replace(out)
     print('Wrote consenting-visitor aggregate for',day)
+    # Retrieve historical daily aggregates directly from GA4, not the ephemeral
+    # Pages deployment. Missing or thresholded days are not inferred as zero.
+    start=dt.date.fromisoformat(os.environ.get('GA4_HISTORY_START_DATE','2026-01-01'))
+    report=client.run_report(RunReportRequest(property='properties/'+prop,
+        date_ranges=[DateRange(start_date=start.isoformat(),end_date=day.isoformat())],
+        dimensions=[Dimension(name='date')],metrics=[Metric(name='screenPageViews'),Metric(name='activeUsers')],limit=10000))
+    if getattr(report.metadata,'subject_to_thresholding',False) or report.row_count>len(report.rows):
+        print('Historical aggregate unavailable or incomplete; leaving previous file unchanged.')
+        return
+    history=history_snapshot(start,day,[(r.dimension_values[0].value,int(r.metric_values[0].value),int(r.metric_values[1].value)) for r in report.rows])
+    output=out.with_name('site-traffic-history.json');tmp=output.with_suffix('.tmp')
+    tmp.write_text(json.dumps(history,indent=2)+'\n');tmp.replace(output)
 
 if __name__=='__main__': main()

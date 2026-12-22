@@ -1,8 +1,8 @@
 // Reviewed public transparency records, captured 2026-12-21 from official previews.
 // Values are integer pence; nil, pending, malformed and missing are distinct.
 // IDs link to independently verified UK Parliament member profiles, not names alone.
-import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.1.1';
-import {ministerialTravel,source} from './ministerial.mjs?v=2.1.1';
+import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.0&ui=6';
+import {ministerialTravel,source} from './ministerial.mjs?v=2.2.0&ui=6';
 export const reviewedOn='2026-12-21';
 export const people=expandedPeople;
 const dcms='Department for Culture, Media and Sport (DCMS)';
@@ -62,12 +62,12 @@ export const contexts=Object.freeze([
  {id:'world-cup-news',kind:'reporting',title:'World Cup flights: reported group cost',date:'2026-12-19',people:['4082'],event:'world-cup-atlanta',publisher:'The Sun, reporting on BBC freedom-of-information reporting',url:'https://www.thesun.co.uk/news/41451302/lisa-nandy-world-cup-flights-cost-taxpayers/',relatedUrl:'https://www.bbc.co.uk/news/articles/ck9872g0z686o',summary:'Reporting puts the flights for Nandy and two accompanying officials at around £25,000. This is a reported group cost, not her individual ticket, and may overlap her official travel entry. The underlying FOI response has not been independently obtained by PoundLens.',response:'The department said attendance at major sporting events supports British teams and engagement with international stakeholders. The reporting also says the Government maintained that no rules were breached. This is the reported response, not an independent legal finding.',related:'The July travel entry and FIFA hospitality declaration identify the same World Cup semi-final on 15 July. The disclosures do not establish whether cheaper travel options were considered or what measurable benefits resulted.'}
 ]);
 export function memberUrl(id,name='',year='2026-27'){
- const p=new URLSearchParams({v:'2.1.1',mp:String(id),year});
+ const p=new URLSearchParams({mp:String(id),year});
  if(name)p.set('q',name);
  return 'mps.html?'+p.toString();
 }
 export function ministerialUrl(id,name=''){
- const p=new URLSearchParams({v:'2.1.1'});
+ const p=new URLSearchParams({v:'2.2.0'});
  if(id)p.set('mp',String(id));if(name)p.set('name',name);
  return 'ministerial.html?'+p.toString();
 }
@@ -132,9 +132,9 @@ export function trailCaveat(rows){
  if(rows.every(r=>r.kind==='hospitality'))return 'Separate benefits received at the same event. The figures are declared values of those benefits. The actual funding and any reimbursement need separate evidence.';
  return 'The public travel cost and the value of the benefit received are separate measures. A shared event does not establish that the government paid for the ticket, that anyone was reimbursed, or that either figure was private spending. Do not add the two amounts.';
 }
-export function filterRecords({id='',query='',kind='',department='',event='',party='',provider='',topic='',status='',sort='recent'}={}){
+export function filterRecords({id='',query='',kind='',department='',event='',party='',provider='',topic='',status='',sort='recent',year=''}={}){
  const terms=query.trim().toLocaleLowerCase('en-GB').split(/\s+/).filter(Boolean);
- let rows=records.filter(r=>(!id||r.personId===id)&&(!kind||(r.kind===kind&&!['nil','not-applicable'].includes(r.state)))&&(!department||sources[r.sourceId].department===department)&&(!event||r.event===event)&&(!party||partyOf(r)===party)&&(!provider||r.provider===provider)&&(!topic||topicOf(r)===topic)&&(!status||(status==='review'?['arithmetic-review','format-review','pending'].includes(r.state):r.state===status))&&terms.every(t=>[r.name,people[r.personId]?.name,people[r.personId]?.seat,partyOf(r),r.destination,r.provider,r.title,sources[r.sourceId].department].filter(Boolean).join(' ').toLowerCase().includes(t)));
+ let rows=records.filter(r=>(!id||r.personId===id)&&(!year||r.year===year)&&(!kind||(r.kind===kind&&!['nil','not-applicable'].includes(r.state)))&&(!department||sources[r.sourceId].department===department)&&(!event||r.event===event)&&(!party||partyOf(r)===party)&&(!provider||r.provider===provider)&&(!topic||topicOf(r)===topic)&&(!status||(status==='review'?['arithmetic-review','format-review','pending'].includes(r.state):r.state===status))&&terms.every(t=>[r.name,people[r.personId]?.name,people[r.personId]?.seat,partyOf(r),r.destination,r.provider,r.title,sources[r.sourceId].department].filter(Boolean).join(' ').toLowerCase().includes(t)));
  const fundingOrder=r=>['nil','not-applicable'].includes(r.state)?2:r.kind===(sort==='hospitality-first'?'hospitality':'travel')?0:1;
  return rows.sort((a,b)=>(sort==='amount'?(b.total??-1)-(a.total??-1):['public-first','hospitality-first'].includes(sort)?fundingOrder(a)-fundingOrder(b):0)||(b.date||'').localeCompare(a.date||'')||a.id.localeCompare(b.id));
 }

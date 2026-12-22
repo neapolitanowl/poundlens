@@ -1,0 +1,70 @@
+name: Daily historical public data sync
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: poundlens-historical-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check official source releases (retain previous verified editions)
+        id: sync
+        run: |
+          set +e
+          python scripts/daily-data.py
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then exit "$rc"; fi
+          echo "incomplete=$rc" >> "$GITHUB_OUTPUT"
+          python scripts/council-history.py
+          python scripts/verify-expanded.py
+      - name: Verify reviewed publication and archived editions
+        run: |
+          python scripts/archive-public-records.py
+          python scripts/check-public.py
+      - name: Commit only changed, validated record files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # Ignore validator/header-only churn if no source records or catalogue changed.
+          if git diff --quiet -- apps/web/transparency/expanded/index.json apps/web/transparency/council-sources apps/web/transparency/history && [ -z "$(git ls-files --others --exclude-standard apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history)" ]; then
+            echo 'Published records and coverage unchanged; no commit.'
+            exit 0
+          fi
+          git add apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history
+          if git diff --cached --quiet; then
+            echo 'Nothing changed; no commit or deployment.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(data): sync upstream records'
+          git pull --rebase origin "$BASE_BRANCH"
+          git push origin "HEAD:$BASE_BRANCH"
+          # GITHUB_TOKEN pushes do not trigger a second workflow automatically.
+          gh workflow run deploy.yml --ref "$BASE_BRANCH" -f last_checked_utc="$(python -c 'import json; print(json.load(open("data/processed/daily-check.json"))["last_checked_utc"])')"
+      - name: Save check-time and coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: historical-coverage-check
+          path: data/processed/daily-check.json
+          retention-days: 30
+      - name: Flag incomplete source checks
+        if: steps.sync.outputs.incomplete == '2'
+        run: |
+          echo 'One or more sources require further discovery or were inaccessible. Previous verified records retained.'
+          echo '::warning::Historical source discovery was partial; inspect the check report.'

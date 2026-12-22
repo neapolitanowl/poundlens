@@ -461,7 +461,7 @@ html.profile-open body{position:fixed;top:var(--profile-offset,0px);left:0;right
 
 .dashboard-hero{grid-template-columns:1fr}.home-hero+.home-explorers{margin-top:0}.hero-guide{margin-bottom:22px}.home-explorers .explorer-card h2{margin:0}.home-explorers .explorer-card .explorer-icon{display:none}
 
-/* v2.1.1: mobile-first breathing room, consistent actions and readable funding. */
+/* v2.2.0: mobile-first breathing room, consistent actions and readable funding. */
 :root{line-height:1.65;--page-gap:28px;--panel-pad:24px}
 .shell{padding-inline:clamp(16px,3vw,36px)}
 main.shell{padding-bottom:var(--page-gap)}
@@ -571,7 +571,7 @@ main.shell>section[hidden],.postcode-results[hidden]{display:none}
 .postcode-area[hidden]{display:none!important}
 .postcode-area{min-height:44px}
 
-/* Final v2.1.1 layout fixes: keep the complete short menu on one desktop row. */
+/* Final v2.2.0 layout fixes: keep the complete short menu on one desktop row. */
 @media (min-width:1400px){
  .top .top-inner{max-width:1500px;grid-template-columns:auto minmax(0,1fr) auto;column-gap:20px}
  .top-inner nav{flex-wrap:nowrap;gap:clamp(10px,1vw,16px)}
@@ -790,3 +790,37 @@ main.shell>section[hidden],.postcode-results[hidden]{display:none}
  .minister-type-options [data-quick="all"]{grid-column:1/-1}
  .minister-type-options button{min-width:0;padding:9px 6px}
 }
+
+/* Historical records retain original periods and readable source links. */
+.history-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:18px}
+.history-cards article{padding:18px;display:grid;gap:10px;align-content:start}
+.history-cards a{width:fit-content}
+.history-edition{display:grid;gap:8px;padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.history-edition a{width:fit-content}
+#history-dataset{max-width:100%;width:min(100%,350px);margin:12px 0}
+#records-edition,#interest-edition{width:100%;min-width:0;max-width:100%}
+
+/* Release layout: one primary mobile search followed by evidence trails. */
+.data-freshness:not([hidden]){display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;font-size:.86rem;color:var(--muted);margin:1.2rem 0 0;line-height:1.5}
+.data-freshness a{white-space:normal}
+.home-search-primary{max-width:100%;margin:1.2rem 0 1.65rem}
+.home-search-primary .explorer-card{display:block;padding:clamp(1rem,3vw,1.7rem)}
+.home-search-primary .explorer-icon{display:none}
+.home-search-primary form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem;align-items:center}
+.home-search-primary form label,.home-search-primary .postcode-results{grid-column:1/-1}
+.home-search-primary .postcode-area{grid-column:1/-1}
+.home-search-primary .form-hint{margin:.7rem 0}
+.featured-home{margin:1.8rem 0}
+.home-quick-links{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.4rem 0 2rem}
+.home-detail{margin:1.15rem 0;padding:1.1rem 1.4rem}
+.home-detail>summary{font-size:1.1rem;font-weight:750;cursor:pointer;min-height:36px;display:list-item}
+.home-detail[open]>summary{margin-bottom:1rem}
+#council-form{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+#council-form label{width:100%}
+#council-form input{flex:1;min-width:12rem}
+#council-matches button{padding:1rem;text-align:left}
+#council-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.85rem}
+#expanded-results{display:grid;gap:1rem;margin:1.5rem 0}
+#expanded-results article{padding:1.3rem}
+#expanded-results h3{overflow-wrap:anywhere}
+@media(max-width:600px){.home-search-primary form{display:flex;flex-direction:column;align-items:stretch}.home-quick-links>*{flex:1 1 45%;text-align:center}.data-freshness{font-size:.82rem}.home-detail{padding:1rem}#council-form input{min-width:0;flex-basis:100%}}

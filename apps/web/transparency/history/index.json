@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "dataset": "connections",
+      "sha256": "489b88a3394f1c527e2fb92ff65fb8daa847396fc9a7b3a78870280f8065fcf6",
+      "label": "Connection archive · 6 reviewed trails"
+    },
+    {
+      "dataset": "contracts",
+      "sha256": "4afdf7b9f7c962bdd7ce9db88843927eb3b477743c103d5161bf8921bc214e21",
+      "label": "Contracts Finder 2026-12-17 to 2026-12-18; Find a Tender 2026-12-17 to 2026-12-20 · captured 2026-12-21"
+    },
+    {
+      "dataset": "corrections",
+      "sha256": "8f4d8b7cddb376b7c29d76b46f83f6a7f807084d74580cd2122b249a819a43cc",
+      "label": "Corrections at 2026-12-21"
+    },
+    {
+      "dataset": "councils",
+      "sha256": "0e33cf81e0f934a282cf8b1987a0b28fbd65028d68979d861dd3051305926cf7",
+      "label": "2024-25 to 2025-26"
+    },
+    {
+      "dataset": "departments",
+      "sha256": "c24f242e85eafac6274418ec7caeb4180a3fdc7e80abb835a8daf49919a80cf6",
+      "label": "2021-22 to 2025-26 · July 2026"
+    },
+    {
+      "dataset": "donations",
+      "sha256": "596892da158a3abe78c2abac060cba503ee5921fe7b4c88d9eeaa1de419cfce7",
+      "label": "2026 Q3 (July–September)"
+    },
+    {
+      "dataset": "donors",
+      "sha256": "b0f22e1b170d10b2c04411656a508647d065fbe2a0fac11e719c160e281d8ac3",
+      "label": "2026 Q3 · captured 2026-12-21"
+    },
+    {
+      "dataset": "evidence",
+      "sha256": "ad4dddcc75b829528bafac740a977b3e97ae6cc94b8c48e9db911b065a571e96",
+      "label": "Editorial evidence · dated source records"
+    },
+    {
+      "dataset": "government",
+      "sha256": "009b3dd73602c5bed734d8d2fc113d3a4cd56781c64b4188770ce0e336899089",
+      "label": "2003-04 to 2025-26 · July 2026"
+    },
+    {
+      "dataset": "government-detail",
+      "sha256": "35da391026ee7686abb48e16ff77f8f89757b16c2e03aa895a7b8a6efb9d69f2",
+      "label": "2021-22 to 2025-26"
+    },
+    {
+      "dataset": "inflation",
+      "sha256": "8b6ec02b565f1c4c8c2ae9913e7e2a58903bb69e86e2e6a84486e90d99ea71d1",
+      "label": "2003-04 to 2025-26"
+    },
+    {
+      "dataset": "interests",
+      "sha256": "c3b8b664bbb4de970998f704487ad48bd0803e1d7c22a1b2f4a87af579bdf12e",
+      "label": "Register at 2026-12-21"
+    },
+    {
+      "dataset": "ministerial",
+      "sha256": "afa285cd691fde054b5774b364f4aa41c433461f6dddce7a1cdc3225b0eaf775",
+      "label": "Reviewed 2026-12-21 · 2026-27"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import {groups,metricLabel,reportValue,scopeLabels,groupLabel} from './report-model.mjs?v=2.1.1';
+import {groups,metricLabel,reportValue,scopeLabels,groupLabel} from './report-model.mjs?v=2.2.0&ui=6';
 export const labels={annualTotal:'Total annual business costs',paid:'Published claim payments',salary:'Basic salary',office:'Annual office spend',staffing:'Annual staffing spend',accommodation:'Annual accommodation spend',travel:'Annual travel & subsistence'};
 for(const [dim,entries] of Object.entries(groups))for(const k of Object.keys(entries))labels[`report:${dim}:${k}`]=metricLabel(dim,k);
 for(const scope of Object.keys(scopeLabels))for(const item of Object.keys(groups.item)){const key=scope+'|'+item;labels['report:scope:'+key]=groupLabel('scope',key)+' · paid'}

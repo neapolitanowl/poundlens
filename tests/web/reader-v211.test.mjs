@@ -47,10 +47,10 @@ test('complete outward code uses official all-constituency list, and partial inw
 test('compact profile share keeps all six accessible, branded actions and preserves the selected year',()=>{
  const markup=shareMarkup('mps.html?v=2.1.1&year=2025-26&mp=4082','Lisa Nandy – published MP expenses 2025-26',{compact:true});
  assert.match(markup,/share-bar-compact/);
- for(const name of ['Copy link','Share on WhatsApp','Share on Facebook','Share on X','Share on Messenger','Copy citation HTML'])
+ for(const name of ['Copy link','Share on WhatsApp','Share on Facebook','Share on X','Share on Messenger','Copy citation + link'])
   assert.ok(markup.includes('aria-label="'+name+'"'),name);
  assert.equal((markup.match(/class="[^"]*share-control[^"]*"/g)||[]).length,6);
- assert.match(markup,/data-copy-share="https:\/\/neapolitanowl\.github\.io\/poundlens\/mps\.html\?v=2\.1\.1&amp;year=2025-26&amp;mp=4082"/);
+ assert.match(markup,/data-copy-share="https:\/\/neapolitanowl\.github\.io\/poundlens\/mps\.html\?year=2025-26&amp;mp=4082"/);
  assert.doesNotMatch(shareMarkup('mps.html?mp=4082','MP report',{compact:false}),/share-bar-compact/);
  assert.equal(shareMarkup('https://other.example/x','unsafe',{compact:true}),'');
 });
@@ -62,7 +62,7 @@ test('all record pages use compact sharing by default with six accessible action
   assert.match(markup,/share-bar-compact/);
   assert.equal((markup.match(/class="[^"]*share-control[^"]*"/g)||[]).length,6);
   assert.match(markup,/aria-label="Copy link"/);
-  assert.match(markup,/aria-label="Copy citation HTML"/);
+  assert.match(markup,/aria-label="Copy citation \+ link"/);
   assert.match(markup,/aria-label="Share on Messenger"/);
  }
 });
