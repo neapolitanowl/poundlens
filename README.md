@@ -626,3 +626,51 @@ link to source-bound rows through the interactive profile, not a unique picture
 for every claim line. External platforms control their own preview caches.
 The site-size guard enforces 1 GB and a 25 MiB per-file limit on the staged site.
 Public links omit version parameters; asset cache-busting remains separate.
+
+#### v2.2.0 — final navigation and expense explanation polish (22 December 2026)
+
+This is a presentation-only overlay for the v2.2.0 historical release, not a
+replacement for the repository or its published snapshots. All eleven primary
+pages use the same navigation and breadcrumbs. The home page exposes MP,
+government and council searches together. Council searches accept the home
+query, display reviewed net revenue outturn figures, and retain source links
+when figures are unavailable. Existing council history remains unchanged.
+
+Every individual IPSA claim now explains the payment, published purpose, date
+interpretation and applicable rules, without treating a year-end aggregate or
+supplier processing date as an incurred date. Where supported, standard
+accommodation budgets are shown alongside annual rent, but a line amount is
+not a compliance decision or the remaining annual budget. For 2025–26 the
+official Scheme's Schedule 1 identifies London-area constituencies (including
+some outside Greater London). Year-specific benchmark values are verified for
+2024–25, 2025–26 and 2026–27; earlier periods use the applicable official scheme
+and individual budget figures when present.
+
+Ministerial records show actual entered dates and publication dates separately,
+explain the cost scope and calculate the arithmetic on exact integer pence.
+Unreconciled or malformed rows retain their original amounts and are excluded
+from exact totals; nil/unknown components are not silently converted to zero.
+A London departure is no longer displayed as an assumed actual itinerary.
+Separate reporting on the Atlanta delegation is explicitly attributed and does
+not enter official totals; the underlying FOI response has not been obtained.
+Historical declarations distinguish travel, hospitality, gifts, meetings and
+political funding. Council, department and procurement summary records explain
+annual reporting periods and award-notice versus payment distinctions.
+
+Use the final overlay on top of your installed v2.2.0 release. Unzip at the
+repository root (preserving directories); do not remove the existing data,
+archive, source history or generated data. Asset cache keys advance to UI 7;
+the release version and data schema stay at 2.2.0. Run the usual publication
+pipeline and tests before deploying.
+
+```bash
+node --test tests/web/*.test.mjs
+python3 -m unittest discover -s tests/unit
+python3 scripts/verify-expanded.py
+python3 scripts/archive-public-records.py --verify-current
+python3 scripts/check-public.py
+```
+
+The final overlay adds tests for common navigation, the real council lookup
+fallback, IPSA date/funding/cap interpretation and ministerial arithmetic.
+No archived official data values or source catalogue entries have been changed.

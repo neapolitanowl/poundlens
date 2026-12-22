@@ -1,6 +1,6 @@
-import './site-stats.mjs?v=2.2.0&ui=6';
-import {bindPostcodeSearch} from './postcode-search.mjs?v=2.2.0&ui=6';
-import './support.mjs?v=2.2.0&ui=6';
+import './site-stats.mjs?v=2.2.0&ui=7';
+import {bindPostcodeSearch} from './postcode-search.mjs?v=2.2.0&ui=7';
+import './support.mjs?v=2.2.0&ui=7';
 // Retain old shared bookmarks and old navigation anchors without external redirects.
 const current=new URL(location.href);const params=current.searchParams;
 const hash=current.hash;

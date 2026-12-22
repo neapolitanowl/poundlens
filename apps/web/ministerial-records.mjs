@@ -1,8 +1,8 @@
 // Reviewed public transparency records, captured 2026-12-21 from official previews.
 // Values are integer pence; nil, pending, malformed and missing are distinct.
 // IDs link to independently verified UK Parliament member profiles, not names alone.
-import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.0&ui=6';
-import {ministerialTravel,source} from './ministerial.mjs?v=2.2.0&ui=6';
+import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.0&ui=7';
+import {ministerialTravel,source} from './ministerial.mjs?v=2.2.0&ui=7';
 export const reviewedOn='2026-12-21';
 export const people=expandedPeople;
 const dcms='Department for Culture, Media and Sport (DCMS)';
@@ -67,7 +67,7 @@ export function memberUrl(id,name='',year='2026-27'){
  return 'mps.html?'+p.toString();
 }
 export function ministerialUrl(id,name=''){
- const p=new URLSearchParams({v:'2.2.0'});
+ const p=new URLSearchParams();
  if(id)p.set('mp',String(id));if(name)p.set('name',name);
  return 'ministerial.html?'+p.toString();
 }

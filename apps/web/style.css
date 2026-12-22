@@ -824,3 +824,40 @@ main.shell>section[hidden],.postcode-results[hidden]{display:none}
 #expanded-results article{padding:1.3rem}
 #expanded-results h3{overflow-wrap:anywhere}
 @media(max-width:600px){.home-search-primary form{display:flex;flex-direction:column;align-items:stretch}.home-quick-links>*{flex:1 1 45%;text-align:center}.data-freshness{font-size:.82rem}.home-detail{padding:1rem}#council-form input{min-width:0;flex-basis:100%}}
+
+/* Final v2.2.0 polish — every main page uses the same visible navigation. */
+.top .top-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:8px 20px;max-width:1320px;padding-block:12px}
+.top .top-inner .brand{grid-column:1;grid-row:1}
+.top .top-inner .header-actions{grid-column:2;grid-row:1;justify-content:flex-end}
+.top .top-inner .main-nav{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px 8px;min-width:0}
+.top .main-nav a{display:flex;justify-content:center;align-items:center;text-align:center;min-height:38px;padding:8px 10px;line-height:1.25;border-radius:7px;white-space:normal;color:var(--ink)}
+.top .main-nav a:hover,.top .main-nav a[aria-current="page"]{background:var(--soft);color:var(--green);text-decoration:none}
+.top .main-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--green)}
+.breadcrumbs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:.87rem;font-weight:500;color:var(--sub);margin:6px 0 14px;line-height:1.4}
+.breadcrumbs a{font-weight:650}
+.home-search-primary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin:1.2rem 0 1.8rem}
+.home-search-primary .explorer-card{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0;padding:clamp(16px,2vw,25px)}
+.home-search-primary .explorer-card h2{font-size:clamp(20px,2vw,25px);line-height:1.22;margin:0}
+.home-search-primary .explorer-card p{margin:0;min-height:0}
+.home-search-primary .explorer-card form{display:flex;flex-direction:column;align-items:stretch;gap:9px;width:100%;margin-top:auto}
+.home-search-primary .explorer-card label{margin:0;font-size:.88rem}
+.home-search-primary .explorer-card input,.home-search-primary .action-button{width:100%;min-width:0;max-width:100%;min-height:46px}
+.home-search-primary .explorer-card .form-hint{margin:0;font-size:.8rem;line-height:1.4}
+.home-search-primary .explorer-card .explorer-links{display:flex;flex-wrap:wrap;gap:7px 12px;align-self:stretch;margin-top:2px}
+.spending-explanation{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:14px;margin:14px 0;min-width:0;overflow-wrap:anywhere;color:var(--ink);font-size:.91rem;line-height:1.55}
+.spending-explanation h4,.spending-explanation h5{font-size:1rem;margin:0 0 8px}
+.spending-explanation p{margin:6px 0;color:var(--ink)}
+.expense-context-details{margin-top:12px}
+.expense-context-details summary{font-weight:750;color:var(--green);cursor:pointer;padding:7px 0}
+.expense-context-details .table-scroll{margin:8px 0;background:var(--paper)}
+.expense-context-details th,.expense-context-details td{font-size:.83rem;white-space:normal;text-align:left;padding:8px;min-width:100px}
+.council-note{margin:10px 0;color:var(--sub)}
+#council-detail,#council-detail .record-links{min-width:0}
+#council-figures .stat strong{display:block;font-size:1.25rem;margin:5px 0;overflow-wrap:anywhere}
+@media(max-width:1000px){.home-search-primary{grid-template-columns:repeat(2,minmax(0,1fr))}.home-search-primary .explorer-card:last-child{grid-column:1/-1}.top .main-nav a{font-size:13px}}
+@media(max-width:650px){.home-search-primary{grid-template-columns:minmax(0,1fr);gap:12px}.home-search-primary .explorer-card:last-child{grid-column:auto}.top .top-inner{gap:8px;padding-block:10px}.top .top-inner .main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.top .main-nav a{font-size:12px;padding:7px 4px;min-height:40px}.spending-explanation{padding:10px}}
+@media(max-width:365px){.top .top-inner .main-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.top .top-inner .brand{font-size:17px}.top .top-inner .header-actions{gap:4px}.top .top-inner .header-actions :is(.support-trigger,.theme-switch){width:62px;font-size:10px}}
+.council-panel{padding:clamp(16px,2.5vw,28px);margin:16px 0}
+.council-panel h2{margin-bottom:10px}
+.council-panel #council-coverage{margin-bottom:12px}
+.council-panel #council-sources{margin-top:10px}

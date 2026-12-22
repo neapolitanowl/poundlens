@@ -1,6 +1,6 @@
-import {donorSource,donorPage} from './donor-model.mjs?v=2.2.0&ui=6';
-import {records,sources,fundingEvidence,fundingMarkup,trailCaveat} from './ministerial-records.mjs?v=2.2.0&ui=6';
-import {shareMarkup} from './share.mjs?v=2.2.0&ui=6';
+import {donorSource,donorPage} from './donor-model.mjs?v=2.2.0&ui=7';
+import {records,sources,fundingEvidence,fundingMarkup,trailCaveat} from './ministerial-records.mjs?v=2.2.0&ui=7';
+import {shareMarkup} from './share.mjs?v=2.2.0&ui=7';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=p=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
 const source=(url,label)=>'<a href="'+esc(url)+'" rel="noopener noreferrer">'+esc(label)+' ↗</a>';

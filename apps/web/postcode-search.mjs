@@ -1,4 +1,4 @@
-import {isPostcode,isPostcodePrefix,postcodeConstituencies} from './reader-model.mjs?v=2.2.0&ui=6';
+import {isPostcode,isPostcodePrefix,postcodeConstituencies} from './reader-model.mjs?v=2.2.0&ui=7';
 
 // Shared by the home and MP pages. Never add a raw postcode to a link or analytics event.
 export function bindPostcodeSearch({input,status,results,onResults=()=>{},onSelect,onText=()=>{},button,areaButton}){

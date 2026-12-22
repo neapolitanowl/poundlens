@@ -59,7 +59,7 @@ for(const e of expanded.entries){
  const d=read('transparency/expanded/'+e.file);
  for(const r of d.rows){
   const year=r.date.slice(0,4),id=aliases.get(r.person.toLowerCase().trim())||'';
-  (yearRows[year]??=[]).push({e:{dataset:e.dataset,title:e.title,url:e.url},r});
+  (yearRows[year]??=[]).push({e:{dataset:e.dataset,title:e.title,url:e.url,published:e.published||null},r});
   cards.push({slug:'ministerial/'+r.id,id,person:r.person,amount:gbp(r.amount),funding:r.status+(r.provider?' · '+r.provider:''),what:r.what+(r.destination?' · '+(r.departure?r.departure+' → ':'')+r.destination:''),period:r.date,source:e.title,sourceUrl:e.url,credit:portraitCredits[id]?.credit||'',target:'historical-data.html?'+new URLSearchParams({kind:'ministerial',year,record:r.id}),note:r.kind==='hospitality'?'Value received; payment or reimbursement not established.':'Published source record; see original for coverage.'});
  }
 }

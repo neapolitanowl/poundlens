@@ -1,8 +1,8 @@
-import './site-stats.mjs?v=2.2.0&ui=6';
-import {types,donorTotals} from './donor-model.mjs?v=2.2.0&ui=6';
-import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.2.0&ui=6';
-import {byParty} from './public-spending.mjs?v=2.2.0&ui=6';
-import {money,number} from './model.mjs?v=2.2.0&ui=6';
+import './site-stats.mjs?v=2.2.0&ui=7';
+import {types,donorTotals} from './donor-model.mjs?v=2.2.0&ui=7';
+import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.2.0&ui=7';
+import {byParty} from './public-spending.mjs?v=2.2.0&ui=7';
+import {money,number} from './model.mjs?v=2.2.0&ui=7';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=(page,p={},hash='')=>page+'.html?'+new URLSearchParams({...p})+hash;

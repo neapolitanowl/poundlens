@@ -13,7 +13,7 @@ import runpy
 history_validator=runpy.run_path(str(root.parent.parent/'scripts/archive-public-records.py'))['verify_current']
 _,history_files=history_validator(root)
 allowed.update(history_files)
-allowed.update({'public-history.mjs','history.html','history.mjs','councils.html','councils.mjs','historical-data.html','historical-data.mjs','freshness.mjs'})
+allowed.update({'public-history.mjs','history.html','history.mjs','councils.html','councils.mjs','historical-data.html','historical-data.mjs','freshness.mjs','spending-context.mjs'})
 allowed.update(runpy.run_path(str(root.parent.parent/'scripts/verify-expanded.py'))['verify'](root))
 journey_validator=runpy.run_path(str(root.parent.parent/'scripts/build-journeys.py'))['validate']
 for p in (root/'journeys').glob('*.json'):

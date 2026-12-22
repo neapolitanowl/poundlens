@@ -50,3 +50,20 @@ test('legacy bookmarks preserve MP, year, search and anchor without a redirect l
  assert.equal(u.hash,'#methodology');
  assert.equal(redirect('index.html?v='+version).length,0);
 });
+
+test('all primary pages have a consistent complete menu and breadcrumbs directly below the heading',()=>{
+ const expected=pages.slice().sort();
+ for(const p of pages){
+  const html=read(p),nav=html.match(/<nav class="main-nav" aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav,p);
+  const hrefs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).sort();
+  assert.deepEqual(hrefs,expected,p);
+  assert.equal((nav.match(/aria-current="page"/g)||[]).length,1,p);
+  assert.match(html,/<\/h1><nav class="breadcrumbs" aria-label="Breadcrumb">/,p);
+ }
+});
+test('home exposes MP, national and council spending searches in the same grid',()=>{
+ const grid=read('index.html').split('<div class="home-search-primary">')[1].split('<section class="featured-home">')[0];
+ for(const page of ['mps','government','councils'])assert.match(grid,new RegExp('form action="'+page+'\\.html" method="get"'));
+ assert.match(read('councils.html'),/id="council-browse"/);
+});

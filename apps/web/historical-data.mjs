@@ -1,3 +1,4 @@
+import {ministerExplanation,ministerContextMarkup} from './spending-context.mjs?v=2.2.0&ui=7';
 import {shareMarkup} from './share.mjs';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
 const link=(url,text)=>{const e=node('a',text);e.href=url;return e};
@@ -22,12 +23,13 @@ function card(entry){
   box.append(node('h3',e.title),node('p',e.status),link(e.url,'Original source ↗'));return box
  }
  if(e.dataset==='funding'){
-  box.append(node('p',r.type+' · '+r.accepted),node('h3',r.donor||'Donor name not published'),node('strong',money(r.amount)),node('p','Recipient: '+r.party+(r.unit?' · '+r.unit:'')),node('p',r.donorStatus+' · '+r.decision),link('https://search.electoralcommission.org.uk/Search/Donations?query='+encodeURIComponent(r.reference),'Official register · '+r.reference+' ↗'));
+  box.append(node('p',r.type+' · Date accepted: '+(r.accepted||'Not published')),node('h3',r.donor||'Donor name not published'),node('strong',money(r.amount)),node('p','Recipient: '+r.party+(r.unit?' · '+r.unit:'')),node('p',r.donorStatus+' · '+r.decision),node('p','Funding: '+(r.type==='Public Funds'?'Public funds declared for the party.':r.type==='Cash'?'Declared cash donation; not classified as public funds.':r.type==='Non Cash'?'Declared benefit in kind; not a cash payment.':'Separate funding category; public payment not established.')+' This is a party funding record, not a personal expense.'),node('p','Date received: '+(r.received||'Not separately published')+' · Publication date: '+(e.published||'Not separately published')),link('https://search.electoralcommission.org.uk/Search/Donations?query='+encodeURIComponent(r.reference),'Official register · '+r.reference+' ↗'));
  }else{
   box.id=r.id;box.append(node('p',r.status+' · '+r.date),node('h3',r.person+' — '+(r.what||'Declaration')),node('strong',money(r.amount)));
   if(r.provider)box.append(node('p',(r.status.startsWith('Gift given')?'Recipient / organisation: ':'Provider / organisation: ')+r.provider));if(r.outcome)box.append(node('p','Recorded outcome: '+r.outcome));
   if(r.destination)box.append(node('p','Destination: '+r.destination+(r.departure?' · From '+r.departure:'')));
   if(r.travel!=null||r.associated!=null)box.append(node('p','Travel subtotal: '+money(r.travel)+' · associated costs: '+money(r.associated)));
+  const context=node('div');context.innerHTML=ministerContextMarkup(ministerExplanation(r,e),{guidance:r.kind==='travel'});box.append(context);
   box.append(link(e.url,'Original government table · row '+r.row+' ↗'),node('p',''),link('mps.html?'+new URLSearchParams({q:r.person}),'Find this name in MP expense records →'));
   const div=node('div');div.innerHTML=shareMarkup('historical-data.html?'+new URLSearchParams({kind:'ministerial',year:r.date.slice(0,4),record:r.id}),r.person+' — '+money(r.amount)+' · '+r.what,{slug:'ministerial/'+r.id,citation:r.person+' — '+money(r.amount)+' ('+r.status+': '+r.what+', '+r.date+'). Source: '+e.title+' '+e.url});box.append(div)
  }

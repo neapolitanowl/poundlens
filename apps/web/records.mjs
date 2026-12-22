@@ -1,11 +1,11 @@
-import {historyEntries,readHistory,yearOfDate} from './public-history.mjs?v=2.2.0&ui=6';
-import {shareMarkup} from './share.mjs?v=2.2.0&ui=6';
-import {spendingUnit} from './reader-model.mjs?v=2.2.0&ui=6';
-import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.2.0&ui=6';
-import './support.mjs?v=2.2.0&ui=6';
-import {evidence,officialCaseUrl} from './evidence.mjs?v=2.2.0&ui=6';
-import {sharedCases,statements} from './editorial.mjs?v=2.2.0&ui=6';
-import {csv} from './model.mjs?v=2.2.0&ui=6';
+import {historyEntries,readHistory,yearOfDate} from './public-history.mjs?v=2.2.0&ui=7';
+import {shareMarkup} from './share.mjs?v=2.2.0&ui=7';
+import {spendingUnit} from './reader-model.mjs?v=2.2.0&ui=7';
+import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.2.0&ui=7';
+import './support.mjs?v=2.2.0&ui=7';
+import {evidence,officialCaseUrl} from './evidence.mjs?v=2.2.0&ui=7';
+import {sharedCases,statements} from './editorial.mjs?v=2.2.0&ui=7';
+import {csv} from './model.mjs?v=2.2.0&ui=7';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const linkContractSearch=n=>'<a href="records.html?'+esc(new URLSearchParams({view:'contracts',q:n}))+'">Search contract notices (not proof of identity)</a>';
@@ -34,9 +34,9 @@ const sameNameAwards=n=>contracts?.rows.filter(r=>r.suppliers.some(s=>nameKey(s)
 const cache=new Map();
 async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=2.2.0');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
 const sources={
- departments:'Departmental totals use HM Treasury’s Total Managed Expenditure accounting framework. They include accounting changes, not just cash paid out. Other expenditure is separate; do not add these figures to the government functions or MPs’ expenses.',
- councils:'English local authorities only. Net revenue service spending after certain income offsets, not capital expenditure or all council spending. Compare authorities of the same type. Some authorities did not return data; missing is not zero. A negative figure may reflect net income.',
- contracts:'Published award notices with named suppliers, not proof of signed contracts, payments, wrongdoing or total procurement. Multiple awards can appear on one notice; notices may overlap across platforms. Values may be missing or in other currencies; do not add them together.',
+ departments:'Public spending · financial-year totals, not individual payments or dates. Departmental totals use HM Treasury’s Total Managed Expenditure accounting framework. They include accounting changes, not just cash paid out. Other expenditure is separate; do not add these figures to the government functions or MPs’ expenses.',
+ councils:'Public spending · English local authorities only. Net revenue service spending after certain income offsets, not capital expenditure or all council spending. Compare authorities of the same type. Some authorities did not return data; missing is not zero. A negative figure may reflect net income.',
+ contracts:'Public procurement · payment not established. Notice date is the publication/notice date, not necessarily the contract award, delivery or payment date. Published award notices with named suppliers, not proof of signed contracts, payments, wrongdoing or total procurement. Multiple awards can appear on one notice; notices may overlap across platforms. Values may be missing or in other currencies; do not add them together.',
  donations:'Political party donations and public funding accepted in the quarter are separate from amounts reported, which may include late reports, returns or aggregation. Donations do not establish influence or misconduct.',
  donors:'Cash donations, non-cash support, public funding and exempt trust records are shown separately. Party funding is not an MP’s personal income or expenditure. A named donor does not establish influence over a policy.',
  evidence:'Independently selected official findings, announcements, original statements, responses and PoundLens corrections. This archive is not exhaustive; absence is not evidence of innocence or wrongdoing. Never equate a notice with a finding.'
@@ -79,10 +79,10 @@ function render(){
   $('record-summary').innerHTML='<div class="stats gov-stats">'+[['Departmental expenditure',data.departmentTotal[i]],['Other expenditure',data.otherTotal[i]],['Total managed expenditure',data.total[i]]].map(([l,v])=>'<div class="stat"><span>'+l+'</span><strong class="value">'+spendingUnit(v,y,'total')+'</strong></div>').join('')+'</div>';
   columns=['Department / accounting group','Actual spending'];items=set.filter(r=>match(r.name)).map(r=>({v:r.values[i],cells:[esc(r.name),spendingUnit(r.values[i],y,'total')],csv:[r.name,r.values[i]*1e6,y,data.source]}));
  }else if(kind==='councils'){
-  const set=data.years[y].rows,i=Number(m);columns=['Local authority','Authority classification','Net expenditure','Certified return'];
-  items=set.filter(r=>match(r.name+' '+authorityType(r.type)+' '+r.ons)).map(r=>({v:r.values[i],cells:[esc(r.name),esc(authorityType(r.type)),compactPounds(r.values[i]),r.certification==='Y'?'Yes':r.certification==='N'?'No':'Not stated'],csv:[r.name,authorityType(r.type),r.values[i],r.certification,r.ons,y,data.labels[i],data.years[y].source]}));
+  const set=data.years[y].rows,i=Number(m);columns=['Local authority','Authority classification','Net public expenditure','Certified return'];
+  items=set.filter(r=>match(r.name+' '+authorityType(r.type)+' '+r.ons)).map(r=>({v:r.values[i],cells:[(/^E\d{8}$/.test(r.ons)?'<a href="councils.html?'+esc(new URLSearchParams({council:r.ons,year:y}))+'">'+esc(r.name)+'</a>':esc(r.name)),esc(authorityType(r.type)),compactPounds(r.values[i]),r.certification==='Y'?'Yes':r.certification==='N'?'No':'Not stated'],csv:[r.name,authorityType(r.type),r.values[i],r.certification,r.ons,y,data.labels[i],data.years[y].source]}));
  }else if(kind==='contracts'){
-  columns=['Award notice / buyer','Recipient(s)','Reported award value','Notice date / status'];
+  columns=['Award notice / buyer','Recipient(s)','Reported award value (not payment)','Notice date / status'];
   items=data.rows.filter(r=>(!y||yearOfDate(r.noticeDate)===y)&&(!m||r.source===m)&&match([r.title,r.buyer,...r.suppliers,r.ocid].join(' '))).map(r=>({v:r.noticeDate,cells:[ext(r.url,r.title)+'<span class="member-seat">'+esc(r.buyer)+' · '+esc(r.source)+'</span>',r.suppliers.map(esc).join('<br>'),amount(r.amount,r.currency),esc(r.noticeDate)+'<span class="member-seat">'+esc(r.status)+'</span>'],csv:[r.title,r.buyer,r.suppliers.join('; '),r.amount,r.currency,r.noticeDate,r.status,r.url]}));
  }else if(kind==='donations'){
   columns=['Party','Donations accepted','Public funding','Total reported','Total accepted'];

@@ -1,7 +1,7 @@
-import {spendingUnit,denominator,populationSource,householdSource} from './reader-model.mjs?v=2.2.0&ui=6';
-import {realAmount} from './inflation.mjs?v=2.2.0&ui=6';
-import {governmentRows,governmentTotal,billions} from './public-spending.mjs?v=2.2.0&ui=6';
-import {csv} from './model.mjs?v=2.2.0&ui=6';
+import {spendingUnit,denominator,populationSource,householdSource} from './reader-model.mjs?v=2.2.0&ui=7';
+import {realAmount} from './inflation.mjs?v=2.2.0&ui=7';
+import {governmentRows,governmentTotal,billions} from './public-spending.mjs?v=2.2.0&ui=7';
+import {csv} from './model.mjs?v=2.2.0&ui=7';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtYear=y=>y.replace('-','–');
@@ -16,7 +16,7 @@ function render(){
  const total=key=>governmentTotal(data,year,key),tes=total('tes'),tme=total('tme');
  $('gov-overview').innerHTML=[['Total government spending',tme,'Treasury total managed expenditure'],['Spending on public services',tes,'Treasury expenditure on services'],['Non-service accounting adjustments',total('adjustments'),'Different accounting treatment; not another spending programme']].map(([label,note,subtitle])=>'<div class="stat"><span>'+label+'</span><strong class="value">'+display(note)+'</strong><span>'+subtitle+'</span></div>').join('');
  const mode=$('gov-unit').value,di=detail?.years.indexOf(year)??-1,d=denominator(year,mode);
- $('gov-denominator').innerHTML=mode==='person'||mode==='household'?(d?'Illustrative average: '+d.toLocaleString('en-GB')+' '+(mode==='person'?'UK residents':'UK households')+' in '+year.slice(0,4)+'. Not your personal tax bill. <a href="'+(mode==='person'?populationSource:householdSource)+'">ONS source ↗</a>':'No matching population or household denominator is available for this year. Select totals.'):'Amounts are rounded for display. Download exact published source figures.';
+ $('gov-denominator').innerHTML=mode==='person'||mode==='household'?(d?'Illustrative average: '+d.toLocaleString('en-GB')+' '+(mode==='person'?'UK residents':'UK households')+' in '+year.slice(0,4)+'. Not your personal tax bill. <a href="'+(mode==='person'?populationSource:householdSource)+'">ONS source ↗</a>':'No matching population or household denominator is available for this year. Select totals.'):'Public spending · financial-year aggregate, not individual payments or payment dates. Amounts are rounded for display. Download exact published source figures.';
  const detailRows=di<0?[]:detail.rows.filter(r=>r.values[di]!==null&&(!query||query.toLowerCase().split(/\s+/).filter(Boolean).every(t=>(r.label+' '+plainLabel(r.label)).toLowerCase().includes(t))));
  const queryParents=new Set(detailRows.map(r=>r.parent));
  const rows=governmentRows(data,year,query).concat(query?governmentRows(data,year).filter(r=>!r.parent&&queryParents.has(r.id)&&!governmentRows(data,year,query).some(x=>x.id===r.id)):[]);

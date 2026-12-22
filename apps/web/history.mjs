@@ -1,4 +1,4 @@
-import {historyEntries,archivePath,readHistory} from './public-history.mjs?v=2.2.0&ui=6';
+import {historyEntries,archivePath,readHistory} from './public-history.mjs?v=2.2.0&ui=7';
 const $=id=>document.getElementById(id);
 const groups=[
  ['MP expenses','2010–11 onwards · financial-year selector','mps.html','https://www.theipsa.org.uk/mp-staffing-business-costs'],
