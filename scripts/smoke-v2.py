@@ -66,7 +66,7 @@ with sync_playwright() as p:
     assert len(analytics_requests())==count_after_withdrawal
     assert page.locator('#mp-search').is_visible()
     assert page.locator('.header-actions .preview').count()==0
-    assert page.locator('footer .footer-version').inner_text()=='v2.2.2'
+    assert page.locator('footer .footer-version').inner_text()=='v2.2.4'
     page.locator('.header-actions .support-trigger').wait_for()
     assert page.evaluate("document.querySelector('.support-trigger').offsetHeight===document.querySelector('#theme-toggle').offsetHeight && document.querySelector('.support-trigger').offsetWidth===document.querySelector('#theme-toggle').offsetWidth")
     for width in [320,390,768,1024,1440]:
@@ -117,7 +117,7 @@ with sync_playwright() as p:
     page.wait_for_function("() => document.querySelector('#members tr td:nth-child(2)')?.textContent.includes('Labour')")
     page.locator('#theme-toggle').click()
     theme=page.locator('html').get_attribute('data-theme')
-    page.goto(BASE+'government.html?v=2.2.2')
+    page.goto(BASE+'government.html?v=2.2.4')
     assert page.locator('html').get_attribute('data-theme')==theme
     page.locator('.gov-drill summary').first.click()
     page.locator('.gov-detail-row').first.wait_for()
@@ -136,6 +136,7 @@ with sync_playwright() as p:
     trip=page.locator('#dcmsQ2-1')
     assert '£950.00' in ticket.locator('.minister-amount').inner_text()
     assert 'Declared value of benefit received' in ticket.inner_text()
+    ticket.locator('.record-extra > summary').click()
     assert 'Provided by' in ticket.inner_text() and 'FIFA' in ticket.inner_text()
     assert ticket.locator('.funding-facts > div').count()==2
     assert 'Government paid for this item?' not in ticket.inner_text()
@@ -144,6 +145,8 @@ with sync_playwright() as p:
     assert 'Approx. £9,919' in trip.inner_text()
     assert 'Reported public travel cost' in trip.inner_text()
     assert 'Public spending · government travel' in trip.inner_text()
+    assert 'Reported by' in trip.inner_text()
+    trip.locator('.record-extra > summary').click()
     assert 'Public spending reported by' in trip.inner_text()
     assert trip.locator('.funding-facts > div').count()==2
     assert 'Payment method not specified' not in trip.inner_text()
@@ -183,15 +186,17 @@ with sync_playwright() as p:
     assert page.locator('[data-quick="all"]').get_attribute('aria-pressed')=='true'
     assert page.locator('#minister-results .minister-record').count()==2
     page.locator('[data-quick="linked"]').click()
-    # Source links and the icon toolbar belong to a single disclosure footer.
+    # Source remains visible in the compact record; share controls have a separate footer.
     for width in [320,390,768,1440]:
         page.set_viewport_size({'width':width,'height':844})
         assert page.locator('.minister-quick').evaluate('''e=>[...e.querySelectorAll('button')].every(b=>{
           const r=b.getBoundingClientRect(), p=e.getBoundingClientRect();
           return r.height>=44 && r.left>=p.left-1 && r.right<=p.right+1;
         })'''), f'Ministerial filters overflow at {width}px'
-        assert ticket.locator('.minister-record-footer .minister-source').count()==1
-        assert ticket.locator('.minister-record-footer .share-bar-compact .share-control').count()==6
+        assert ticket.locator('.record-source-brief a').count()==1
+        assert ticket.locator('.record-source-brief a').is_visible()
+        assert ticket.locator('.record-extra').get_attribute('open') is None
+        assert ticket.locator('.minister-record-footer .share-bar-compact .share-control').count()==7
         assert ticket.evaluate('''e=>{
           const pairs=[...e.querySelectorAll('.funding-facts > div')];
           const aligned=pairs.every(p=>Math.abs(p.querySelector('dt').getBoundingClientRect().left-p.querySelector('dd').getBoundingClientRect().left)<1&&getComputedStyle(p.querySelector('dd')).textAlign==='left');
@@ -209,9 +214,9 @@ with sync_playwright() as p:
     desktop.locator('#dcmsJuly-3 .minister-record-footer').wait_for()
     assert desktop.locator('#dcmsJuly-3 .minister-record-footer').evaluate('''e=>{
       const controls=[...e.querySelectorAll('.share-control')];
-      const source=e.querySelector('.minister-source').getBoundingClientRect();
+      const source=e.closest('article').querySelector('.record-source-brief').getBoundingClientRect();
       const share=e.querySelector('.share-bar-compact').getBoundingClientRect();
-      return controls.length===6&&source.right<=share.left+1&&controls.every(c=>c.getBoundingClientRect().width<=32&&c.getBoundingClientRect().height<=32&&parseFloat(getComputedStyle(c,'::before').width)<=30);
+      return controls.length===7&&source.bottom<=share.top+1&&controls.every(c=>c.getBoundingClientRect().width<=32&&c.getBoundingClientRect().height<=32&&parseFloat(getComputedStyle(c,'::before').width)<=30);
     }''')
     desktop.close()
     page.goto(BASE+'connections.html')
@@ -222,7 +227,7 @@ with sync_playwright() as p:
     assert trail.locator('[data-funding-kind=public-travel]').count()==1
     assert 'FIFA' in trail.inner_text() and '£950.00' in trail.inner_text()
     assert 'Do not add the two amounts' in trail.inner_text()
-    assert trail.locator('.share-bar-compact .share-control').count()==6
+    assert trail.locator('.share-bar-compact .share-control').count()==7
     assert 'Estimated value, not cash paid to the minister' not in trail.inner_text()
     page.goto(BASE+'records.html?view=donors&q=Ben+Delo')
     page.locator('.donor-profile').wait_for()
@@ -238,15 +243,15 @@ with sync_playwright() as p:
     assert page.locator('.donor-party-grid').get_by_text('Reform UK').count()==1
     page.click('#records-clear')
     assert page.locator('#records-search').input_value()==''
-    page.goto(BASE+'mps.html?v=2.2.2&year=2025-26&mp=4082')
+    page.goto(BASE+'mps.html?v=2.2.4&year=2025-26&mp=4082')
     page.locator('#profile[open] .reader-summary').wait_for(timeout=30000)
-    assert 'MP expenses and everyday household bills' in page.locator('.reader-summary').inner_text()
+    assert 'Household bills and public payments' in page.locator('.reader-summary').inner_text()
     assert 'Staffing and office costs (annual)' not in page.locator('.reader-summary').inner_text()
     assert page.locator('.profile-minister').count()==1
     assert page.locator('#profile-content').evaluate("""e=>{
       const before=(a,b)=>Boolean(e.querySelector(a).compareDocumentPosition(e.querySelector(b))&Node.DOCUMENT_POSITION_FOLLOWING);
       return before('.profile-year-control','#profile-budgets') &&
-        before('#profile-budgets','.profile-shortcuts') &&
+        before('.profile-shortcuts','#profile-budgets') &&
         before('#profile-budgets','.profile-minister') &&
         before('#profile-budgets','#profile-household') &&
         before('#expense-overview','#profile-household');
@@ -288,7 +293,7 @@ with sync_playwright() as p:
     page.locator('#profile-content').evaluate('(e)=>e.scrollTop=0')
 
     share=page.locator('#profile-share .share-bar-compact')
-    assert share.locator('.share-control').count()==6
+    assert share.locator('.share-control').count()==7
     assert page.locator('#profile .dialog-head .share-bar').count()==1
     # Individual claim rows now intentionally have their own source-sharing controls.
     assert page.locator('#profile-content .share-bar').count()==page.locator('#claim-body .share-bar').count()

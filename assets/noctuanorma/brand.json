@@ -1,0 +1,26 @@
+{
+  "name": "NoctuaNorma",
+  "x": "@noctuanorma",
+  "dataProduct": "PoundLens",
+  "facebookPageId": "61597697770186",
+  "tokens": {
+    "background": "#0A0A0A",
+    "surface": "#141414",
+    "border": "#262626",
+    "accent": "#D4AF37",
+    "accentMuted": "#B5922B",
+    "text": "#F5F3EE",
+    "textSecondary": "#A3A096",
+    "textMuted": "#858178",
+    "paper": "#FAF9F6",
+    "goldLightUI": "#7A5E12",
+    "iconDisabled": "#57554F",
+    "verified": "#4D8B6F",
+    "formattingNote": "#B5922B",
+    "arithmeticGap": "#9E4747"
+  },
+  "typography": { "display": "Space Grotesk", "body": "Inter", "numbers": "JetBrains Mono" },
+  "wordmark": "NOCTUANORMA",
+  "wordmarkTracking": "0.14em",
+  "brandPrinciples": ["Observation without spin", "Measurement without opinion", "Verifiable truth", "Structural neutrality"]
+}

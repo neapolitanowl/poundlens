@@ -60,7 +60,7 @@ test('all primary pages have a consistent complete menu and breadcrumbs directly
   assert.deepEqual(hrefs,expected,p);
   assert.doesNotMatch(nav, /<details|<summary/ ,p);
   assert.equal((nav.match(/aria-current="page"/g)||[]).length,1,p);
-  assert.match(html,/<\/h1><nav class="breadcrumbs" aria-label="Breadcrumb">/,p);
+  assert.match(html,/<\/h1><nav class="breadcrumbs(?: page-crumb)?"[^>]*aria-label="Breadcrumb">/,p);
  }
 });
 test('home exposes MP, national and council spending searches in the same grid',()=>{

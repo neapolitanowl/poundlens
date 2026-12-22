@@ -34,6 +34,7 @@ jobs:
       - name: Verify reviewed publication and archived editions
         run: |
           python scripts/refresh-parliament-directory.py
+          python scripts/refresh-prime-ministers.py
           node scripts/build-review-index.mjs
           python scripts/archive-public-records.py
           python scripts/check-public.py
@@ -43,11 +44,11 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           # Ignore validator/header-only churn if no source records or catalogue changed.
-          if git diff --quiet -- apps/web/transparency/expanded/index.json apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/commons-directory.json && [ -z "$(git ls-files --others --exclude-standard apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/commons-directory.json)" ]; then
+          if git diff --quiet -- apps/web/transparency/expanded/index.json apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/social-records.json apps/web/transparency/commons-directory.json apps/web/transparency/prime-ministers.json && [ -z "$(git ls-files --others --exclude-standard apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/social-records.json apps/web/transparency/commons-directory.json apps/web/transparency/prime-ministers.json)" ]; then
             echo 'Published records and coverage unchanged; no commit.'
             exit 0
           fi
-          git add apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/commons-directory.json
+          git add apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/social-records.json apps/web/transparency/commons-directory.json apps/web/transparency/prime-ministers.json
           if git diff --cached --quiet; then
             echo 'Nothing changed; no commit or deployment.'
             exit 0

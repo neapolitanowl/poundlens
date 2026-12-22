@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-22",
+  "rows": {
+    "E47000001": {
+      "name": "Bev Craig",
+      "office": "Mayor of Greater Manchester",
+      "source": "https://www.greatermanchester-ca.gov.uk/the-mayor",
+      "expenses": "https://www.greatermanchester-ca.gov.uk/who-we-are/accounts-transparency-and-governance/annual-statement-of-accounts/",
+      "expenseLabel": "Official annual accounts"
+    },
+    "E47000002": {
+      "name": "Oliver Coppard",
+      "office": "Mayor of South Yorkshire",
+      "source": "https://www.southyorkshire-ca.gov.uk/about-the-mayor",
+      "expenses": "https://governance.southyorkshire-ca.gov.uk/documents/s16516/21i%20App%20A%20-%202023-2024%20SYMCA%20Statement%20of%20Accounts%20-%20Unaudited%20Published.pdf#page=103",
+      "expenseLabel": "Published historical accounts (2023–24)"
+    },
+    "E47000003": {
+      "name": "Tracy Brabin",
+      "office": "Mayor of West Yorkshire",
+      "source": "https://www.westyorks-ca.gov.uk/the-mayor-of-west-yorkshire/",
+      "expenses": "https://www.westyorks-ca.gov.uk/governance/transparency-and-freedom-of-information/",
+      "expenseLabel": "Transparency and expenses"
+    },
+    "E47000004": {
+      "name": "Steve Rotheram",
+      "office": "Mayor of Liverpool City Region",
+      "source": "https://www.liverpoolcityregion-ca.gov.uk/elected-members-and-cabinet-responsibilities",
+      "expenses": "https://www.liverpoolcityregion-ca.gov.uk/2026/03/policy-documents",
+      "expenseLabel": "Official statement of accounts"
+    },
+    "E47000006": {
+      "name": "Ben Houchen",
+      "office": "Mayor of Tees Valley",
+      "source": "https://teesvalley-ca.gov.uk/about/leadership/mayor/",
+      "expenses": "https://teesvalley-ca.gov.uk/about/transparency-policy-procedures/transparency/annual-statement-of-accounts/",
+      "expenseLabel": "Official annual accounts"
+    },
+    "E47000007": {
+      "name": "Richard Parker",
+      "office": "Mayor of the West Midlands",
+      "source": "https://www.wmca.org.uk/mayor-of-the-west-midlands-more-information-about-the-role/",
+      "expenses": "https://www.wmca.org.uk/documents/policies/mayor-of-the-west-midlands-expenses/",
+      "expenseLabel": "Official mayoral expenses"
+    },
+    "E47000008": {
+      "name": "Paul Bristow",
+      "office": "Mayor of Cambridgeshire and Peterborough",
+      "source": "https://cambridgeshirepeterborough-ca.gov.uk/news/mayor-of-cambridgeshire-and-peterborough-elected/",
+      "expenses": "https://cambridgeshirepeterborough-ca.gov.uk/news/publication-of-draft-statement-of-accounts-2025-2026/",
+      "expenseLabel": "Published draft accounts 2025–26"
+    },
+    "E47000009": {
+      "name": "Helen Godwin",
+      "office": "Mayor of the West of England",
+      "source": "https://www.westofengland-ca.gov.uk/about-us/the-mayor/",
+      "expenses": "https://www.westofengland-ca.gov.uk/about-us/democracy-funding-transparency/annual-account/",
+      "expenseLabel": "Official annual accounts"
+    },
+    "E47000012": {
+      "name": "David Skaith",
+      "office": "Mayor of York and North Yorkshire",
+      "source": "https://yorknorthyorks-ca.gov.uk/meet-your-mayor/",
+      "expenses": "https://yorknorthyorks-ca.gov.uk/meet-your-mayor/",
+      "expenseLabel": "Published mayoral expenses"
+    },
+    "E47000013": {
+      "name": "Claire Ward",
+      "office": "Mayor of the East Midlands",
+      "source": "https://www.eastmidlands-cca.gov.uk/the-mayor/",
+      "expenses": "https://www.eastmidlands-cca.gov.uk/annual-statement-of-accounts/",
+      "expenseLabel": "Official annual accounts"
+    },
+    "E47000014": {
+      "name": "Kim McGuinness",
+      "office": "Mayor of the North East",
+      "source": "https://www.northeast-ca.gov.uk/about/the-mayor",
+      "expenses": "https://www.northeast-ca.gov.uk/downloads/2689/part-6-members-allowance-scheme.pdf",
+      "expenseLabel": "Allowance rules, not payments"
+    },
+    "E47000015": {
+      "name": null,
+      "office": "Devon and Torbay – no elected mayor verified",
+      "source": "https://www.devonandtorbay-cca.gov.uk/news/11-7-billion-growth-ambition-for-devon-plymouth-and-torbay-as-mayoral-strategic-authority-proposal-is-approved/",
+      "expenses": null,
+      "expenseLabel": null
+    },
+    "E47000016": {
+      "name": "Luke Campbell",
+      "office": "Mayor of Hull and East Yorkshire",
+      "source": "https://www.hullandeastyorkshire.gov.uk/mayor",
+      "expenses": "https://www.hullandeastyorkshire.gov.uk/statement-accounts",
+      "expenseLabel": "Official annual accounts"
+    },
+    "E47000017": {
+      "name": "Andrea Jenkyns",
+      "office": "Mayor of Greater Lincolnshire",
+      "source": "https://greaterlincolnshire-cca.gov.uk/about-1/mayor",
+      "expenses": "https://greaterlincolnshire-cca.gov.uk/downloads/file/66/constitution-of-the-glcca",
+      "expenseLabel": "Allowance rules, not payments"
+    },
+    "E47000018": {
+      "name": null,
+      "office": "Lancashire – no elected mayor verified",
+      "source": "https://www.lancashire-cca.gov.uk/who-we-are",
+      "expenses": null,
+      "expenseLabel": null
+    },
+    "E47000019": {
+      "name": null,
+      "office": "Cheshire and Warrington – first election scheduled 2027",
+      "source": "https://www.legislation.gov.uk/ukdsi/2026/9780348277913/part/3",
+      "expenses": null,
+      "expenseLabel": null
+    },
+    "E47000020": {
+      "name": null,
+      "office": "Cumbria – first election scheduled 2027",
+      "source": "https://www.westmorlandandfurness.gov.uk/voting-and-elections/current-and-upcoming-elections-0/elections-6-may-2027",
+      "expenses": null,
+      "expenseLabel": null
+    },
+    "E47000021": {
+      "name": null,
+      "office": "Sussex and Brighton – first election scheduled 2028",
+      "source": "https://www.sussexandbrighton-cca.gov.uk/mayor",
+      "expenses": null,
+      "expenseLabel": null
+    },
+    "E47000022": {
+      "name": null,
+      "office": "Hampshire and Solent – first election scheduled 2028",
+      "source": "https://www.legislation.gov.uk/cy/uksi/2026/595/2026-07-22",
+      "expenses": null,
+      "expenseLabel": null
+    },
+    "London": {
+      "name": "Sadiq Khan",
+      "office": "Mayor of London",
+      "source": "https://www.london.gov.uk/who-we-are/governance-and-spending/spending-money-wisely/mayors-budget/previous-mayors-budgets",
+      "expenses": "https://www.london.gov.uk/who-we-are/what-mayor-does/mayor-and-his-team/sadiq-khan/sadiq-khan-expenses",
+      "expenseLabel": "Official mayoral expenses"
+    }
+  }
+}

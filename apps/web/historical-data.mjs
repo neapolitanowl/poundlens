@@ -1,5 +1,6 @@
-import {archiveCard,isPublicSpending,yearRows,catalogue,parsedYears} from './historical-ministerial.mjs?v=2.2.2&ui=9';
-import {ministerExplanation,ministerContextMarkup} from './spending-context.mjs?v=2.2.2&ui=9';
+import {humanDate} from './reading-format.mjs';
+import {archiveCard,isPublicSpending,yearRows,catalogue,parsedYears,dedupeArchiveRows} from './historical-ministerial.mjs?v=2.2.4&ui=10';
+import {ministerExplanation,ministerContextMarkup} from './spending-context.mjs?v=2.2.4&ui=10';
 import {shareMarkup} from './share.mjs';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
 const link=(url,text)=>{const e=node('a',text);e.href=url;return e};
@@ -27,7 +28,7 @@ function card(entry){
   box.append(node('h3',e.title),node('p',e.status),link(e.url,'Original source ↗'));return box
  }
  if(e.dataset==='funding'){
-  box.append(node('p',r.type+' · Date accepted: '+(r.accepted||'Not published')),node('h3',r.donor||'Donor name not published'),node('strong',money(r.amount)),node('p','Recipient: '+r.party+(r.unit?' · '+r.unit:'')),node('p',r.donorStatus+' · '+r.decision),node('p','Funding: '+(r.type==='Public Funds'?'Public funds declared for the party.':r.type==='Cash'?'Declared cash donation; not classified as public funds.':r.type==='Non Cash'?'Declared benefit in kind; not a cash payment.':'Separate funding category; public payment not established.')+' This is a party funding record, not a personal expense.'),node('p','Date received: '+(r.received||'Not separately published')+' · Publication date: '+(e.published||'Not separately published')),link('https://search.electoralcommission.org.uk/Search/Donations?query='+encodeURIComponent(r.reference),'Official register · '+r.reference+' ↗'));
+  box.append(node('p',r.type+' · Date accepted: '+(r.accepted?humanDate(r.accepted):'Not published')),node('h3',r.donor||'Donor name not published'),node('strong',money(r.amount)),node('p','Recipient: '+r.party+(r.unit?' · '+r.unit:'')),node('p',r.donorStatus+' · '+r.decision),node('p','Funding: '+(r.type==='Public Funds'?'Public funds declared for the party.':r.type==='Cash'?'Declared cash donation; not classified as public funds.':r.type==='Non Cash'?'Declared benefit in kind; not a cash payment.':'Separate funding category; public payment not established.')+' This is a party funding record, not a personal expense.'),node('p','Date received: '+(r.received?humanDate(r.received):'Not separately published')+' · Publication date: '+(e.published?humanDate(e.published):'Not separately published')),link('https://search.electoralcommission.org.uk/Search/Donations?query='+encodeURIComponent(r.reference),'Official register · '+r.reference+' ↗'));
  }else{
   box.id=r.id;box.append(node('p',r.status+' · '+r.date),node('h3',r.person+' — '+(r.what||'Declaration')),node('strong',money(r.amount)));
   if(r.provider)box.append(node('p',(r.status.startsWith('Gift given')?'Recipient / organisation: ':'Provider / organisation: ')+r.provider));if(r.outcome)box.append(node('p','Recorded outcome: '+r.outcome));
@@ -123,7 +124,7 @@ async function search(){
    const panel=node('div');panel.className='pane';panel.append(node('h3','Matching reported values by party and type'),node('p','Matching names may refer to different people or organisations; cash and estimated values are not interchangeable.'));for(const [label,value] of Object.entries(totals).sort((a,b)=>b[1]-a[1]))panel.append(node('p',label+': '+money(value)));$('expanded-summary').replaceChildren(panel);
   }
  }
- if(n!==sequence)return;rows=result;
+ if(n!==sequence)return;rows=dedupeArchiveRows(result);
  $('expanded-status').textContent=rows.length?rows.length+' matching '+(links?'source links':'results')+'. Amounts from different datasets may overlap and must not be summed. Annual figures use financial years beginning in the selected year; individual disclosures use calendar years.': 'No matching records in this slice. Use the original source links; missing records are not zero.';
  limit=30;render();const u=new URL(location.href);u.search='';u.searchParams.set('kind',k);if(y)u.searchParams.set('year',y);if(q)u.searchParams.set('q',q);if(type)u.searchParams.set('type',type);if(requested)u.searchParams.set('record',requested);history.replaceState({},'',u);
 }

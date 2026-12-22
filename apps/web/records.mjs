@@ -1,11 +1,12 @@
-import {historyEntries,readHistory,yearOfDate} from './public-history.mjs?v=2.2.2&ui=9';
-import {shareMarkup} from './share.mjs?v=2.2.2&ui=9';
-import {spendingUnit} from './reader-model.mjs?v=2.2.2&ui=9';
-import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.2.2&ui=9';
-import './support.mjs?v=2.2.2&ui=9';
-import {evidence,officialCaseUrl} from './evidence.mjs?v=2.2.2&ui=9';
-import {sharedCases,statements} from './editorial.mjs?v=2.2.2&ui=9';
-import {csv} from './model.mjs?v=2.2.2&ui=9';
+import {humanDate} from './reading-format.mjs';
+import {historyEntries,readHistory,yearOfDate} from './public-history.mjs?v=2.2.4&ui=10';
+import {shareMarkup} from './share.mjs?v=2.2.4&ui=10';
+import {spendingUnit} from './reader-model.mjs?v=2.2.4&ui=10';
+import {types,donorPage,donorSource,filterDonors,donorTotals,donorBreakdown,cryptoContext,officialPartyName} from './donor-model.mjs?v=2.2.4&ui=10';
+import './support.mjs?v=2.2.4&ui=10';
+import {evidence,officialCaseUrl} from './evidence.mjs?v=2.2.4&ui=10';
+import {sharedCases,statements} from './editorial.mjs?v=2.2.4&ui=10';
+import {csv} from './model.mjs?v=2.2.4&ui=10';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const linkContractSearch=n=>'<a href="records.html?'+esc(new URLSearchParams({view:'contracts',q:n}))+'">Search contract notices (not proof of identity)</a>';
@@ -32,7 +33,7 @@ const donorBackgroundSource={'Lord David Sainsbury':['https://members.parliament
 const nameKey=n=>String(n).trim().toLocaleLowerCase('en-GB');
 const sameNameAwards=n=>contracts?.rows.filter(r=>r.suppliers.some(s=>nameKey(s)===nameKey(n)))??[];
 const cache=new Map();
-async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=2.2.2');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
+async function json(n){if(!cache.has(n)){const r=await fetch('transparency/'+n+'.json?v=2.2.4');if(!r.ok)throw Error('Source snapshot unavailable');const d=await r.json();if(d.schema!==1)throw Error('Unexpected schema');cache.set(n,d)}return cache.get(n)}
 const sources={
  departments:'Public spending · financial-year totals, not individual payments or dates. Departmental totals use HM Treasury’s Total Managed Expenditure accounting framework. They include accounting changes, not just cash paid out. Other expenditure is separate; do not add these figures to the government functions or MPs’ expenses.',
  councils:'Public spending · English local authorities only. Net revenue service spending after certain income offsets, not capital expenditure or all council spending. Compare authorities of the same type. Some authorities did not return data; missing is not zero. A negative figure may reflect net income.',
@@ -103,7 +104,7 @@ function render(){
   if(m==='same-name')$('record-summary').insertAdjacentHTML('beforeend','<p class="warning">Exact supplier-name overlap in two limited snapshots is not a verified identity match. No result does not establish that donors have no contracts.</p>');
 
   columns=['Donor / funding source','Recipient party / unit','Reported amount or value','Funding type','Accepted / received','Official record'];
-  items=matching.map(r=>({v:r.amount,cells:['<a href="'+esc(donorLink({q:r.donor}))+'">'+esc(r.donor)+'</a><br><a href="connections.html?'+new URLSearchParams({q:r.donor})+'">Related event records →</a><span class="member-seat">'+esc(r.donorStatus)+'</span>'+(donorBackground[r.donor]?'<span class="member-seat">'+esc(donorBackground[r.donor])+'</span>':'')+'<span class="member-seat">View funding history →</span>','<a href="'+esc(donorLink({party:r.party}))+'">'+esc(r.party)+'</a><span class="member-seat">'+esc(r.unit)+'</span>'+partyCostsLink(r.party),amount(r.amount,'GBP'),esc(types[r.type])+'<span class="member-seat">'+esc(cashNote[r.type])+'</span>',esc(r.accepted)+(quarterStart(data.quarter)&&r.accepted<quarterStart(data.quarter)?'<span class="member-seat">Date as published; outside search window</span>':'')+'<span class="member-seat">Received: '+esc(r.received||'Not published')+'</span>',ext(donorSource(r.reference),r.reference)],csv:[r.donor,r.donorStatus,r.party,r.unit,r.type,r.amount,r.accepted,r.received,r.reference,donorSource(r.reference),data.quarter]}));
+  items=matching.map(r=>({v:r.amount,cells:['<a href="'+esc(donorLink({q:r.donor}))+'">'+esc(r.donor)+'</a><span class="member-seat">'+esc(r.donorStatus)+'</span>'+(donorBackground[r.donor]?'<span class="member-seat">'+esc(donorBackground[r.donor])+'</span>':'')+'<a class="member-seat" href="'+esc(donorLink({q:r.donor}))+'">View funding history →</a>','<a href="'+esc(donorLink({party:r.party}))+'">'+esc(r.party)+'</a><span class="member-seat">'+esc(r.unit)+'</span>'+partyCostsLink(r.party),amount(r.amount,'GBP'),esc(types[r.type])+'<span class="member-seat">'+esc(cashNote[r.type])+'</span>',esc(humanDate(r.accepted))+(quarterStart(data.quarter)&&r.accepted<quarterStart(data.quarter)?'<span class="member-seat">Date as published; outside search window</span>':'')+'<span class="member-seat">Received: '+esc(humanDate(r.received))+'</span>',ext(donorSource(r.reference),r.reference)],csv:[r.donor,r.donorStatus,r.party,r.unit,r.type,r.amount,r.accepted,r.received,r.reference,donorSource(r.reference),data.quarter]}));
   if(cryptoContext.references.every(ref=>data.rows.some(r=>r.reference===ref))&&(!party||party===cryptoContext.party)&&(!q||matching.some(r=>cryptoContext.references.includes(r.reference)))&&(!m||m==='Cash')){
    const c=$('donor-context');c.hidden=false;c.innerHTML='<div class="trail-label">Connected records · 2 official registers</div><h2>Political funding and digital assets: follow the records</h2><div class="trail-grid"><article><span>25 September 2025 · Bank of England</span><h3>Digital assets discussed</h3><p>Nigel Farage and Richard Tice attended a meeting with the Governor. Farage raised digital assets and UK regulation.</p>'+ext(cryptoContext.minutes,'Official minutes (published 18 December 2026)')+'</article><article><span>July 2026 · Electoral Commission</span><h3 class="trail-figure">£72 million</h3><p>Two cash donations to Reform UK central party: '+ext(donorSource('C0844195'),'Ben Delo (£36m)')+' and '+ext(donorSource('C0844196'),'Christopher Harborne (£36m)')+'.</p>'+ext(cryptoContext.reporting,'Associated Press: reported crypto industry links')+'</article></div><div class="trail-note"><strong>What the records show</strong><p>The meeting predates these donations. They were cash donations to the party, not cryptocurrency transfers or personal payments to MPs. These records do not establish policy influence or wrongdoing.</p></div><div class="trail-chips">'+cryptoContext.members.map(p=>'<a class="secondary" href="mps.html?year=2025-26&amp;mp='+esc(p.id)+'">'+esc(p.name)+' →</a>').join('')+'<a class="secondary" href="'+esc(donorPage({q:'Ben Delo'}))+'">Ben Delo →</a><a class="secondary" href="'+esc(donorPage({q:'Christopher Harborne'}))+'">Christopher Harborne →</a></div>'+shareMarkup(donorPage({party:cryptoContext.party})+'#donor-context','Political funding and digital assets — official records from PoundLens');
   }

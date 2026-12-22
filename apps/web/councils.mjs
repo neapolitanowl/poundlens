@@ -1,10 +1,11 @@
-import {financeLines,fundingCards,serviceGroups,serviceLabel,reserveFlows} from './council-reader.mjs?v=2.2.2&ui=9';
-import {historyEntries,readHistory} from './public-history.mjs?v=2.2.2&ui=9';
+import {representativeSeats} from './public-office.mjs?v=2.2.4';
+import {financeLines,fundingCards,serviceGroups,serviceLabel,reserveFlows} from './council-reader.mjs?v=2.2.4&ui=10';
+import {historyEntries,readHistory} from './public-history.mjs?v=2.2.4&ui=10';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
 const link=(url,text)=>{const e=node('a',text);e.href=url;return e};
 const validCode=c=>/^[EWSN]\d{8}$/.test(c||'');
 const fetchJSON=async p=>{const r=await fetch(p,{cache:'no-cache'});if(!r.ok)throw Error('Data unavailable');return r.json()};
-const money=n=>Number.isSafeInteger(n)?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n):'Not published';
+const money=n=>Number.isSafeInteger(n)?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(n===0?0:n):'Not published';
 const region={
  E:['England','https://www.gov.uk/government/collections/local-authority-revenue-expenditure-and-financing'],
  S:['Scotland','https://www.gov.scot/collections/local-government-finance-statistics/'],
@@ -139,11 +140,58 @@ async function finance(c,year,n){
  const reserves=grid();for(const item of reserveFlows(funding,c.code))reserves.append(card(item.title,'💼',item.amount,item.direction+' during this financial year; this is a movement, not the closing balance.'));
  r.append(reserves,card('Money left at year end','💷',null,'Closing usable reserves and cash are not established by this summary. Check the council’s audited balance sheet and movements in reserves.'));
  panel.append(r);
- const raw=node('details');raw.className='council-accounting';raw.append(node('summary','Original financing lines and accounting signs'));const rawGrid=grid();for(const item of financeLines(funding,c.code))rawGrid.append(card(item.label,'£',item.value,'As printed in the official return.'));raw.append(rawGrid);panel.append(raw,sourceRow(data?.page,'All official return workbooks'));
+ const raw=node('details');raw.className='council-accounting';raw.append(node('summary','Original financing lines and accounting signs'));const rawGrid=node('div');rawGrid.className='finance-original';const table=node('table'),caption=node('caption','Original labels and signed amounts (not additive)');table.append(caption);const thead=node('thead'),header=node('tr');header.append(node('th','Accounting line'),node('th','Amount as published'));thead.append(header);table.append(thead);const tbody=node('tbody');for(const item of financeLines(funding,c.code)){const tr=node('tr'),th=node('th',item.label),td=node('td',money(item.value));th.scope='row';td.className='numeric';tr.append(th,td);tbody.append(tr)}table.append(tbody);rawGrid.append(table);raw.append(rawGrid);panel.append(raw,sourceRow(data?.page,'All official return workbooks'));
+}
+let representationData;
+async function representatives(c){
+ const out=$('council-people');out.replaceChildren(node('h2','Who represents this area?'),node('p','Looking up current representatives…'));
+ const files=['council-representatives','commons-directory','council-officeholders','regional-mayors'];
+ const [geo,roster,local,mayors]=await (representationData??=Promise.all(files.map(f=>fetchJSON('transparency/'+f+'.json').catch(()=>null))));
+ if(current!==c)return;
+ out.replaceChildren(node('h2','Who represents this area?'));
+ const intro=node('p','Current representatives, not officeholders during the selected financial year. MPs represent constituencies, not the council.');intro.className='muted';out.append(intro);
+ const main=grid();main.className='representative-grid';
+ const localCard=node('article');localCard.className='representative-card';localCard.append(node('h3','Council mayor or leader'),node('p','Current local officeholders, councillors and their allowances.'));
+ const localLinks=node('div');localLinks.className='person-actions';
+ const directory=local?.councils?.[c.code];
+ localLinks.append(link(directory?.url||'https://www.gov.uk/find-local-council',directory?'Official councillor directory ↗':'Find the official council ↗'),link('https://www.data.gov.uk/search?q='+encodeURIComponent(c.name+' councillor allowances'),'Find allowance records ↗'));localCard.append(localLinks);main.append(localCard);
+ const reg=c.code.startsWith('E09')?{code:'London',name:'Greater London'}:geo?.regions?.[c.code];
+ const regional=reg&&mayors?.rows?.[reg.code];
+ if(reg){
+  const card=node('article');card.className='representative-card';card.append(node('h3','Regional mayor · '+reg.name),node('strong',regional?.name||'No current mayor verified'),node('p',regional?.office||'Regional officeholder not loaded.'));
+  const buttons=node('div');buttons.className='person-actions';
+  if(regional?.source)buttons.append(link(regional.source,'Officeholder source ↗'));
+  if(regional?.expenses)buttons.append(link(regional.expenses,regional.expenseLabel+' ↗'));
+  else buttons.append(link('https://www.data.gov.uk/search?q='+encodeURIComponent(reg.name+' mayor expenses'),'Search official expenses ↗'));
+  card.append(buttons);main.append(card);
+ }
+ out.append(main);
+ const reps=representativeSeats(geo,roster,c.code);
+ out.append(node('h3','Members of Parliament'+(reps.length?' ('+reps.length+')':'')));
+ if(reps.length){
+  const cards=grid();cards.className='representative-grid';
+  for(const r of reps){
+   const item=node('article');item.className='representative-card';item.append(node('strong',r.member?.name||'No current member matched'),node('p',r.seat));
+   if(r.member){
+    const y=roster.asOf?Number(roster.asOf.slice(0,4))-(Number(roster.asOf.slice(5,7))<4?1:0):null;
+    const year=y?y+'-'+String(y+1).slice(-2):'';
+    const actions=node('div');actions.className='person-actions';
+    actions.append(link('mps.html?'+new URLSearchParams({mp:r.member.id,q:r.member.name,...(year?{year}:{})}),'MP expenses →'),link('ministerial.html?'+new URLSearchParams({mp:r.member.id,name:r.member.name}),'Ministerial records →'),link('https://members.parliament.uk/member/'+encodeURIComponent(r.member.id)+'/career','Parliament ↗'));item.append(actions);
+   }
+   cards.append(item);
+  }
+  if(reps.length>4){const more=node('details');more.className='record-extra';more.append(node('summary','See all '+reps.length+' constituencies and MP expenses'),cards);out.append(more)}else out.append(cards);
+ }else out.append(node('p','No current constituency mapping available for this council code. Historical boundaries may differ.'),link('https://members.parliament.uk/FindYourMP','Find your current MP using Parliament ↗'));
+ const source=node('p');source.className='muted council-source-row';
+ if(geo)source.append(link(geo.wardSource,'ONS constituency boundaries · '+geo.wardAsOf),' · ');
+ if(roster)source.append(link(roster.source,'Commons directory · '+roster.asOf),' · ');
+ if(local)source.append(link(local.source,'Local councillor directory source'),' · ');
+ if(regional)source.append('Mayoral officeholder checked '+mayors.reviewed+'. ');
+ source.append('No missing expenses are treated as £0.');out.append(source);
 }
 async function open(code,name){
  if(!validCode(code))return;
- current={code,name};const result=directory[code];
+ current={code,name};const result=directory[code];representatives(current);
  $('council-detail').hidden=false;$('council-name').textContent=name;
  const ys=$('council-year');ys.replaceChildren();
  const years=result?.years||[];for(const y of years)ys.append(new Option(y.replace('-','–'),y));

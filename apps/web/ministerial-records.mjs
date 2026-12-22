@@ -1,8 +1,8 @@
 // Reviewed public transparency records, captured 2026-12-21 from official previews.
 // Values are integer pence; nil, pending, malformed and missing are distinct.
 // IDs link to independently verified UK Parliament member profiles, not names alone.
-import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.2&ui=9';
-import {ministerialTravel,source} from './ministerial.mjs?v=2.2.2&ui=9';
+import {expandedPeople,expandedSources,expandedRecords} from './ministerial-additions.mjs?v=2.2.4&ui=10';
+import {ministerialTravel,source} from './ministerial.mjs?v=2.2.4&ui=10';
 export const reviewedOn='2026-12-21';
 export const people=expandedPeople;
 const dcms='Department for Culture, Media and Sport (DCMS)';
@@ -134,7 +134,7 @@ export function trailCaveat(rows){
 }
 export function filterRecords({id='',query='',kind='',department='',event='',party='',provider='',topic='',status='',sort='recent',year=''}={}){
  const terms=query.trim().toLocaleLowerCase('en-GB').split(/\s+/).filter(Boolean);
- let rows=records.filter(r=>(!id||r.personId===id)&&(!year||r.year===year)&&(!kind||(r.kind===kind&&!['nil','not-applicable'].includes(r.state)))&&(!department||sources[r.sourceId].department===department)&&(!event||r.event===event)&&(!party||partyOf(r)===party)&&(!provider||r.provider===provider)&&(!topic||topicOf(r)===topic)&&(!status||(status==='review'?['arithmetic-review','format-review','pending'].includes(r.state):r.state===status))&&terms.every(t=>[r.name,people[r.personId]?.name,people[r.personId]?.seat,partyOf(r),r.destination,r.provider,r.title,sources[r.sourceId].department].filter(Boolean).join(' ').toLowerCase().includes(t)));
+ let rows=records.filter(r=>(!id||r.personId===id)&&(!year||r.year===year)&&(!kind||(r.kind===kind&&!['nil','not-applicable'].includes(r.state)))&&(!department||sources[r.sourceId].department===department)&&(!event||r.event===event)&&(!party||partyOf(r)===party)&&(!provider||r.provider===provider)&&(!topic||topicOf(r)===topic)&&(!status||(status==='review'?['arithmetic-review','format-review','pending'].includes(r.state):r.state===status))&&terms.every(t=>[r.name,people[r.personId]?.name,people[r.personId]?.seat,partyOf(r),r.destination,r.provider,r.title,r.date,r.end,sources[r.sourceId].department].filter(Boolean).join(' ').toLowerCase().includes(t)));
  const fundingOrder=r=>['nil','not-applicable'].includes(r.state)?2:r.kind===(sort==='hospitality-first'?'hospitality':'travel')?0:1;
  return rows.sort((a,b)=>(sort==='amount'?(b.total??-1)-(a.total??-1):['public-first','hospitality-first'].includes(sort)?fundingOrder(a)-fundingOrder(b):0)||(b.date||'').localeCompare(a.date||'')||a.id.localeCompare(b.id));
 }

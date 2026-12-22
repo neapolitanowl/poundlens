@@ -1,5 +1,5 @@
-import {historyEntries,readHistory} from './public-history.mjs?v=2.2.2&ui=9';
-import {money} from './model.mjs?v=2.2.2&ui=9';
+import {historyEntries,readHistory} from './public-history.mjs?v=2.2.4&ui=10';
+import {money} from './model.mjs?v=2.2.4&ui=10';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=(url,label)=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>';
 const date=v=>/^\d{4}-\d{2}-\d{2}/.test(String(v))?String(v).slice(0,10):'Date not supplied';
@@ -123,7 +123,7 @@ export function wireMemberRecords(root,m){
     output.querySelectorAll('select').forEach(s=>s.onchange=update);update();return;
    }
    if(kind==='interests'){
-    interestsPromise??=fetch('transparency/interests.json?v=2.2.2&ui=9',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
+    interestsPromise??=fetch('transparency/interests.json?v=2.2.4&ui=10',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Register snapshot unavailable');return r.json()}).catch(e=>{interestsPromise=null;throw e});
     const latest=await interestsPromise;
     const editions=await historyEntries('interests').catch(()=>[]);
     if(token!==sequence||!root.isConnected)return;

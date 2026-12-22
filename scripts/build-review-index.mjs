@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {records,sources} from '../apps/web/ministerial-records.mjs';
 import {spotlightCategory,spotlightTopics} from '../apps/web/public-cost-review.mjs';
 import {donorSource} from '../apps/web/donor-model.mjs';
-import {sourceKey} from '../apps/web/historical-ministerial.mjs';
+import {sourceKey,sourcePerson} from '../apps/web/historical-ministerial.mjs';
 const root=path.resolve(process.argv[2]||'apps/web'),out=path.resolve(process.argv[3]||root);
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const has=p=>fs.existsSync(path.join(root,p));
@@ -15,10 +15,10 @@ const key=s=>String(s??'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g
 const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s??'')&&!Number.isNaN(Date.parse(s));
 const validUrl=s=>{try{return new URL(s).protocol==='https:'}catch{return false}};
 const catalogue=read('transparency/expanded/index.json');
-const donorMap=new Map(),byName=new Map(),events=new Map(),spotlights=new Map();
+const donorMap=new Map(),byName=new Map(),events=new Map(),spotlights=new Map(),social=new Map();
 function donor(row){
  if(!donorSource(row.reference)||!row.donor||!row.party||!['Cash','Non Cash','Exempt Trust','Permissible Donor Exempt Trust','Visit'].includes(row.type)||!validDate(row.received)||!Number.isSafeInteger(row.amount)||row.amount<=0)return;
- donorMap.set(row.reference,{reference:row.reference,name:row.donor,party:row.party,unit:row.unit,type:row.type,received:row.received,accepted:row.accepted??null,amount:row.amount,source:donorSource(row.reference)});
+ donorMap.set(row.reference,{reference:row.reference,name:row.donor,donorStatus:row.donorStatus||"Not stated in source",party:row.party,unit:row.unit,type:row.type,received:row.received,accepted:row.accepted??null,amount:row.amount,source:donorSource(row.reference)});
 }
 for(const entry of catalogue.entries){
  if(entry.dataset==='funding'&&entry.status==='Parsed source rows'&&entry.file)for(const r of read('transparency/expanded/'+entry.file).rows)donor(r);
@@ -30,10 +30,15 @@ const reviewedKeys=new Set(Object.values(sources).map(s=>sourceKey(s.url)));
 let archiveCount=0,mpCount=0;const years=new Set();
 function event(r,s,link,reviewed=false){
  if(!validDate(r.date)||!validUrl(s.url))return;
- const person=r.name||r.person,what=r.title||r.what||'Purpose not stated',provider=r.provider;
+ const person=r.name||sourcePerson(s,r),what=r.title||r.what||'Purpose not stated',provider=r.provider;
  if(!person)return;
  const identity=[person,r.date,what,provider,r.kind,r.destination,r.total??r.amount??r.reportedTotal].map(key).join('|');
  const category=spotlightCategory(r);
+ const state=r.state||r.status||'',value=r.total??r.amount??null;
+ if(Number.isSafeInteger(value)&&value>0&&((r.kind==='travel'&&['published','Reported government cost'].includes(state))||(['gift','hospitality'].includes(r.kind)&&provider&&!/given|pending|reconcile|format/i.test(state)))){
+  const id='disclosure|'+identity;
+  if(!social.has(id))social.set(id,{id:r.id,kind:r.kind==='travel'?'ministerial':r.kind,person,what:what+(provider?' · Provider: '+provider:''),category:category|| (r.kind==='travel'?'Official travel':r.kind==='gift'?'Gift declaration':'Hospitality received'),date:r.date,amount:value,amountLabel:r.kind==='travel'?'Reported public cost':'Declared benefit value',status:r.kind==='travel'?state:'Declared benefit',source:s.url,sourceTitle:s.title,sourceRow:r.row,link,reviewed});
+ }
  if(category&&!spotlights.has(identity)){
   const amount=r.total??r.amount??r.reportedTotal??Math.round(r.approxPounds*100);
   const state=r.state||r.status||'';
@@ -68,6 +73,7 @@ function claims(year,index,rows){
   const topic=spotlightTopics(description)[0];if(!topic)continue;
   const k='ipsa-'+year+'-'+id+'-'+row;
   spotlights.set(k,{id:k,kind:'ipsa',person:person.name,what:category+' · '+description,category:topic,date,year,amount:paid,amountLabel:'IPSA published paid amount',status:'Paid',repaid:Number.isSafeInteger(repaid)?repaid:null,source:source.source_url,sourceTitle:'IPSA individual business costs '+year,sourceRow:row,link:'mps.html?'+new URLSearchParams({year,mp:id,claim:String(row),source:source.sha256}),reviewed:true});mpCount++;
+  const sk='ipsa|'+year+'|'+id+'|'+topic;if(!social.has(sk)&&!repaid)social.set(sk,spotlights.get(k));
  }
 }
 if(has('data/index.json')){
@@ -104,3 +110,6 @@ for(const r of spotlight.filter(r=>r.kind==='ipsa')){
 }
 write('transparency/spotlight.json',{schema:1,scope:{archiveRows:archiveCount,years:[...years].sort(),mpPaidRows:mpCount,mpSampleRows:shown.length},rows:[...spotlight.filter(r=>r.kind==='ministerial'),...shown]});
 console.log('Review index:',ordered.length,'event/name matches;',donorMap.size,'donations searched;',spotlight.length,'spotlight rows including',mpCount,'IPSA paid lines.');
+
+write('transparency/social-records.json',{schema:1,rows:[...social.values()].sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)),scope:'Published eligible monetary travel, gift and hospitality disclosures; one sampled paid IPSA line per person, year and topic. No inferred private expenditure.'});
+console.log('Social draft candidates:',social.size);

@@ -4,7 +4,7 @@ export function financeLines(table,code){
  return vals?table.labels.map((label,i)=>({label,value:vals[i]})):[];
 }
 const by=(rows,rx)=>rows.find(r=>rx.test(r.label));
-const positiveCredit=v=>Number.isSafeInteger(v)?-v:null;
+const positiveCredit=v=>Number.isSafeInteger(v)?(v===0?0:-v):null;
 export function fundingCards(funding,parking,code){
  const rows=financeLines(funding,code),park=financeLines(parking,code);
  const entry=(title,icon,rx,note,credit=false)=>{

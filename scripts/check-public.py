@@ -14,7 +14,8 @@ history_validator=runpy.run_path(str(root.parent.parent/'scripts/archive-public-
 _,history_files=history_validator(root)
 allowed.update(history_files)
 allowed.update({'public-history.mjs','history.html','history.mjs','councils.html','councils.mjs','historical-data.html','historical-data.mjs','historical-ministerial.mjs','freshness.mjs','spending-context.mjs'})
-allowed.update({'public-cost-review.mjs','council-reader.mjs','review-links.mjs','transparency/review-links.json','transparency/spotlight.json','transparency/commons-directory.json','other-role-records.mjs'})
+allowed.update({'public-cost-review.mjs','council-reader.mjs','review-links.mjs','transparency/review-links.json','transparency/spotlight.json','transparency/commons-directory.json','other-role-records.mjs','reading-format.mjs','event-context.mjs','transparency/prime-ministers.json','transparency/social-records.json','og/home.png'})
+allowed.update({'public-office.mjs','transparency/council-representatives.json','transparency/council-officeholders.json','transparency/regional-mayors.json'})
 allowed.update(runpy.run_path(str(root.parent.parent/'scripts/verify-expanded.py'))['verify'](root))
 journey_validator=runpy.run_path(str(root.parent.parent/'scripts/build-journeys.py'))['validate']
 for p in (root/'journeys').glob('*.json'):
@@ -29,7 +30,7 @@ for folder in ['data','archive']:
     allowed.update(folder+'/'+f for f in read(folder+'/manifest.json')['files'])
 sources=read('data/index.json')['years']+read('archive/catalog.json')['years']
 allowed.update('reports/'+y+'.json' for y in sources)
-assert read('release.json')['version']=='2.2.2'
+assert read('release.json')['version']=='2.2.4'
 stats=read('transparency/site-stats.json')
 assert stats['schema']==1 and stats['status'] in ('not_configured','available')
 if stats['status']=='available':

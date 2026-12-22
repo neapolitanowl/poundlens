@@ -12,7 +12,6 @@ git status --short
 git switch -c release/v2.2.2
 unzip -o ~/Downloads/poundlens-v2.2.2-release.zip -d "$PWD"
 python3 -m pip install -e .
-python3 -m pip install --only-binary=:all: -r requirements/warehouse.txt
 node scripts/build-review-index.mjs
 python3 -m unittest discover -s tests/unit -b
 python3 -m unittest discover -s tests/integration -b
@@ -26,7 +25,7 @@ up work before applying the ZIP if `git status` shows uncommitted changes.
 The editable package installation fixes `ModuleNotFoundError: poundlens`; or
 use `PYTHONPATH=backend/src python3 -m unittest discover -s tests/unit`.
 Use the existing warehouse requirements if integration tests lack DuckDB.
-The release is cumulative over the published GitHub 2.1.1 main branch and the local 2.2.1 overlay. The review builder reads all existing modern claim arrays and historical
+The review builder reads all existing modern claim arrays and historical
 `claims-NN.json` partitions. It retains all qualifying ministerial rows
 and makes a representative IPSA home-page sample rather than transferring
 huge claim indexes to every homepage visitor.
@@ -52,7 +51,7 @@ to the repository SHA-256 values on 22 December 2026: 59,503 rows in
 returned all 650 current Commons members, including Burnham as Makerfield
 MP starting 18 June 2026. Before then he was an MP for Leigh until 2017.
 His 2017–18 IPSA figures relate to the prior parliamentary service period;
-local mayoral costs and departmental/prime-ministerial travel are separate. The directory now includes source-linked GMCA remuneration and rounded expense columns for Burnham's 2017–18 to 2025–26 years, including clearly marked draft or unaudited accounts. This is not an itemised mayoral expense register and the rounded £0 values are not exact zero.
+local mayoral costs and departmental/prime-ministerial travel are separate.
 Do not interpret a missing figure as £0. The independent roster captures
 current Commons membership; archive identities and ministerial disclosures
 cover historical records that have been loaded, not an exhaustive list of
@@ -77,7 +76,7 @@ Spending spotlight uses a common activity classifier across reviewed and
 archive ministerial travel, including previous years. The source's amount,
 scope and caveats are retained. A sports trip can be official work. A gift
 received is not necessarily publicly funded, and an IPSA accommodation or
-office TV licence claim is not evidence of personal use. In the full release, the classifier scanned 274,967 matching, positive, published paid IPSA claim lines across all available financial years; only a diverse sample is placed on the home page. These are categories of public costs (including office and legitimate business expenses), not findings of private use. The current
+office TV licence claim is not evidence of personal use. The current
 archive index contains 40,312 parsed rows (including meetings) and links to
 unparsed original documents for additional coverage.
 
@@ -138,7 +137,7 @@ rotate leaked credentials, and keep tokens in Actions secrets or Keychain.
 Option B — free alternative: use Cloudflare Pages and a free
 `<project>.pages.dev` subdomain, e.g. poundlens.pages.dev if available (not
 reserved or checked). It can deploy from a private GitHub repository. Free
-Pages limits are 20,000 files and 25 MiB per asset. The compact release checked at 3,391 static assets (about 248 MiB in total), below the per-site count and per-file limits. The fully generated publication has 13,819 record-specific preview cards plus pages and will exceed the free file cap. Full per-record share
+Pages limits are 20,000 files and 25 MiB per asset. Full per-record share
 image generation may exceed these limits. A compact output retains raw
 official records and normal direct share links, omitting individual
 generated preview cards. Test this before migration.
@@ -276,32 +275,7 @@ python3 scripts/social-studio.py publish --platform facebook instagram x --delay
 For unattended daily execution, create a macOS LaunchAgent or use a cron
 job with full paths to your virtualenv Python and script, export credentials
 from Keychain within a private wrapper, and run the second command once
-each day while the Mac is awake. For example, create the private wrapper
-outside your repo. First put the tokens in Keychain Access as password
-items, with names matching the services used below. Substitute your own
-numeric Page ID and, if desired, configure Instagram and X separately.
-
-```sh
-#!/bin/bash
-set -eu
-cd /Users/dom/gitrepo/poundlens
-export META_PAGE_ID=YOUR_NUMERIC_PAGE_ID
-export META_PAGE_TOKEN="$(security find-generic-password -s PoundLens-Facebook -w)"
-.venv/bin/python scripts/social-studio.py publish --platform facebook --delay 3600
-```
-
-Save it as `~/Library/Application Support/PoundLens/run-social.sh`, set
-`chmod 700`, and open `crontab -e` to schedule the private wrapper at 12:00
-local time (the random delay is applied internally):
-
-```
-0 12 * * * /bin/bash "/Users/dom/Library/Application Support/PoundLens/run-social.sh" >> "/Users/dom/Library/Application Support/PoundLens/social-run.log" 2>&1
-```
-
-The Mac must be awake, unlocked if Keychain needs access, and connected.
-A separate scheduled draft command can prepare the editorial queue. Add
-Instagram and X to the wrapper only after their first successful manual
-API post. Unapproved posts will never be published. Do not schedule more frequent publishing
+each day while the Mac is awake. Do not schedule more frequent publishing
 until you have verified one post per platform. Generating drafts can be
 scheduled separately without credentials. These commands are provided,
 but no account was created, no API token configured, and the live posting

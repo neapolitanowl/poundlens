@@ -7,7 +7,7 @@ const member={year:'2025-26',seat:'Sheffield Central BC',identity:'matched',serv
 const row=['123',1,'900123','2026-03-31','Accommodation','Rent','Paid',2823430,2823430,0,0,false];
 test('annual rental dates, recorded payment and benchmarks match the published scheme',()=>{
  const x=claimExplanation(row,member,rent,{});
- assert.equal(x.dates.kind,'annual');assert.match(x.dates.period,/1 Apr 2025 – 31 Mar 2026/);
+ assert.equal(x.dates.kind,'annual');assert.match(x.dates.period,/01 April 2025 – 31 March 2026/);
  assert.match(x.accommodation.note,/outside the London-area/);assert.match(x.accommodation.rows[0].comparison,/£3,605.70 below/);
  assert.match(x.accommodation.rows[1].comparison,/£6,554.30 above/);
  assert.match(x.accommodation.monthly,/£2,352.86/);

@@ -16,7 +16,7 @@ export const householdCosts=Object.freeze([
 export function mpHouseholdRows(report,year){
  return householdCosts.map(row=>{
   const group=report?.scope?.[row.key];
-  return {...row,lines:report?group?.[0]??0:null,paid:report?group?.[2]??0:null,repaid:report?group?.[4]??0:null,benchmark:row.key==='accommodation|residential_tv'&&year==='2026-27'?18000:row.benchmark??null,period:row.key==='accommodation|residential_tv'&&year==='2026-27'?'2026–27 standard annual colour licence (not a household average)':row.period};
+  return {...row,lines:report?group?.[0]??0:null,paid:report?group?.[2]??0:null,repaid:report?group?.[4]??0:null,benchmark:row.key==='accommodation|residential_tv'&&year==='2026-27'?18000:year==='2025-26'?row.benchmark??null:null,period:row.key==='accommodation|residential_tv'&&year==='2026-27'?'2026–27 standard annual colour licence (not a household average)':row.period};
  });
 }
 export function paymentContext(status){
