@@ -1,7 +1,7 @@
-import {spendingUnit,denominator,populationSource,householdSource} from './reader-model.mjs?v=2.2.0&ui=7';
-import {realAmount} from './inflation.mjs?v=2.2.0&ui=7';
-import {governmentRows,governmentTotal,billions} from './public-spending.mjs?v=2.2.0&ui=7';
-import {csv} from './model.mjs?v=2.2.0&ui=7';
+import {spendingUnit,denominator,populationSource,householdSource} from './reader-model.mjs?v=2.2.2&ui=9';
+import {realAmount} from './inflation.mjs?v=2.2.2&ui=9';
+import {governmentRows,governmentTotal,billions} from './public-spending.mjs?v=2.2.2&ui=9';
+import {csv} from './model.mjs?v=2.2.2&ui=9';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtYear=y=>y.replace('-','–');
@@ -37,7 +37,7 @@ function drill(r,year,di,detailRows,rows,tes,query){
 }
 function renderHistory(){const s=data.series.find(r=>r.id===$('gov-trend').value);if(!s)return;const values=s.values.map((v,i)=>$('gov-real').checked?realAmount(v,data.years[i]):v);const max=Math.max(1,...values.map(Math.abs));$('gov-history').innerHTML=data.years.map((y,i)=>'<div class="timeline-row gov-timeline"><button type="button" data-gov-year="'+esc(y)+'">'+fmtYear(y)+'</button><div class="bartrack"><div class="bar'+(values[i]<0?' signed':'')+'" style="width:'+(data.qaNotes?.[y]&&s.parent!=='total'?0:Math.abs(values[i])/max*100)+'%"></div></div><strong>'+(data.qaNotes?.[y]&&s.parent!=='total'?'Under review':values[i]===null?'Unavailable':billions(values[i]))+'</strong></div>').join('')}
 async function init(){
- const r=await fetch('government-data.json?v=2.2.0');if(!r.ok)throw Error('Government data could not be loaded');data=await r.json();try{const a=await fetch('transparency/government-detail.json?v=2.2.0');if(a.ok)detail=await a.json()}catch{}if(data.schema!==1)throw Error('Unknown data version');
+ const r=await fetch('government-data.json?v=2.2.2');if(!r.ok)throw Error('Government data could not be loaded');data=await r.json();try{const a=await fetch('transparency/government-detail.json?v=2.2.2');if(a.ok)detail=await a.json()}catch{}if(data.schema!==1)throw Error('Unknown data version');
  const params=new URLSearchParams(location.search);for(const y of [...data.years].reverse())$('gov-year').append(option(y,fmtYear(y)));$('gov-year').value=data.years.includes(params.get('year'))?params.get('year'):data.years.at(-1);
  $('gov-query').value=(params.get('q')||'').slice(0,120);
  for(const s of data.series)$('gov-trend').append(option(s.id,s.label));$('gov-trend').value='tme';

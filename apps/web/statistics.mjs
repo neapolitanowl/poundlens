@@ -1,15 +1,15 @@
-import './site-stats.mjs?v=2.2.0&ui=7';
-import {types,donorTotals} from './donor-model.mjs?v=2.2.0&ui=7';
-import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.2.0&ui=7';
-import {byParty} from './public-spending.mjs?v=2.2.0&ui=7';
-import {money,number} from './model.mjs?v=2.2.0&ui=7';
+import './site-stats.mjs?v=2.2.2&ui=9';
+import {types,donorTotals} from './donor-model.mjs?v=2.2.2&ui=9';
+import {records,sources,people,totals,breakdown} from './ministerial-records.mjs?v=2.2.2&ui=9';
+import {byParty} from './public-spending.mjs?v=2.2.2&ui=9';
+import {money,number} from './model.mjs?v=2.2.2&ui=9';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const href=(page,p={},hash='')=>page+'.html?'+new URLSearchParams({...p})+hash;
 const a=(url,label)=>'<a href="'+esc(url)+'">'+esc(label)+'</a>';
 const stat=(label,val,note)=>'<div class="stat"><span>'+esc(label)+'</span><strong class="value">'+esc(val)+'</strong><span>'+esc(note)+'</span></div>';
 const sum=(xs,k)=>xs.reduce((n,x)=>n+(Number.isSafeInteger(x[k])?x[k]:0),0);
-const get=async path=>{const r=await fetch(path+'?release=2.2.0',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
+const get=async path=>{const r=await fetch(path+'?release=2.2.2',{cache:'no-cache'});if(!r.ok)throw Error(path+' unavailable');return r.json()};
 function ministerStats(){
  const year=$('minister-stats-year').value;
  const rows=year?records.filter(r=>r.year===year):records;

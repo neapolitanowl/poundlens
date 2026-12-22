@@ -29,9 +29,12 @@ jobs:
           if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then exit "$rc"; fi
           echo "incomplete=$rc" >> "$GITHUB_OUTPUT"
           python scripts/council-history.py
+          python scripts/council-finance.py --from-year "$(( $(date +%Y) - 3 ))"
           python scripts/verify-expanded.py
       - name: Verify reviewed publication and archived editions
         run: |
+          python scripts/refresh-parliament-directory.py
+          node scripts/build-review-index.mjs
           python scripts/archive-public-records.py
           python scripts/check-public.py
       - name: Commit only changed, validated record files
@@ -40,11 +43,11 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           # Ignore validator/header-only churn if no source records or catalogue changed.
-          if git diff --quiet -- apps/web/transparency/expanded/index.json apps/web/transparency/council-sources apps/web/transparency/history && [ -z "$(git ls-files --others --exclude-standard apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history)" ]; then
+          if git diff --quiet -- apps/web/transparency/expanded/index.json apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/commons-directory.json && [ -z "$(git ls-files --others --exclude-standard apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/commons-directory.json)" ]; then
             echo 'Published records and coverage unchanged; no commit.'
             exit 0
           fi
-          git add apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history
+          git add apps/web/transparency/expanded apps/web/transparency/council-sources apps/web/transparency/history apps/web/transparency/review-links.json apps/web/transparency/spotlight.json apps/web/transparency/commons-directory.json
           if git diff --cached --quiet; then
             echo 'Nothing changed; no commit or deployment.'
             exit 0

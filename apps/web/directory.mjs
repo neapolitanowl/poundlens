@@ -59,16 +59,23 @@ export async function searchCurrentMembers(query,{fetcher=globalThis.fetch,signa
   return {people:p?[p]:[],incomplete:false};
  }
  // Use separate name and constituency queries. Do not infer membership from search labels.
- const results=await Promise.allSettled(['Name','Location'].map(key=>{
+ const results=await Promise.allSettled(['Name','Location'].map(async key=>{
   const params=new URLSearchParams({House:'1',IsCurrentMember:'true',take:'20',[key]:term});
-  return request(base+'Search?'+params);
+  const first=await request(base+'Search?'+params);const items=[...(first.items||[])];let incomplete=!Array.isArray(first.items);
+  const count=Number(first.totalResults)||items.length;
+  // The Members API limits pages to twenty; fetch every matching page.
+  for(let skip=20;skip<count;skip+=20){
+   params.set('skip',String(skip));
+   try{const next=await request(base+'Search?'+params);if(!next.items?.length){incomplete=true;break}items.push(...next.items)}catch{incomplete=true;break}
+  }
+  return {items,totalResults:count,incomplete};
  }));
  if(results.every(r=>r.status==='rejected'))throw Error('Parliament directory unavailable');
  const map=new Map();let incomplete=false;
  for(const [index,r] of results.entries()){
   if(r.status==='rejected'){incomplete=true;continue}
   if(!Array.isArray(r.value.items)){incomplete=true;continue}
-  if(Number(r.value.totalResults)>r.value.items.length)incomplete=true;
+  if(r.value.incomplete||Number(r.value.totalResults)>r.value.items.length)incomplete=true;
   for(const item of r.value.items){const p=currentMember(item?.value);if(p&&(index===1||directoryMatches(term,p.name,p.seat,p.id,p.party)))map.set(p.id,p)}
  }
  return {people:[...map.values()],incomplete};

@@ -31,10 +31,10 @@ def verify(web):
         else:
             assert d['source']['url']==e['url'] and d['sha256']==e['sha256'] and f.endswith(d['sha256'][:16]+'.json')
             for r in rows:
-                assert set(r)<= {'id','row','person','date','kind','what','provider','amount','status','destination','departure','end','mode','travel','associated','outcome'}
-                assert r['id']==m['digest']((e['url']+'#'+str(r['row'])).encode())[:24]
+                assert set(r)<= {'id','row','person','date','kind','what','provider','amount','status','destination','departure','end','mode','travel','associated','outcome','rawDate','rawAmount','amountScope','officials','partner','sheet'}
+                assert r['id']==m['digest']((e['url']+'#'+(r['sheet']+'#' if r.get('sheet') else '')+str(r['row'])).encode())[:24]
                 assert r['kind'] in ('travel','hospitality','meeting','gift') and (r['amount'] is None or type(r['amount']) is int)
-                assert date.fromisoformat(r['date'])>=date(1997,1,1)
+                assert re.fullmatch(r'\d{4}(?:-\d{2}){1,2}',r['date']) and date(1997,1,1)<=date.fromisoformat(r['date']+('-01' if len(r['date'])==7 else ''))<=date(date.today().year,12,31)
     council=web/'transparency/council-sources'
     authorities=read(council/'authorities.json')['authorities']
     assert all(re.fullmatch('[EWSN]\\d{8}',k) and v for k,v in authorities.items())
@@ -48,6 +48,15 @@ def verify(web):
         for r in data['rows']:
             assert re.fullmatch(r'E\d{8}',r['ons']) and len(r['values'])==len(data['labels']) and all(v is None or type(v)is int for v in r['values'])
         allowed.add('transparency/council-sources/'+e['file'])
+    for path in (council/'finance').glob('*.json'):
+        data=read(path);assert path.name==data['year']+'.json' and re.fullmatch(r'\d{4}-\d{2}',data['year'])
+        assert data['schema']==1 and m['safe_url'](data['page'])
+        for kind,table in data['tables'].items():
+            assert kind in ('funding','services','parking','grants') and m['safe_url'](table['source']) and re.fullmatch('[a-f0-9]{64}',table['sha256'])
+            assert all(isinstance(label,str) and label for label in table['labels'])
+            for code,values in table['rows'].items():
+                assert re.fullmatch(r'E\d{8}',code) and len(values)==len(table['labels']) and all(v is None or type(v) is int for v in values)
+        allowed.add(str(path.relative_to(web)))
     actual={str(p.relative_to(web)) for folder in (base,council) for p in folder.rglob('*') if p.is_file() or p.is_symlink()}
     assert actual==allowed, ('Unexpected or missing expanded files',sorted(actual-allowed),sorted(allowed-actual))
     return allowed

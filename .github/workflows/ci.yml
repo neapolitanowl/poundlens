@@ -26,6 +26,7 @@ jobs:
           PYTHONPATH=backend/src python -m poundlens.release.verify apps/web/data
           PYTHONPATH=backend/src python -m poundlens.archive.verify apps/web/archive
           PYTHONPATH=backend/src python -m poundlens.reports.build verify
+          node scripts/build-review-index.mjs
           python scripts/check-public.py
       - name: Frontend checks
         run: |
@@ -76,8 +77,11 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Test mobile-sized pages, consent, drill-down and profile scrolling
         run: |
+          node scripts/build-review-index.mjs
           python -m http.server 8010 --bind 127.0.0.1 --directory apps/web >/tmp/poundlens-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:8010/ >/dev/null && break; sleep 1; done
+          for i in {1..30}; do curl -fs http://127.0.0.1:8010/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8010/ >/dev/null
           python scripts/smoke-v2.py
+          POUNDLENS_BASE=http://127.0.0.1:8010/ python scripts/smoke-release.py

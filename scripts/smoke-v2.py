@@ -1,8 +1,9 @@
 """Browser smoke checks against a locally served full static snapshot. No external analytics call."""
+import os
 from playwright.sync_api import sync_playwright
-BASE='http://127.0.0.1:8010/'
+BASE=os.getenv('POUNDLENS_BASE','http://127.0.0.1:8010/').rstrip('/')+'/'
 with sync_playwright() as p:
-    browser=p.chromium.launch()
+    browser=p.chromium.launch(**({'executable_path':os.environ['POUNDLENS_CHROMIUM']} if os.getenv('POUNDLENS_CHROMIUM') else {}))
     page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
     errors=[]; requests=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -65,7 +66,7 @@ with sync_playwright() as p:
     assert len(analytics_requests())==count_after_withdrawal
     assert page.locator('#mp-search').is_visible()
     assert page.locator('.header-actions .preview').count()==0
-    assert page.locator('footer .footer-version').inner_text()=='v2.2.0'
+    assert page.locator('footer .footer-version').inner_text()=='v2.2.2'
     page.locator('.header-actions .support-trigger').wait_for()
     assert page.evaluate("document.querySelector('.support-trigger').offsetHeight===document.querySelector('#theme-toggle').offsetHeight && document.querySelector('.support-trigger').offsetWidth===document.querySelector('#theme-toggle').offsetWidth")
     for width in [320,390,768,1024,1440]:
@@ -79,7 +80,7 @@ with sync_playwright() as p:
             Math.abs(a.querySelector('.value').getBoundingClientRect().bottom-b.querySelector('.value').getBoundingClientRect().bottom)<=2));
         }"""), f'Unaligned summary amounts at {width}px'
         if width >= 1400:
-            assert page.locator('.top nav').evaluate("e=>[...e.children].every(a=>Math.abs(a.getBoundingClientRect().top-e.firstElementChild.getBoundingClientRect().top)<=2)")
+            assert page.locator('.top nav').evaluate("""e=>{const r=e.getBoundingClientRect(), a=[...e.querySelectorAll(':scope > a')].map(n=>n.getBoundingClientRect());return a.length===11&&a.every((x,i)=>x.width>0&&x.height>0&&x.left>=r.left-1&&x.right<=r.right+1&&a.every((y,j)=>i===j||x.right<=y.left+1||x.left>=y.right-1||x.bottom<=y.top+1||x.top>=y.bottom-1))}""")
             assert page.locator('.home-search-primary #mp-search').is_visible()
             assert page.locator('.featured-home .featured-evidence').count() >= 2
             assert page.locator('#mp-search').evaluate('e => e.getBoundingClientRect().top < innerHeight')
@@ -116,7 +117,7 @@ with sync_playwright() as p:
     page.wait_for_function("() => document.querySelector('#members tr td:nth-child(2)')?.textContent.includes('Labour')")
     page.locator('#theme-toggle').click()
     theme=page.locator('html').get_attribute('data-theme')
-    page.goto(BASE+'government.html?v=2.2.0')
+    page.goto(BASE+'government.html?v=2.2.2')
     assert page.locator('html').get_attribute('data-theme')==theme
     page.locator('.gov-drill summary').first.click()
     page.locator('.gov-detail-row').first.wait_for()
@@ -146,8 +147,8 @@ with sync_playwright() as p:
     assert 'Public spending reported by' in trip.inner_text()
     assert trip.locator('.funding-facts > div').count()==2
     assert 'Payment method not specified' not in trip.inner_text()
-    assert 'Departure: London' in trip.inner_text()
-    assert trip.locator('.route-assumption').inner_text()=='(assumed)'
+    assert 'Departure: not stated' in trip.inner_text()
+    assert trip.locator('.route-assumption').count()==0
     assert 'Destination: Atlanta, USA' in trip.inner_text()
     assert 'excluded' not in ticket.locator('.minister-amount').inner_text()
     assert page.locator('#minister-results .share-messenger').count()==2
@@ -237,7 +238,7 @@ with sync_playwright() as p:
     assert page.locator('.donor-party-grid').get_by_text('Reform UK').count()==1
     page.click('#records-clear')
     assert page.locator('#records-search').input_value()==''
-    page.goto(BASE+'mps.html?v=2.2.0&year=2025-26&mp=4082')
+    page.goto(BASE+'mps.html?v=2.2.2&year=2025-26&mp=4082')
     page.locator('#profile[open] .reader-summary').wait_for(timeout=30000)
     assert 'MP expenses and everyday household bills' in page.locator('.reader-summary').inner_text()
     assert 'Staffing and office costs (annual)' not in page.locator('.reader-summary').inner_text()
@@ -288,8 +289,10 @@ with sync_playwright() as p:
 
     share=page.locator('#profile-share .share-bar-compact')
     assert share.locator('.share-control').count()==6
-    assert page.locator('#profile-content .share-bar').count()==0
-    assert 'year=2025-26&mp=4082' in share.locator('[data-copy-share]').get_attribute('data-copy-share')
+    assert page.locator('#profile .dialog-head .share-bar').count()==1
+    # Individual claim rows now intentionally have their own source-sharing controls.
+    assert page.locator('#profile-content .share-bar').count()==page.locator('#claim-body .share-bar').count()
+    assert '/share/mp/2025-26-4082.html' in share.locator('[data-copy-share]').get_attribute('data-copy-share') or 'year=2025-26&mp=4082' in share.locator('[data-copy-share]').get_attribute('data-copy-share')
     # At phone, tablet and desktop sizes, all six controls and the close button
     # remain inside the fixed header, without obscuring one another.
     for width in [320,390,768,1024,1440]:

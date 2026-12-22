@@ -52,12 +52,13 @@ test('legacy bookmarks preserve MP, year, search and anchor without a redirect l
 });
 
 test('all primary pages have a consistent complete menu and breadcrumbs directly below the heading',()=>{
- const expected=pages.slice().sort();
+ const expected=['index.html','mps.html','government.html','ministerial.html','councils.html','records.html','connections.html','history.html','historical-data.html','statistics.html','about.html'];
  for(const p of pages){
   const html=read(p),nav=html.match(/<nav class="main-nav" aria-label="Main navigation">([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(nav,p);
-  const hrefs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]).sort();
+  const hrefs=[...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(hrefs,expected,p);
+  assert.doesNotMatch(nav, /<details|<summary/ ,p);
   assert.equal((nav.match(/aria-current="page"/g)||[]).length,1,p);
   assert.match(html,/<\/h1><nav class="breadcrumbs" aria-label="Breadcrumb">/,p);
  }

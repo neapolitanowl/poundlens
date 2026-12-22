@@ -41,3 +41,29 @@ class DailyDataTests(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+
+class HistoricalTravelTests(unittest.TestCase):
+    def test_legacy_date_range_and_amount(self):
+        raw=b'Minister,Date of Trip,Destination,Purpose,Mode of Transport,Total Cost including travel and accommodation of Minister only\nExample Minister,11-13 April 2012,Washington,Meeting,Scheduled,"3,805"\nExample Minister,Apr 2012,Paris,Meeting,Eurostar,500\n'
+        rows=M['ministerial'](raw, dict(SOURCE))
+        self.assertEqual((rows[0]['date'],rows[0]['end'],rows[0]['amount']),('2012-04-11','2012-04-13',380500))
+        self.assertEqual(rows[1]['date'],'2012-04')
+        self.assertEqual(rows[1]['rawDate'],'Apr 2012')
+    def test_modern_aliases_and_reconciliation(self):
+        raw=b'Minister,Start Date of Trip,End Date of Trip,Destination,Purpose of Trip,Subtotal of all travel costs,Subtotal of associated costs,Total cost\nExample Minister,2019-01-23,2019-01-25,Davos,Meeting,704,562,1482\n'
+        row=M['ministerial'](raw,dict(SOURCE))[0]
+        self.assertEqual(row['status'],'Source total does not reconcile')
+        self.assertEqual((row['travel'],row['associated'],row['amount']),(70400,56200,148200))
+    def test_no_invented_dates(self):
+        self.assertEqual(M['travel_date']('April',{'title':'Example travel 2013'})[0],'2013-04')
+        self.assertEqual(M['travel_date']('April',{'title':'Example travel 2013 to 2014'}),(None,None))
+    def test_xlsx_sheet_provenance(self):
+        import importlib.util, io
+        if not importlib.util.find_spec('openpyxl'):self.skipTest('optional workbook reader not installed')
+        import openpyxl
+        book=openpyxl.Workbook();sheet=book.active;sheet.title='March travel'
+        sheet.append(['Minister','Start Date of Trip','Destination','Purpose of Trip','Total Cost'])
+        sheet.append(['Example Minister','2019-03-10','Paris','Meeting',500])
+        buf=io.BytesIO();book.save(buf)
+        rows=M['workbook_rows'](buf.getvalue(),dict(SOURCE,url='https://assets.publishing.service.gov.uk/media/example.xlsx'))
+        self.assertEqual((rows[0]['sheet'],rows[0]['row'],rows[0]['amount']),('March travel',2,50000))

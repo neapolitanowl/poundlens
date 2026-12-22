@@ -68,7 +68,7 @@
  function banner(){
   if(document.getElementById('analytics-banner'))return;
   const el=document.createElement('aside');el.id='analytics-banner';el.className='analytics-banner';el.setAttribute('aria-label','Analytics and privacy choices');
-  el.innerHTML='<div><h2>Help improve PoundLens?</h2><p>Optional Google Analytics measures page views and selections of published topics or MP records. We do not send typed searches or postcodes. No advertising cookies. You can change your choice any time.</p><a href="https://neapolitanowl.github.io/poundlens/about.html?v=2.2.0#privacy">Privacy and data use</a></div><div class="analytics-choices"><button type="button" class="secondary" data-consent="yes">Accept analytics</button><button type="button" class="secondary" data-consent="no">Necessary only</button></div>';
+  el.innerHTML='<div><h2>Help improve PoundLens?</h2><p>Optional Google Analytics measures page views and selections of published topics or MP records. We do not send typed searches or postcodes. No advertising cookies. You can change your choice any time.</p><a href="https://neapolitanowl.github.io/poundlens/about.html?v=2.2.2#privacy">Privacy and data use</a></div><div class="analytics-choices"><button type="button" class="secondary" data-consent="yes">Accept analytics</button><button type="button" class="secondary" data-consent="no">Necessary only</button></div>';
   el.querySelectorAll('[data-consent]').forEach(button=>button.onclick=()=>choose(button.dataset.consent));
   // A manual, non-modal popover sits in the browser's top layer. It does not
   // make the underlying page inert or require consent to read the site.

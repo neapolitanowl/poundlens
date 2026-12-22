@@ -1,4 +1,5 @@
-import {historyEntries,readHistory} from './public-history.mjs?v=2.2.0&ui=7';
+import {financeLines,fundingCards,serviceGroups,serviceLabel,reserveFlows} from './council-reader.mjs?v=2.2.2&ui=9';
+import {historyEntries,readHistory} from './public-history.mjs?v=2.2.2&ui=9';
 const $=id=>document.getElementById(id),node=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
 const link=(url,text)=>{const e=node('a',text);e.href=url;return e};
 const validCode=c=>/^[EWSN]\d{8}$/.test(c||'');
@@ -66,6 +67,7 @@ async function search(){
 async function figures(){
  const n=++figSeq,c=current;if(!c)return;
  const year=$('council-year').value,box=$('council-figures');box.replaceChildren();
+ $('council-finance').replaceChildren();
  if(!year){box.append(node('p','No compatible figures have been ingested for this council. Open its official finance records below.'));return}
  try{
   let data;
@@ -78,11 +80,66 @@ async function figures(){
   if(n!==figSeq)return;
   const note=node('p','Public spending · net annual revenue expenditure, '+year.replace('-','–')+'. Service totals are not itemised invoices, payment dates or individual councillor claims. Funding can combine council tax, grants and other income. '+(data.certification==='Y'?'Return marked certified.':data.certification==='N'?'Return marked not certified.':'Certification not stated.'));
   note.className='council-note';note.style.gridColumn='1 / -1';box.append(note);
+  const details=node('details'),summary=node('summary','Original net expenditure figures');details.className='council-accounting';details.append(summary);
+  const raw=node('div');raw.className='council-card-grid';
   for(const [i,label] of data.labels.entries()){
-   const card=node('article');card.className='stat';card.append(node('span',label),node('strong',money(data.values[i])));box.append(card);
+   const card=node('article');card.className='council-reader-card';card.append(node('h3',label),node('strong',money(data.values[i])));
+   if(data.values[i]<0)card.append(node('p','Net credit of '+money(-data.values[i])+'. Recorded income or offsets exceed the reported cost.'));
+   raw.append(card);
   }
-  const a=link(data.source,'Original official revenue outturn workbook ↗');box.append(a);
+  details.append(raw,link(data.source,'Original official revenue outturn workbook ↗'));
+  box.append(details);
  }catch(e){if(n===figSeq)box.append(node('p','No published value is available in this snapshot. The original sources remain accessible.'))}
+ if(n===figSeq)await finance(c,year,n);
+}
+const section=(title,note)=>{const e=node('section');e.className='council-reading-section';e.append(node('h2',title),node('p',note));return e};
+const grid=()=>{const e=node('div');e.className='council-card-grid';return e};
+function card(title,icon,value,note){
+ const e=node('article');e.className='council-reader-card';const h=node('h3'),i=node('span',icon);i.className='council-card-icon';i.setAttribute('aria-hidden','true');h.append(i,node('span',title));e.append(h);
+ if(value!==undefined){const v=node('strong',money(value));v.className='value';e.append(v)}
+ if(note)e.append(node('p',note));return e;
+}
+function detailRows(e,rows){const dl=node('dl');for(const [label,value] of rows){const d=node('div');d.append(node('dt',label),node('dd',typeof value==='string'?value:money(value)));dl.append(d)}e.append(dl)}
+const sourceRow=(url,title)=>{const p=node('p');p.className='council-source-row';if(url)p.append(link(url,title+' ↗'));return p};
+function serviceCards(groups){
+ const cards=grid();
+ for(const g of groups){
+  if(!['gross','net','income'].some(k=>Object.hasOwn(g,k)))continue;
+  const label=/parking|congestion|bus lane/i.test(g.name)?{title:g.name,icon:'🅿️',note:'Published transport account.'}:serviceLabel(g.name),c=card(label.title,label.icon,g.gross,label.note||'Published service category.');
+  const heading=node('p','Total spent before income');c.insertBefore(heading,c.children[1]);
+  detailRows(c,[['Fees and charges',g.fees],['Other income',g.other],['Total service income',g.income],...(g.staff!=null?[['Staff costs (included)',g.staff]]:[]),...(g.running!=null?[['Running costs (included)',g.running]]:[])]);
+  const net=node('div');net.className='council-net';net.append(node('p',g.net<0?'Income exceeded spending by':'Cost after service income'),node('strong',money(Number.isSafeInteger(g.net)?Math.abs(g.net):null)));if(g.net<0){net.classList.add('credit');net.append(node('p','Net credit, not negative spending or unrestricted cash.'))}c.append(net);cards.append(c);
+ }
+ return cards;
+}
+async function finance(c,year,n){
+ const panel=$('council-finance');panel.replaceChildren(node('p','Loading the council accounts…'));
+ let data;try{data=await fetchJSON('transparency/council-sources/finance/'+year+'.json')}catch{}
+ if(n!==figSeq)return;
+ panel.replaceChildren();
+ const {funding,services,parking,grants}=data?.tables??{};
+ const f=section('1. Where the money comes from','These are separate types of income and funding. Some are already included in other figures, so adding every card would double-count. Missing information is not £0.');
+ const incoming=grid();
+ for(const item of fundingCards(funding,parking,c.code))incoming.append(card(item.title,item.icon,item.value,item.note));
+ f.append(incoming,sourceRow(funding?.source,'Official funding summary (RS)'));
+ const gs=financeLines(grants,c.code);
+ if(gs.length){const details=node('details'),g=grid();details.className='council-accounting';details.append(node('summary','See named government grants and their purpose'));for(const item of gs.filter(x=>x.value!==0&&x.value!=null&&!/Total Revenue Grants/i.test(x.label)))g.append(card(item.label.split(' - ').at(-1),'🏛️',item.value,'Published grant amount; not necessarily spent in full.'));details.append(g,sourceRow(grants.source,'Official grants return (RG)'));f.append(details)}
+ panel.append(f);
+ const s=section('2. What the council spends money on','The large figure is what was spent before income was deducted. Below it you can see what the service received and what remained as a net cost. Service income may already include grants and fees.');
+ const groups=serviceGroups(services,c.code);
+ if(groups.length)s.append(serviceCards(groups),sourceRow(services.source,'Official service accounts (RSX)'));else s.append(node('p','Detailed service income and gross costs have not been loaded for this year. Open the original net expenditure figures above.'));
+ const salaries=groups.some(g=>Number.isSafeInteger(g.staff));
+ if(!salaries)s.append(node('p','Staff salaries and council-house accounts are not separately itemised in these loaded summary columns. Council administration is not the same as salaries; look for employee expenditure and the Housing Revenue Account in the original accounts.'));
+ panel.append(s);
+ const p=section('3. Parking fines, permits and charges','Parking income includes different charges. Penalty Charge Notices (PCNs) are a part of on-street fees, not a separate addition. The return does not show precisely which expense each fine paid for.');
+ const park=serviceGroups(parking,c.code).filter(g=>Object.hasOwn(g,'gross'));
+ if(park.length)p.append(serviceCards(park),sourceRow(parking.source,'Official highways and parking accounts (RO2)'));else p.append(node('p','No separately loaded parking return for this council and year.'));
+ panel.append(p);
+ const r=section('4. What is left?','The annual funding requirement, net service expenditure and money in the bank are different measures. A service’s net credit does not tell us how much cash the entire council has left.');
+ const reserves=grid();for(const item of reserveFlows(funding,c.code))reserves.append(card(item.title,'💼',item.amount,item.direction+' during this financial year; this is a movement, not the closing balance.'));
+ r.append(reserves,card('Money left at year end','💷',null,'Closing usable reserves and cash are not established by this summary. Check the council’s audited balance sheet and movements in reserves.'));
+ panel.append(r);
+ const raw=node('details');raw.className='council-accounting';raw.append(node('summary','Original financing lines and accounting signs'));const rawGrid=grid();for(const item of financeLines(funding,c.code))rawGrid.append(card(item.label,'£',item.value,'As printed in the official return.'));raw.append(rawGrid);panel.append(raw,sourceRow(data?.page,'All official return workbooks'));
 }
 async function open(code,name){
  if(!validCode(code))return;

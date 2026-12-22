@@ -19,6 +19,12 @@ HOSTS={"www.gov.uk","assets.publishing.service.gov.uk","search.electoralcommissi
 COLLECTIONS={
  "ministerial":[
  "https://www.gov.uk/government/publications/ministers-overseas-travel",
+ "https://www.gov.uk/government/collections/ministers-transparency-publications",
+ "https://www.gov.uk/government/collections/ministers-hospitality-gifts-meetings-overseas-travel",
+ "https://www.gov.uk/government/collections/hm-treasury-ministerial-overseas-travel-and-meetings",
+ "https://www.gov.uk/government/collections/dfe-ministerial-overseas-travel-and-meetings",
+ "https://www.gov.uk/government/collections/dclg-ministerial-data",
+ "https://www.data.gov.uk/dataset/d6c3b56c-3cf7-47dd-8a49-dbc99e194404/cabinet-office-ministerial-overseas-travel-transparency-data",
  "https://www.gov.uk/government/publications/dcms-ministerial-gifts-hospitality-travel-and-meetings-1-october-to-31-december-2018",
  "https://www.gov.uk/government/publications/fco-ministerial-gifts-hospitality-travel-and-meetings-october-to-december-2018",
  "https://www.gov.uk/government/publications/hmt-ministers-meetings-hospitality-gifts-and-overseas-travel-1-january-to-31-march-2019",
@@ -67,8 +73,78 @@ def parse_csv(raw):
     lines=list(reader)
     if not lines:raise ValueError("Empty CSV")
     return lines
+def travel_date(raw,source):
+    """Parse exact dates and date ranges; preserve source precision (no invented days)."""
+    text=clean(raw).replace("–","-").replace("—","-")
+    if d:=date(text):return d,None
+    text=re.sub(r"(?<=\d)(?:st|nd|rd|th)\b","",text,flags=re.I)
+    title=source.get("title","")
+    years=set(re.findall(r"\b(?:19\d{2}|20\d{2})\b",title))
+    explicit=re.search(r"\b(?:19\d{2}|20\d{2})\b",text)
+    y=explicit.group() if explicit else next(iter(years)) if len(years)==1 else None
+    if not y:return None,None
+    months="January February March April May June July August September October November December".split()
+    month=lambda word:next((i+1 for i,m in enumerate(months) if word.lower()[:3]==m.lower()[:3]),None)
+    def iso(day,mon):
+        try:return dt.date(int(y),mon,int(day)).isoformat()
+        except (ValueError,TypeError):return None
+    match=re.fullmatch(r"(\d{1,2})\s*-\s*(\d{1,2})\s+([A-Za-z]+)(?:\s+\d{4})?",text)
+    if match:
+        a,b,m=match.groups();return iso(a,month(m)),iso(b,month(m))
+    match=re.fullmatch(r"(\d{1,2})\s+([A-Za-z]+)(?:\s+\d{4})?",text)
+    if match:
+        a,m=match.groups();return iso(a,month(m)),None
+    match=re.fullmatch(r"([A-Za-z]+)(?:\s+\d{4})?",text)
+    if match and month(match[1]):return f"{y}-{month(match[1]):02d}",None
+    # Month/year without day; never substitute the first day.
+    match=re.fullmatch(r"(\d{1,2})[/ -](\d{4})",text)
+    if match and 1<=int(match[1])<=12:return f"{match[2]}-{int(match[1]):02d}",None
+    return None,None
+
+def travel_table(lines,source):
+    for i,line in enumerate(lines[:30]):
+        h=[norm(x) for x in line]
+        total=next((j for j,k in enumerate(h) if k.startswith("totalcost") or k in ("total","totalcostoftrip","totalcostgbp")),None)
+        dest=next((j for j,k in enumerate(h) if k.startswith("destination")),None)
+        purpose=next((j for j,k in enumerate(h) if k.startswith("purpose")),None)
+        when=next((j for j,k in enumerate(h) if k in ("date","dates","dateoftrip","datesoftrip","startdate","startdateoftrip","dateoftravel","datesoftravel")),None)
+        person=next((j for j,k in enumerate(h) if k in ("minister","name","ministername","nameofminister","ministerialname","ministerandtitle","ministerialposition","ministerialrole")),None)
+        if person is not None and h[person]=="name" and not re.search(r"minister",source.get("title","")+" "+source.get("publicationTitle",""),re.I):person=None
+        if person is None and h and not h[0] and "minister" in source.get("title","").lower():person=0
+        if None not in (total,dest,purpose,when,person):break
+    else:return None
+    def find(*prefix):return next((j for j,k in enumerate(h) if any(k.startswith(p) for p in prefix)),None)
+    def get(row,j):return clean(row[j]) if j is not None and j<len(row) else ""
+    result=[];unparsed=0
+    for offset,row in enumerate(lines[i+1:],i+2):
+        who,rawdate=get(row,person),get(row,when)
+        if not rawdate or norm(rawdate) in ("nilreturn","nil","notapplicable","na","none"):continue
+        start,end=travel_date(rawdate,source)
+        if start and (start<"1997-01-01" or int(start[:4])>dt.datetime.now(UTC).year):
+            unparsed+=1;continue
+        if not start or not who or not (get(row,dest) or get(row,purpose)):
+            unparsed+=1;continue
+        end=travel_date(get(row,find("enddate")),source)[0] or end
+        value=get(row,total);amount=money(value)
+        travel=money(get(row,find("subtotalofalltravelcosts","subtotaltravelcosts","travelcosts")))
+        associated=money(get(row,find("subtotalofassociatedcosts","subtotalassociatedcosts","associatedcosts")))
+        status="Reported government cost" if amount is not None else "Exact amount unavailable"
+        if amount is not None and travel is not None and associated is not None and travel+associated!=amount:status="Source total does not reconcile"
+        result.append(dict(id=digest((source["url"]+"#"+str(offset)).encode())[:24],row=offset,person=who,date=start,end=end,rawDate=rawdate,kind="travel",what=get(row,purpose),provider="",amount=amount,status=status,destination=get(row,dest),departure=get(row,find("departure","placeofdeparture")),mode=get(row,find("modeoftransport","modesoftransport","scheduled","transport","no32")),travel=travel,associated=associated,rawAmount=value,amountScope=clean(line[total]),officials=get(row,find("numberofofficials")),partner=get(row,find("accompaniedbyspouse")),))
+    if unparsed and not result:raise ValueError("No reliably dated travel rows")
+    # Retain the source even if some rows need manual review.
+    source["unparsedRows"]=unparsed
+    return result
+
+def non_ministerial(title):
+    text=str(title or '')
+    return bool(re.search(r"senior[’' -]*(?:official|civil servant)|special[ -]*advis[eo]r|permanent secretary|departmental board member",text,re.I)) and not bool(re.search(r'\bminister(?:s|ial)?\b',text,re.I))
+
 def ministerial(raw,source):
+    if non_ministerial(source.get('title')) or non_ministerial(source.get('sheet')):raise ValueError('Separate non-ministerial disclosure')
     lines=parse_csv(raw);header=None
+    travel=travel_table(lines,source)
+    if travel is not None:return travel
     def col(row,*names):
         for n in names:
             key=norm(n)
@@ -98,7 +174,7 @@ def ministerial(raw,source):
         if norm(rawdate) in ("nilreturn","nil","notapplicable","na"):continue
         d=date(rawdate)
         if not d:raise ValueError("Unrecognised disclosure date")
-        if d<"1997-01-01":continue
+        if d<"1997-01-01" or int(d[:4])>dt.datetime.now(UTC).year:continue
         if travel:
             value=next((v for k,v in r.items() if k.startswith("totalcost")),"")
             t=next((money(v) for k,v in r.items() if k.startswith("subtotalofalltravelcosts")),None)
@@ -123,6 +199,66 @@ def ministerial(raw,source):
             what=clean(col(r,"Description of gift","Gift description","Gift"));provider=clean(col(r,"Who gift was given to or received from","Donor","Name of donor","Organisation"));extras={"outcome":clean(col(r,"Outcome (Received gifts only)","Outcome"))}
         rows.append(dict(id=digest((source["url"]+"#"+str(offset)).encode())[:24],row=offset,person=person,date=d,kind=kind,what=what,provider=provider,amount=amount,status=status,**extras))
     return rows
+
+def workbook_rows(raw,source):
+    """Parse only recognised sheets; retain exact workbook/sheet/row provenance."""
+    import zipfile
+    from xml.etree import ElementTree as ET
+    ext=urlsplit(source['url']).path.lower().rsplit('.',1)[-1]
+    def cell(v):
+        if isinstance(v,dt.datetime):return v.date().isoformat()
+        if isinstance(v,dt.date):return v.isoformat()
+        if isinstance(v,float) and v.is_integer():return str(int(v))
+        return str(v) if v is not None else ''
+    def sheets():
+        if ext=='xlsx':
+            import openpyxl
+            book=openpyxl.load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+            try:
+                for sheet in book:
+                    if sheet.max_row>20000 or sheet.max_column>200:continue
+                    yield sheet.title,[[cell(v) for v in row] for row in sheet.iter_rows(values_only=True)]
+            finally:book.close()
+        elif ext=='xls':
+            import xlrd
+            book=xlrd.open_workbook(file_contents=raw,on_demand=True)
+            for sheet in book.sheets():
+                if sheet.nrows>20000 or sheet.ncols>200:continue
+                lines=[]
+                for row in sheet.get_rows():
+                    lines.append([cell(xlrd.xldate_as_datetime(c.value,book.datemode) if c.ctype==xlrd.XL_CELL_DATE else c.value) for c in row])
+                yield sheet.name,lines
+        elif ext=='ods':
+            T='{urn:oasis:names:tc:opendocument:xmlns:table:1.0}';O='{urn:oasis:names:tc:opendocument:xmlns:office:1.0}';P='{urn:oasis:names:tc:opendocument:xmlns:text:1.0}'
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                if z.getinfo('content.xml').file_size>80_000_000:raise ValueError('Workbook too large')
+                root=ET.fromstring(z.read('content.xml'))
+            for table in root.iter(T+'table'):
+                rows=[]
+                for row in table.iter(T+'table-row'):
+                    cells=[]
+                    for c in row:
+                        if c.tag not in (T+'table-cell',T+'covered-table-cell'):continue
+                        v=c.get(O+'date-value') or ' '.join(''.join(p.itertext()) for p in c.iter(P+'p')).strip() or c.get(O+'value','')
+                        cells.extend([v]*min(int(c.get(T+'number-columns-repeated','1')),200-len(cells)))
+                        if len(cells)>=200:break
+                    repeat=min(int(row.get(T+'number-rows-repeated','1')),20000-len(rows))
+                    rows.extend([cells]*repeat)
+                    if len(rows)>=20000:break
+                yield table.get(T+'name','Sheet'),rows
+    result=[];unsupported=0;recognized=0
+    for sheet,lines in sheets():
+        if not lines:continue
+        buf=io.StringIO(newline='');csv.writer(buf).writerows(lines);meta=dict(source,sheet=sheet)
+        try:
+            rows=ministerial(buf.getvalue().encode('utf-8'),meta);recognized+=1
+            for r in rows:
+                r['sheet']=sheet;r['id']=digest((source['url']+'#'+sheet+'#'+str(r['row'])).encode())[:24];result.append(r)
+            unsupported+=meta.get('unparsedRows',0)
+        except (ValueError,UnicodeError,csv.Error):unsupported+=1
+    if not recognized:raise ValueError('No recognised workbook sheets')
+    source['unparsedRows']=unsupported
+    return result
 
 def donor_rows(raw,year):
     lines=parse_csv(raw)
@@ -215,19 +351,19 @@ class Capture:
                 if len(items)<100:break
     def data_file(self,entry):
         url=entry["url"]; old=self.state.get(url,{})
-        raw,info=self.fetch(url,conditional=bool(old.get("result")) and old.get("parserVersion")==2)
+        raw,info=self.fetch(url,conditional=bool(old.get("result")) and old.get("parserVersion")==3)
         if raw is None:return old["result"]
         result={**entry,"sha256":info["sha256"],"status":"Source linked · unsupported format","rows":0}
-        if entry["dataset"]=="ministerial" and urlsplit(url).path.lower().endswith(".csv"):
+        if entry["dataset"]=="ministerial" and urlsplit(url).path.lower().endswith((".csv",".xlsx",".xls",".ods")):
             try:
-                rows=ministerial(raw,entry)
+                rows=ministerial(raw,entry) if urlsplit(url).path.lower().endswith(".csv") else workbook_rows(raw,entry)
                 # Per source file, preserve immutable editions. A corrected release is a
                 # new payload, while current index points at the latest source.
                 path="ministerial/"+digest(url.encode())[:20]+"-"+info["sha256"][:16]+".json"
                 atomic(self.root/path,{"schema":1,"source":entry,"sha256":info["sha256"],"rows":rows})
-                result.update(status="Parsed source rows",rows=len(rows),file=path,years=sorted({r["date"][:4] for r in rows}))
-            except (ValueError,UnicodeError,csv.Error) as e:result["status"]="Original CSV linked · schema or row requires review"
-        self.state[url]={**info,"result":result,"parserVersion":2}
+                result.update(unparsedRows=entry.get("unparsedRows",0),status="Parsed source rows",rows=len(rows),file=path,years=sorted({r["date"][:4] for r in rows}))
+            except (ValueError,UnicodeError,csv.Error,ImportError,KeyError,TypeError) as e:result["status"]="Original document linked · schema or row requires review"
+        self.state[url]={**info,"result":result,"parserVersion":3}
         return result
     def donations(self,year):
         # Verified CSV export: it returns the full filtered file, not the

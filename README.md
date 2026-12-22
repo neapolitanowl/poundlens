@@ -674,3 +674,12 @@ python3 scripts/check-public.py
 The final overlay adds tests for common navigation, the real council lookup
 fallback, IPSA date/funding/cap interpretation and ministerial arithmetic.
 No archived official data values or source catalogue entries have been changed.
+
+### Release 2.2.2: accessible spending review and release checklist
+
+See [the release and publishing runbook](docs/RELEASE-2.2.2.md). Rebuild
+source-linked review indexes using `node scripts/build-review-index.mjs` after
+refreshing official data. The independently captured Commons roster allows
+members with no selected-year expense record to remain searchable. Name matches
+between official event and donor records are research leads, not findings of
+misconduct; the sources and dates are preserved.

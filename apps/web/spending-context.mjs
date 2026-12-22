@@ -1,6 +1,6 @@
 // Evidence-first display helpers. Pure functions; never adjust original amounts or source rows.
-import {expenseHelp,yearRules} from './expense-help.mjs?v=2.2.0&ui=7';
-import {groups,links,rulesForItem} from './report-model.mjs?v=2.2.0&ui=7';
+import {expenseHelp,yearRules} from './expense-help.mjs?v=2.2.2&ui=9';
+import {groups,links,rulesForItem} from './report-model.mjs?v=2.2.2&ui=9';
 export const expenseDateGuide='https://www.theipsa.org.uk/a-guide-to-mps-business-costs';
 export const aggregateNotice='https://theipsa.org.uk/news/supporting-democracy-understanding-our-2025-26-data';
 export const scheme25='https://assets.ctfassets.net/s90k6prbkeee/41fjIrc58oEjBrSYXPVa6i/3cc70395eb8dd47fe86f05c2232f33f1/IPSA_Scheme_2025-26.pdf';
@@ -71,12 +71,12 @@ export function reconciliation({travel,associated,total,state,reportedTotal,rawT
 }
 export function ministerExplanation(r,s={},person={}){
  const empty=['nil','not-applicable'].includes(r.state);
- const date=r.date?fmt(r.date)+(r.end&&r.end!==r.date?' – '+fmt(r.end):''):s.period||'Not separately published';
- const base={date,published:fmt(s.published),purpose:r.title||r.what||'Not supplied',source:s.department||s.title||'Official register',funding:'Not established',scope:'',reconciliation:null,role:person.house==='Lords'?'Member of the House of Lords; ministerial disclosure, not an elected MP’s IPSA claim.':person.house==='Commons'?'Government ministerial disclosure; separate from the member’s IPSA expenses.':''};
+ const date=r.rawDate|| (r.date?fmt(r.date)+(r.end&&r.end!==r.date?' – '+fmt(r.end):''):s.period||'Not separately published');
+ const base={date,published:fmt(s.published),purpose:r.title||r.what||'Not supplied',source:s.department||s.publicationTitle||s.title||'Official register',funding:'Not established',scope:'',reconciliation:null,role:person.house==='Lords'?'Member of the House of Lords; ministerial disclosure, not an elected MP’s IPSA claim.':person.house==='Commons'?'Government ministerial disclosure; separate from the member’s IPSA expenses.':''};
  if(empty)return {...base,funding:'No item declared',scope:'No amount provided in this return; no conclusion about other spending.'};
  if(r.kind==='travel'){
   const combined=/\b(?:raf|non.scheduled|charter|government aircraft|g-gbni)\b/i.test(r.mode||'');
-  return {...base,funding:'Reported public money · departmental travel',scope:combined?'The published travel cost may include accompanying officials on non-scheduled or government aircraft. The associated-cost column normally covers the minister, not the full delegation.':'Current Cabinet Office guidance normally excludes accompanying staff travel and accommodation from scheduled travel returns. Associated costs cover the minister’s visas, lodging, meals and other incidentals; this row is not necessarily the full delegation cost.',reconciliation:reconciliation({...r,total:r.total??r.amount}),officials:r.officials!=null&&!combined?'The officials column is intended for non-scheduled flights. The source records '+r.officials+' despite listing '+(r.mode||'an unspecified mode')+'; it does not establish the number or costs of staff travelling.':''};
+  return {...base,funding:'Reported public money · departmental travel',scope:r.amountScope?'The original column defines the published amount as: '+r.amountScope+'. This is not necessarily the full delegation cost; historical disclosure definitions may differ.':combined?'The published travel cost may include accompanying officials on non-scheduled or government aircraft. The associated-cost column normally covers the minister, not the full delegation.':'Current Cabinet Office guidance normally excludes accompanying staff travel and accommodation from scheduled travel returns. Associated costs cover the minister’s visas, lodging, meals and other incidentals; this row is not necessarily the full delegation cost.',reconciliation:reconciliation({...r,total:r.total??r.amount}),officials:r.officials!=null&&!combined?'The officials column is intended for non-scheduled flights. The source records '+r.officials+' despite listing '+(r.mode||'an unspecified mode')+'; it does not establish the number or costs of staff travelling.':''};
  }
  if(r.kind==='hospitality')return {...base,funding:'Declared benefit received · public payment not established',scope:'The recorded value is the benefit received from the named provider, not proof of a public purchase, reimbursement or the provider’s ultimate funding source.'};
  if(r.kind==='gift')return {...base,funding:r.status?.startsWith('Gift given')?'Gift given · funding / purchase not separately established':'Gift received · public payment not established',scope:'The declared value and recorded outcome describe the gift; they do not alone establish who paid, retained it or was reimbursed.'};
